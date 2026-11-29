@@ -764,9 +764,6 @@ export default function WorkerDetail() {
                                 Rejected: {doc.rejectionReason}
                               </div>
                             )}
-                            <div style={{ fontSize: '10px', color: '#9ca3af', marginTop: '4px' }}>
-                              {getFileName(typeof doc?.viewLink === 'string' ? doc.viewLink : '', 'No file')}
-                            </div>
                           </div>
                           <div className="document-actions">
                             <button

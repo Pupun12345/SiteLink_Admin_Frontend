@@ -164,9 +164,14 @@ export default function RevenuePage() {
 
       <div className="revenue-content">
         <header className="revenue-header">
-          <div className="header-left">
-            <div className="header-search">
-              <Search size={18} />
+          <div className="revenue-header-left">
+            <h1>Revenue &amp; Subscriptions</h1>
+            <p>Monitor and manage all subscription revenue across the platform.</p>
+          </div>
+
+          <div className="revenue-header-right">
+            <div className="revenue-header-search">
+              <Search size={16} />
               <input
                 type="search"
                 placeholder="Search subscriptions..."
@@ -174,34 +179,26 @@ export default function RevenuePage() {
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
-          </div>
 
-          <div className="header-right">
-            <button className="icon-btn" onClick={() => navigate('/admin/notifications')}>
-              <Bell size={18} />
+            <button
+              type="button"
+              className="revenue-icon-btn"
+              onClick={() => navigate('/admin/notifications')}
+              aria-label="Notifications"
+            >
+              <Bell size={16} />
             </button>
-            <div className="user-menu">
-              <div className="user-avatar">
-                <img src={profile.profileImage} alt="Admin" />
-              </div>
-              <div className="user-info">
-                <p className="user-name">{profile.name}</p>
-                <p className="user-role">Admin</p>
-              </div>
-            </div>
+
+            <button
+              type="button"
+              className="revenue-export-btn"
+              onClick={handleExportCSV}
+            >
+              <Download size={15} />
+              Export CSV
+            </button>
           </div>
         </header>
-
-        <div className="page-title-section">
-          <div>
-            <h1>Revenue & Subscriptions</h1>
-            <p className="page-subtitle">Monitor and manage all subscription revenue across the platform</p>
-          </div>
-          <button className="export-btn" onClick={handleExportCSV}>
-            <Download size={18} />
-            Export CSV
-          </button>
-        </div>
 
         <div className="stats-cards">
           <motion.div

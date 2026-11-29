@@ -227,44 +227,19 @@ export default function RequirementsDashboard() {
 
       <main className="requirements-main">
         {/* Header */}
-        <header className="requirements-header">
-          <div className="search-container">
-            <input
-              className="search"
-              placeholder="Search Requirement ID, Vendors or Roles..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              onKeyPress={handleSearch}
-            />
-            <button className="search-btn" onClick={handleSearch}>
-              🔍
-            </button>
-          </div>
-
-          <div className="profile">
-            <img
-              src={profile.imageUrl}
-              alt="profile"
-            />
-            <div>
-              <p>{profile.name}</p>
-              <span>Super Admin</span>
-            </div>
-          </div>
-        </header>
-
-        {/* Title */}
-        <div className="page-header">
-          <div>
+        <div className="req-page-header">
+          <div className="req-page-header-left">
             <h1>Job Requirements</h1>
             <p>Review and manage active requisitions for field operations.</p>
           </div>
-
-          <button className="export" onClick={exportToCSV}>
-            Export CSV
-          </button>
+          <div className="req-page-header-actions">
+            <button className="req-export-btn" onClick={exportToCSV}>
+              Export CSV
+            </button>
+          </div>
         </div>
 
+        <div className="req-content">
         {/* Filters */}
         <div className="filters">
           <select
@@ -357,7 +332,7 @@ export default function RequirementsDashboard() {
                           <td>{job.postedBy?.companyName || job.company}</td>
                           <td>
                             <strong
-                              style={{ cursor: 'pointer', color: '#007bff' }}
+                              style={{ cursor: 'pointer', color: 'var(--primary)' }}
                               onClick={() => handleJobClick(job._id)}
                             >
                               {job.title}
@@ -455,7 +430,7 @@ export default function RequirementsDashboard() {
               </div>
 
               {/* Pagination */}
-              <div className="pagination">
+              <div className="pagination" style={{"padding": "0px 14px"}}>
                 <span>Page {currentPage} of {totalPages}</span>
 
                 <div>
@@ -476,6 +451,7 @@ export default function RequirementsDashboard() {
             </>
           )}
         </div>
+        </div>{/* end req-content */}
       </main>
     </div>
   );
