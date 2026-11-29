@@ -66,7 +66,7 @@ export default function WorkerVerification() {
     const files = [];
     if (worker.profileImage) files.push({ name: 'Profile Image', url: worker.profileImage });
     if (worker.governmentID) files.push({ name: 'Government ID', url: worker.governmentID });
-    if (worker.experienceCertificate) files.push({ name: 'Experience Certificate', url: worker.experienceCertificate });
+    if (worker.experienceCertificate) files.push({ name: 'Experience Certificate / Resume', url: worker.experienceCertificate });
     if (files.length === 0) { toast.error('No files available for this worker'); return; }
     if (files.length === 1) { setViewer(files[0]); } else { setFilePicker(files); }
   };
@@ -953,6 +953,184 @@ export default function WorkerVerification() {
                       >
                         {submitting ? 'Adding...' : 'Add Worker'}
                       </button>
+                        <option value="">Select state</option>
+                        {states.map(state => (
+                          <option key={state.id} value={state.id}>{state.name}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '14px', fontWeight: '600', marginBottom: '8px' }}>City</label>
+                      <select
+                        value={formData.workCityID}
+                        onChange={(e) => setFormData({ ...formData, workCityID: e.target.value })}
+                        disabled={!formData.workStateID}
+                        style={{
+                          width: '100%',
+                          padding: '10px 14px',
+                          border: '1px solid #e5e7eb',
+                          borderRadius: '8px',
+                          fontSize: '14px',
+                          backgroundColor: 'white'
+                        }}
+                      >
+                        <option value="">Select city</option>
+                        {cities.map(city => (
+                          <option key={city.id} value={city.id}>{city.name}</option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '14px', fontWeight: '600', marginBottom: '8px' }}>Salary Type</label>
+                      <select
+                        value={formData.salaryType}
+                        onChange={(e) => setFormData({ ...formData, salaryType: e.target.value })}
+                        style={{
+                          width: '100%',
+                          padding: '10px 14px',
+                          border: '1px solid #e5e7eb',
+                          borderRadius: '8px',
+                          fontSize: '14px',
+                          backgroundColor: 'white'
+                        }}
+                      >
+                        <option value="daily">Daily</option>
+                        <option value="monthly">Monthly</option>
+                        <option value="hourly">Hourly</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '14px', fontWeight: '600', marginBottom: '8px' }}>Salary</label>
+                      <input
+                        type="number"
+                        min="0"
+                        value={formData.salary}
+                        onChange={(e) => setFormData({ ...formData, salary: e.target.value })}
+                        placeholder="Enter salary amount"
+                        style={{
+                          width: '100%',
+                          padding: '10px 14px',
+                          border: '1px solid #e5e7eb',
+                          borderRadius: '8px',
+                          fontSize: '14px'
+                        }}
+                      />
+                    </div>
+                    <div>
+                      <label style={{ display: 'block', fontSize: '14px', fontWeight: '600', marginBottom: '8px' }}>Location</label>
+                      <input
+                        type="text"
+                        value={formData.location}
+                        onChange={(e) => setFormData({ ...formData, location: e.target.value })}
+                        placeholder="Enter location"
+                        style={{
+                          width: '100%',
+                          padding: '10px 14px',
+                          border: '1px solid #e5e7eb',
+                          borderRadius: '8px',
+                          fontSize: '14px'
+                        }}
+                      />
+                    </div>
+                    <div>
+                      <label style={{ display: 'flex', alignItems: 'center', fontSize: '14px', fontWeight: '600', marginTop: '30px' }}>
+                        <input
+                          type="checkbox"
+                          checked={formData.willingtoRelocate}
+                          onChange={(e) => setFormData({ ...formData, willingtoRelocate: e.target.checked })}
+                          style={{ marginRight: '8px', width: '18px', height: '18px' }}
+                        />
+                        Willing to Relocate
+                      </label>
+                    </div>
+                    <div style={{ gridColumn: 'span 2' }}>
+                      <label style={{ display: 'block', fontSize: '14px', fontWeight: '600', marginBottom: '8px' }}>Experience Description</label>
+                      <textarea
+                        value={formData.experienceDescription}
+                        onChange={(e) => setFormData({ ...formData, experienceDescription: e.target.value })}
+                        placeholder="Describe work experience..."
+                        maxLength="1000"
+                        rows="3"
+                        style={{
+                          width: '100%',
+                          padding: '10px 14px',
+                          border: '1px solid #e5e7eb',
+                          borderRadius: '8px',
+                          fontSize: '14px',
+                          resize: 'vertical'
+                        }}
+                      />
+                    </div>
+                    <div style={{ gridColumn: 'span 2' }}>
+                      <label style={{ display: 'block', fontSize: '14px', fontWeight: '600', marginBottom: '8px' }}>Profile Photo</label>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        onChange={(e) => setProfileImage(e.target.files[0])}
+                        style={{
+                          width: '100%',
+                          padding: '10px 14px',
+                          border: '1px solid #e5e7eb',
+                          borderRadius: '8px',
+                          fontSize: '14px'
+                        }}
+                      />
+                      {profileImage && <p style={{ fontSize: '12px', color: '#10b981', marginTop: '4px' }}>Selected: {profileImage.name}</p>}
+                    </div>
+                    <div style={{ gridColumn: 'span 2' }}>
+                      <label style={{ display: 'block', fontSize: '14px', fontWeight: '600', marginBottom: '8px' }}>Government ID</label>
+                      <input
+                        type="file"
+                        accept="image/*,.pdf"
+                        onChange={(e) => setGovernmentID(e.target.files[0])}
+                        style={{
+                          width: '100%',
+                          padding: '10px 14px',
+                          border: '1px solid #e5e7eb',
+                          borderRadius: '8px',
+                          fontSize: '14px'
+                        }}
+                      />
+                      {governmentID && <p style={{ fontSize: '12px', color: '#10b981', marginTop: '4px' }}>Selected: {governmentID.name}</p>}
+                    </div>
+                    <div style={{ gridColumn: 'span 2' }}>
+                      <label style={{ display: 'block', fontSize: '14px', fontWeight: '600', marginBottom: '8px' }}>
+                        Experience Certificates / Resume ({experienceCertificates.length}/{MAX_CERTS})
+                      </label>
+                      {/* Har baar chune gaye certificate list me JUDTE hain — ek ek
+                          karke ya ek saath kai chun sakte hain. */}
+                      <input
+                        type="file"
+                        accept="image/*,.pdf"
+                        multiple
+                        disabled={experienceCertificates.length >= MAX_CERTS}
+                        onChange={(e) => {
+                          const picked = Array.from(e.target.files || []);
+                          const room = MAX_CERTS - experienceCertificates.length;
+                          if (picked.length > room) toast.error(`You can add up to ${MAX_CERTS} certificates`);
+                          setExperienceCertificates([...experienceCertificates, ...picked.slice(0, room)]);
+                          e.target.value = '';
+                        }}
+                        style={{
+                          width: '100%',
+                          padding: '10px 14px',
+                          border: '1px solid #e5e7eb',
+                          borderRadius: '8px',
+                          fontSize: '14px'
+                        }}
+                      />
+                      {experienceCertificates.map((file, i) => (
+                        <div key={`${file.name}-${i}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '12px', color: '#10b981', marginTop: '6px' }}>
+                          <span>{i + 1}. {file.name}</span>
+                          <button
+                            type="button"
+                            onClick={() => setExperienceCertificates(experienceCertificates.filter((_, j) => j !== i))}
+                            style={{ border: 'none', background: 'none', color: '#ef4444', cursor: 'pointer', fontSize: '12px' }}
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      ))}
                     </div>
                   </form>
                 </div>
