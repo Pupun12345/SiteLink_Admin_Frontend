@@ -322,22 +322,119 @@ export default function AdminSettings() {
       <Sidebar onLogout={handleLogout} />
 
       <main className="dashboard-content admin-settings-content">
-        <header className="admin-settings-header">
-          <div>
-            <h1>Admin Settings</h1>
-            <p>Manage your account preferences and security protocols.</p>
+
+        <header
+          className="admin-settings-header"
+          style={{
+            display: 'flex',
+            flexDirection: 'row',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            alignContent: 'center',
+            gap: '12px',
+            width: '100%',
+            height: 'auto',
+            minHeight: '0',
+            maxHeight: 'none',
+            padding: '20px',
+            margin: '0 0 20px 0',
+            boxSizing: 'border-box',
+            flex: '0 0 auto',
+            overflow: 'visible'
+          }}
+        >
+          {/* Header Title */}
+          <div
+            className="admin-settings-header-left"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              flex: '1 1 200px',
+              minWidth: '0',
+              maxWidth: '100%',
+              gap: '5px',
+              margin: 0
+            }}
+          >
+            <h1
+              style={{
+                margin: 0,
+                lineHeight: 1.2,
+                overflowWrap: 'anywhere'
+              }}
+            >
+              Admin Settings
+            </h1>
+
+            <p
+              style={{
+                margin: 0,
+                lineHeight: 1.5,
+                maxWidth: '100%',
+                overflowWrap: 'anywhere'
+              }}
+            >
+              Manage your account preferences and security protocols.
+            </p>
           </div>
 
-          <div className="admin-settings-header-actions">
-            <button type="button" className="mini-icon-btn" aria-label="Notifications" onClick={() => navigate("/admin/notifications")}>
+          {/* Header Actions */}
+          <div
+            className="admin-settings-header-actions"
+            style={{
+              display: 'flex',
+              flexDirection: 'row',
+              flexWrap: 'nowrap',
+              alignItems: 'center',
+              justifyContent: 'flex-end',
+              gap: '10px',
+              flex: '0 0 auto',
+              width: 'auto',
+              minWidth: '0',
+              maxWidth: '100%',
+              height: 'auto',
+              margin: 0,
+              padding: 0
+            }}
+          >
+            <button
+              type="button"
+              className="admin-settings-icon-btn"
+              aria-label="Notifications"
+              onClick={() => navigate("/admin/notifications")}
+              style={{
+                flex: '0 0 auto',
+                margin: 0
+              }}
+            >
               <Bell size={16} />
             </button>
-            <button type="button" className="save-btn" onClick={handleSaveProfile}>
+
+            <button
+              type="button"
+              className="admin-settings-save-btn"
+              onClick={handleSaveProfile}
+              style={{
+                display: 'inline-flex',
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: '7px',
+                flex: '0 0 auto',
+                width: 'auto',
+                height: 'auto',
+                minWidth: '0',
+                margin: 0,
+                whiteSpace: 'nowrap'
+              }}
+            >
               <Save size={14} />
               Save Changes
             </button>
           </div>
         </header>
+
 
         {message.text && (
           <div className={`message-banner ${message.type}`}>
@@ -505,21 +602,82 @@ export default function AdminSettings() {
 
 
 
+
         {!adminUser ? (
-          <section className="settings-panel">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-              <h2>
+          <section
+            className="settings-panel"
+            style={{
+              width: '100%',
+              minWidth: 0,
+              maxWidth: '100%',
+              boxSizing: 'border-box',
+              overflow: 'hidden'
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                justifyContent: 'space-between',
+                alignItems: 'center',
+                gap: '14px',
+                width: '100%',
+                minWidth: 0,
+                marginBottom: '20px',
+                boxSizing: 'border-box'
+              }}
+            >
+              <h2 style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px',
+                minWidth: 0,
+                margin: 0
+              }}>
                 <Users size={16} />
                 Admin Users Management
               </h2>
-              <button type="button" className="save-btn" onClick={() => setShowCreateModal(true)}>
+
+              <button
+                type="button"
+                className="save-btn"
+                onClick={() => setShowCreateModal(true)}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '6px',
+                  flex: '0 1 auto',
+                  maxWidth: '100%',
+                  whiteSpace: 'nowrap'
+                }}
+              >
                 <Plus size={14} />
                 Create Admin User
               </button>
             </div>
 
-            <div className="admin-users-table">
-              <table>
+            <div
+              className="admin-users-table"
+              style={{
+                display: 'block',
+                width: '100%',
+                maxWidth: '100%',
+                minWidth: 0,
+                overflowX: 'auto',
+                overflowY: 'hidden',
+                WebkitOverflowScrolling: 'touch',
+                boxSizing: 'border-box'
+              }}
+            >
+              <table
+                style={{
+                  width: '100%',
+                  minWidth: '720px',
+                  borderCollapse: 'collapse',
+                  boxSizing: 'border-box'
+                }}
+              >
                 <thead>
                   <tr>
                     <th>Name</th>
@@ -530,11 +688,13 @@ export default function AdminSettings() {
                     <th>Actions</th>
                   </tr>
                 </thead>
+
                 <tbody>
                   {adminUsers.map((user) => (
                     <tr key={user._id}>
                       <td>{user.name}</td>
                       <td>{user.email}</td>
+
                       <td>
                         <label className="switch">
                           <input
@@ -545,6 +705,7 @@ export default function AdminSettings() {
                           <span className="slider" />
                         </label>
                       </td>
+
                       <td>
                         <label className="switch">
                           <input
@@ -555,6 +716,7 @@ export default function AdminSettings() {
                           <span className="slider" />
                         </label>
                       </td>
+
                       <td>
                         <label className="switch">
                           <input
@@ -565,6 +727,7 @@ export default function AdminSettings() {
                           <span className="slider" />
                         </label>
                       </td>
+
                       <td>
                         <button
                           type="button"
@@ -581,6 +744,7 @@ export default function AdminSettings() {
             </div>
           </section>
         ) : ("")}
+
 
         {showCreateModal && (
           <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0, 0, 0, 0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000 }} onClick={() => setShowCreateModal(false)}>

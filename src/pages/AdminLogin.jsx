@@ -150,11 +150,10 @@ export default function AdminLogin() {
               <div className="form-field">
                 <label htmlFor="email">Email Address</label>
                 <div className="input-wrapper">
-                  <Mail className="input-icon" size={17} />
                   <input
                     id="email"
                     type="email"
-                    placeholder="Enter your email address"
+                    placeholder="✉ Enter your email address"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     autoComplete="username"
@@ -166,11 +165,10 @@ export default function AdminLogin() {
               <div className="form-field">
                 <label htmlFor="password">Password</label>
                 <div className="input-wrapper">
-                  <Lock className="input-icon" size={17} />
                   <input
                     id="password"
                     type="password"
-                    placeholder="Enter your password"
+                    placeholder="🔒 Enter your password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     autoComplete="current-password"

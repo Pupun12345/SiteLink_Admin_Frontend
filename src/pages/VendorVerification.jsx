@@ -446,25 +446,86 @@ export default function VendorVerification() {
         <Sidebar onLogout={handleLogout} />
 
         <main className="verification-main">
-          <header className="verification-topbar">
-            <div className="search-bar">
-              <Search size={18} />
-              <input
-                type="text"
-                placeholder="Search vendors, ID or company..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-              />
+          <header
+            className="verification-topbar"
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: '14px',
+              width: '100%',
+              minWidth: 0,
+              height: 'auto',
+              boxSizing: 'border-box'
+            }}
+          >
+            <div
+              className="verification-header-left"
+              style={{ flex: '1 1 220px', minWidth: 0, maxWidth: '100%' }}
+            >
+              <h1>Vendor Verification</h1>
+              <p>Review and manage vendor certifications for construction projects.</p>
             </div>
-            <div className="topbar-actions">
-              <button className="icon-btn">
+            <div
+              className="topbar-actions"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'minmax(0, 1fr) auto auto',
+                alignItems: 'center',
+                gap: '10px',
+                flex: '1 1 360px',
+                width: '100%',
+                minWidth: 0,
+                boxSizing: 'border-box'
+              }}
+            >
+              <div
+                className="search-bar"
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  width: '100%',
+                  minWidth: 0,
+                  boxSizing: 'border-box',
+                  overflow: 'hidden',
+                  gridColumn: '1'
+                }}
+              >
+                <Search size={18} style={{ flex: '0 0 auto' }} />
+                <input
+                  type="text"
+                  placeholder="Search vendors, ID or company..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  style={{ width: '100%', minWidth: 0, flex: '1 1 auto', boxSizing: 'border-box' }}
+                />
+              </div>
+              <button
+                className="icon-btn"
+                style={{ gridColumn: '2', justifySelf: 'center', flex: '0 0 auto' }}
+              >
                 <Bell size={20} />
                 <span className="notification-badge"></span>
               </button>
-              <div className="user-menu">
-                <div className="user-avatar">
+              <div
+                className="user-menu"
+                style={{
+                  gridColumn: '3',
+                  justifySelf: 'end',
+                  display: 'flex',
+                  alignItems: 'center',
+                  minWidth: 'fit-content',
+                  flex: '0 0 auto'
+                }}
+              >
+                <div className="user-avatar" style={{ flex: '0 0 auto' }}>
                   {profile.imageUrl ? (
-                    <img src={profile.imageUrl} alt="Admin" />
+                    <img
+                      src={profile.imageUrl}
+                      alt="Admin"
+                      style={{ display: 'block', width: '100%', height: '100%', objectFit: 'cover', borderRadius: 'inherit' }}
+                    />
                   ) : (
                     <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: '#2b3f57', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: '14px', fontWeight: '600' }}>
                       {profile.name ? profile.name[0].toUpperCase() : 'A'}
@@ -472,28 +533,34 @@ export default function VendorVerification() {
                   )}
                 </div>
               </div>
-            </div>
-          </header>
-
-          <div className="verification-content">
-            <div className="page-header">
-              <div>
-                <h1>Vendor Verification</h1>
-                <p className="page-subtitle">Review and manage vendor certifications for construction projects.</p>
-              </div>
-              <div style={{ display: 'flex', gap: '12px' }}>
-                <button className="export-btn" onClick={() => { setLoading(true); fetchVendors(); }}>â†» Refresh</button>
-                <button className="export-btn" onClick={handleExportCSV}>
+              <div
+                className="verification-page-actions"
+                style={{
+                  gridColumn: '1 / -1',
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'flex-end',
+                  gap: '10px',
+                  width: '100%',
+                  minWidth: 0,
+                  boxSizing: 'border-box'
+                }}
+              >
+                <button className="export-btn" onClick={() => { setLoading(true); fetchVendors(); }} style={{ flex: '1 1 110px', minWidth: 0, justifyContent: 'center' }}>↻ Refresh</button>
+                <button className="export-btn" onClick={handleExportCSV} style={{ flex: '1 1 130px', minWidth: 0, justifyContent: 'center' }}>
                   <Download size={18} />
                   Export CSV
                 </button>
-                <button className="add-btn" onClick={() => setShowAddForm(!showAddForm)}>
+                <button className="add-btn" onClick={() => setShowAddForm(!showAddForm)} style={{ flex: '1 1 130px', minWidth: 0, justifyContent: 'center' }}>
                   <Plus size={18} />
                   {showAddForm ? 'Cancel' : 'Add Vendor'}
                 </button>
               </div>
             </div>
+          </header>
 
+          <div className="verification-content">
             {showAddForm && (
               <div style={{ background: 'white', border: '1px solid #e5e7eb', borderRadius: '12px', padding: '24px', marginBottom: '24px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}>
                 <h3 style={{ margin: '0 0 20px 0', fontSize: '18px', fontWeight: '700' }}>Add New Vendor</h3>
@@ -616,12 +683,52 @@ export default function VendorVerification() {
               </div>
             </div>
 
-            <div className="filters-section">
-              <div className="filter-group">
-                <div className="filter-dropdown">
-                  <button className="filter-btn" onClick={() => setShowFilterDropdown(!showFilterDropdown)}>
-                    Filter: {statusFilter === 'all' ? 'All Status' : statusFilter.charAt(0).toUpperCase() + statusFilter.slice(1)}
-                    <ChevronDown size={16} />
+            <div
+              className="filters-section"
+              style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'stretch',
+                justifyContent: 'flex-start',
+                gap: '12px',
+                width: '100%',
+                height: 'auto',
+                minHeight: '0',
+                maxHeight: 'none',
+                padding: '12px',
+                margin: '0 0 16px 0',
+                boxSizing: 'border-box',
+                flex: '0 0 auto',
+                alignContent: 'flex-start',
+                overflow: 'visible'
+              }}
+            >
+              <div
+                className="filter-group"
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(2, minmax(0, 1fr))',
+                  alignItems: 'center',
+                  gap: '10px',
+                  width: '100%',
+                  height: 'auto',
+                  minHeight: '0',
+                  margin: '0',
+                  padding: '0',
+                  boxSizing: 'border-box',
+                  flex: '0 0 auto'
+                }}
+              >
+                <div className="filter-dropdown" style={{ position: 'relative', width: '100%', minWidth: '0', boxSizing: 'border-box' }}>
+                  <button
+                    className="filter-btn"
+                    onClick={() => setShowFilterDropdown(!showFilterDropdown)}
+                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', width: '100%', minWidth: '0', height: '40px', padding: '0 12px', boxSizing: 'border-box', whiteSpace: 'nowrap', overflow: 'hidden' }}
+                  >
+                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', minWidth: '0' }}>
+                      Filter: {statusFilter === 'all' ? 'All Status' : statusFilter.charAt(0).toUpperCase() + statusFilter.slice(1)}
+                    </span>
+                    <ChevronDown size={16} style={{ flexShrink: 0 }} />
                   </button>
                   {showFilterDropdown && (
                     <div className="dropdown-menu">
@@ -631,10 +738,16 @@ export default function VendorVerification() {
                     </div>
                   )}
                 </div>
-                <div className="filter-dropdown">
-                  <button className="filter-btn" onClick={() => setShowSubscriptionDropdown(!showSubscriptionDropdown)}>
-                    Subscription: {subscriptionFilter === 'all' ? 'All' : subscriptionFilter === 'subscribed' ? 'Subscribed' : 'Not Subscribed'}
-                    <ChevronDown size={16} />
+                <div className="filter-dropdown" style={{ position: 'relative', width: '100%', minWidth: '0', boxSizing: 'border-box' }}>
+                  <button
+                    className="filter-btn"
+                    onClick={() => setShowSubscriptionDropdown(!showSubscriptionDropdown)}
+                    style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px', width: '100%', minWidth: '0', height: '40px', padding: '0 12px', boxSizing: 'border-box', whiteSpace: 'nowrap', overflow: 'hidden' }}
+                  >
+                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', minWidth: '0' }}>
+                      Subscription: {subscriptionFilter === 'all' ? 'All' : subscriptionFilter === 'subscribed' ? 'Subscribed' : 'Not Subscribed'}
+                    </span>
+                    <ChevronDown size={16} style={{ flexShrink: 0 }} />
                   </button>
                   {showSubscriptionDropdown && (
                     <div className="dropdown-menu">
@@ -645,7 +758,12 @@ export default function VendorVerification() {
                   )}
                 </div>
               </div>
-              <div className="results-count">SHOWING {paginatedVendors.length} OF {filteredVendors.length}</div>
+              <div
+                className="results-count"
+                style={{ display: 'block', width: '100%', height: 'auto', minHeight: '0', margin: '0', padding: '0', boxSizing: 'border-box', textAlign: 'left', flex: '0 0 auto' }}
+              >
+                SHOWING {paginatedVendors.length} OF {filteredVendors.length}
+              </div>
             </div>
 
             <div className="table-container">

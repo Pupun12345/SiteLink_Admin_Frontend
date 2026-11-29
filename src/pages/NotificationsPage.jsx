@@ -431,7 +431,10 @@ export default function NotificationsPage() {
 
       <main className="notifications-content">
         <header className="notifications-topbar">
-          <h1>Notifications Management</h1>
+          <div className="notifications-topbar-left">
+            <h1>Notifications</h1>
+            <p>Manage and track all system and user alerts across the platform.</p>
+          </div>
 
           <div className="notifications-topbar-right">
             <div className="notifications-search">
@@ -446,51 +449,34 @@ export default function NotificationsPage() {
 
             <button 
               type="button" 
-              className="mini-icon-btn" 
+              className="notif-icon-btn" 
               onClick={generateSystemNotifications}
               disabled={refreshing}
               title="Generate system notifications"
             >
               <RefreshCw size={15} className={refreshing ? 'spinning' : ''} />
             </button>
-          </div>
-        </header>
 
-        <section className="notifications-title-row">
-          <div>
-            <h2>Alert History</h2>
-            <p>Manage and track all system and user alerts across the platform.</p>
-            {error && (
-              <div className="error-message">
-                <AlertTriangle size={16} />
-                {error}
-              </div>
-            )}
-          </div>
-
-          <div className="title-actions">
             <button 
               type="button" 
-              className="ghost-action-btn"
+              className="notif-icon-btn"
               onClick={markAllAsRead}
               disabled={loading}
+              title="Mark all as read"
             >
               <CheckCheck size={15} />
-              Mark all as read
             </button>
+
             <button 
               type="button" 
-              className="primary-action-btn"
-              onClick={() => {
-                console.log('Create notification button clicked');
-                setShowCreateModal(true);
-              }}
+              className="notif-create-btn"
+              onClick={() => setShowCreateModal(true)}
             >
               <Plus size={15} />
-              Create Notification
+              Create
             </button>
           </div>
-        </section>
+        </header>
 
         <section className="notification-panel">
           <div className="notification-tabs">
