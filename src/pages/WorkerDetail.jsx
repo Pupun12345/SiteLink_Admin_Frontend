@@ -29,6 +29,7 @@ import FileViewer from '../components/FileViewer';
 import { useFileDownload } from '../hooks/useFileDownload';
 import { getFileUrl, getFileName } from '../utils/fileUtils';
 import { experienceText } from '../components/ExperienceField';
+import { EDUCATION_LEVELS, educationText } from '../components/EducationField';
 const BACKEND_URL = import.meta.env.VITE_API_URL;
 
 export default function WorkerDetail() {
@@ -261,6 +262,23 @@ export default function WorkerDetail() {
         ? prev.filter(id => id !== skillId)
         : [...prev, skillId]
     );
+  };
+
+  // ── Education (chips wali key) — seedha save ─────────────────────
+  const [savingEducation, setSavingEducation] = useState(false);
+  const handleEducationChange = async (value) => {
+    const prev = worker.education || '';
+    setWorker((w) => ({ ...w, education: value || null }));
+    setSavingEducation(true);
+    try {
+      await api.put(`/admin/users/${id}`, { education: value });
+      toast.showToast(value ? `Education set to ${educationText(value)}` : 'Education cleared', { type: 'success' });
+    } catch (err) {
+      setWorker((w) => ({ ...w, education: prev || null }));
+      toast.showToast(err.response?.data?.message || 'Failed to update education', { type: 'error' });
+    } finally {
+      setSavingEducation(false);
+    }
   };
 
   const handleApprove = () => {
@@ -512,6 +530,21 @@ export default function WorkerDetail() {
                   <div className="stat-item" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <div className="stat-label" style={{ fontSize: '11px', fontWeight: '600', color: '#9ca3af', letterSpacing: '0.5px' }}>EXPERIENCE</div>
                     <div className="stat-value" style={{ fontSize: '15px', fontWeight: '600', color: '#1f2937' }}>{worker.experience}</div>
+                  </div>
+                  <div className="stat-item" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                    <div className="stat-label" style={{ fontSize: '11px', fontWeight: '600', color: '#9ca3af', letterSpacing: '0.5px' }}>EDUCATION</div>
+                    {/* Admin yahin se badal sakta hai — app me bhi wahi dikhta hai */}
+                    <select
+                      value={worker.education || ''}
+                      onChange={(e) => handleEducationChange(e.target.value)}
+                      disabled={savingEducation}
+                      style={{ fontSize: '14px', fontWeight: '600', color: '#1f2937', border: '1px solid #e5e7eb', borderRadius: 6, padding: '4px 6px', background: '#fff' }}
+                    >
+                      <option value="">Not specified</option>
+                      {EDUCATION_LEVELS.map((e) => (
+                        <option key={e.key} value={e.key}>{e.label}</option>
+                      ))}
+                    </select>
                   </div>
                   <div className="stat-item" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <div className="stat-label" style={{ fontSize: '11px', fontWeight: '600', color: '#9ca3af', letterSpacing: '0.5px' }}>EXPECTED WAGE</div>

@@ -17,6 +17,7 @@ import api from '../api/axios';
 import './WorkerVerification.css';
 import { hasPermission, usePermissions } from '../hooks/usePermissions';
 import FileViewer from '../components/FileViewer';
+import EducationField from '../components/EducationField';
 const BACKEND_URL = import.meta.env.VITE_API_URL;
 
 export default function WorkerVerification() {
@@ -41,6 +42,7 @@ export default function WorkerVerification() {
     dateOfBirth: '',
     gender: '',
     totalExperience: '',
+    education: '',
     experienceDescription: '',
     workStateID: '',
     workCityID: '',
@@ -266,6 +268,7 @@ export default function WorkerVerification() {
       if (formData.dateOfBirth) profileData.append('dateOfBirth', formData.dateOfBirth);
       if (formData.gender) profileData.append('gender', formData.gender);
       if (formData.totalExperience) profileData.append('totalExperience', formData.totalExperience);
+      if (formData.education) profileData.append('education', formData.education);
       if (formData.experienceDescription) profileData.append('experienceDescription', formData.experienceDescription);
       if (formData.workStateID) profileData.append('workStateID', formData.workStateID);
       if (formData.workCityID) profileData.append('workCityID', formData.workCityID);
@@ -287,7 +290,7 @@ export default function WorkerVerification() {
       });
 
       toast.success('Worker added successfully!', { id: loadingToast });
-      setFormData({ name: '', nomineeName: '', phone: '', primarySkillId: '', secondarySkillId: [], otherSkill: '', dateOfBirth: '', gender: '', totalExperience: '', experienceDescription: '', workStateID: '', workCityID: '', willingtoRelocate: false, salaryType: 'daily', salary: '', location: '' });
+      setFormData({ name: '', nomineeName: '', phone: '', primarySkillId: '', secondarySkillId: [], otherSkill: '', dateOfBirth: '', gender: '', totalExperience: '', education: '', experienceDescription: '', workStateID: '', workCityID: '', willingtoRelocate: false, salaryType: 'daily', salary: '', location: '' });
       setProfileImage(null);
       setWorkSamplesPhoto([]);
       setExperienceCertificates([]);
@@ -315,7 +318,7 @@ export default function WorkerVerification() {
 
   const handleCancelAdd = () => {
     setShowAddForm(false);
-    setFormData({ name: '', nomineeName: '', phone: '', primarySkillId: '', secondarySkillId: [], otherSkill: '', dateOfBirth: '', gender: '', totalExperience: '', experienceDescription: '', workStateID: '', workCityID: '', willingtoRelocate: false, salaryType: 'daily', salary: '', location: '' });
+    setFormData({ name: '', nomineeName: '', phone: '', primarySkillId: '', secondarySkillId: [], otherSkill: '', dateOfBirth: '', gender: '', totalExperience: '', education: '', experienceDescription: '', workStateID: '', workCityID: '', willingtoRelocate: false, salaryType: 'daily', salary: '', location: '' });
     setProfileImage(null);
     setWorkSamplesPhoto([]);
     setExperienceCertificate(null);
@@ -629,6 +632,13 @@ export default function WorkerVerification() {
                           borderRadius: '8px',
                           fontSize: '14px'
                         }}
+                      />
+                    </div>
+                    <div style={{ gridColumn: '1 / -1' }}>
+                      <label style={{ display: 'block', fontSize: '14px', fontWeight: '600', marginBottom: '8px' }}>Highest Education</label>
+                      <EducationField
+                        value={formData.education}
+                        onChange={(v) => setFormData({ ...formData, education: v })}
                       />
                     </div>
                     <div>
