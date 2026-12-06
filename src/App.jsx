@@ -2,6 +2,7 @@ import UserManagement from './pages/UserManagement';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import AdminLogin from './pages/AdminLogin';
 import AdminDashboard from './pages/AdminDashboard';
+import DashboardHome from './pages/DashboardHome';
 import VendorVerification from './pages/VendorVerification';
 import WorkerVerification from './pages/WorkerVerification';
 import VendorDetails from './pages/VendorDetails';
@@ -41,6 +42,15 @@ function App() {
         <Route path="/admin/login" element={<AdminLogin />} />
         <Route
           path="/admin/dashboard"
+          element={
+            <ProtectedRoute>
+              <DashboardHome />
+            </ProtectedRoute>
+          }
+        />
+        {/* Purana dashboard — wapas chahiye ho to yahan */}
+        <Route
+          path="/admin/dashboard-classic"
           element={
             <ProtectedRoute>
               <AdminDashboard />

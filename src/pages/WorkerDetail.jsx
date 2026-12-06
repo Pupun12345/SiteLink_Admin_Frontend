@@ -32,6 +32,11 @@ import { experienceText } from '../components/ExperienceField';
 import { EDUCATION_LEVELS, educationText } from '../components/EducationField';
 const BACKEND_URL = import.meta.env.VITE_API_URL;
 
+// Experience certificate / resume ka apna alag section hai — Documents card
+// me sirf pehchaan ke documents (Government ID). Pehle wahi certificate
+// dono jagah dikhta tha.
+const isIdDoc = (d) => d.type !== 'EXPERIENCE PROOF';
+
 export default function WorkerDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -773,15 +778,15 @@ export default function WorkerDetail() {
               {/* Documents & Identity Verification */}
               <div className="card documents-card">
                 <div className="card-header">
-                  <div className="card-title">Documents & Identity Verification</div>
-                  {worker.documents && worker.documents.length > 0 && (
-                    <span className="verified-count">{worker.documents.length} Available</span>
+                  <div className="card-title">Identity Documents</div>
+                  {worker.documents.filter(isIdDoc).length > 0 && (
+                    <span className="verified-count">{worker.documents.filter(isIdDoc).length} uploaded</span>
                   )}
                 </div>
                 <div className="documents-content">
-                  {worker.documents && worker.documents.length > 0 ? (
+                  {worker.documents.filter(isIdDoc).length > 0 ? (
                     <div className="documents-grid">
-                      {worker.documents.map((doc, index) => (
+                      {worker.documents.filter(isIdDoc).map((doc, index) => (
                         <div key={index} className="document-card" style={{ position: 'relative' }}>
                           <div className={`document-icon ${doc.name.toLowerCase().includes('aadhaar') ? 'aadhaar' : doc.name.toLowerCase().includes('medical') ? 'medical' : 'police'}`}>
                             <FileText size={20} />
