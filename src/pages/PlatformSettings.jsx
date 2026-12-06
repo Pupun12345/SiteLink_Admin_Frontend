@@ -548,13 +548,37 @@ export default function PlatformSettings() {
 
       <main className="dashboard-content platform-settings-content">
 
-        <header className="platform-header">
-          <div>
+        <header
+          className="platform-header"
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: '14px',
+            width: '100%',
+            minWidth: 0,
+            boxSizing: 'border-box'
+          }}
+        >
+          <div className="platform-header-left" style={{ flex: '1 1 240px', minWidth: 0 }}>
             <h1>Platform Settings</h1>
             <p>Manage global system configurations and business rules.</p>
           </div>
 
-          <div className="platform-header-actions">
+          <div
+            className="platform-header-actions"
+            style={{
+              display: 'flex',
+              flex: '0 1 auto',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              justifyContent: 'flex-end',
+              gap: '10px',
+              minWidth: 0,
+              maxWidth: '100%'
+            }}
+          >
             <button
               type="button"
               className="platform-icon-btn"
@@ -585,9 +609,33 @@ export default function PlatformSettings() {
           </div>
         )}
 
-        <div className="platform-grid">
-          <section className="platform-card main-card">
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '16px' }}>
+        <div
+          className="platform-grid"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 600px), 1fr))',
+            alignItems: 'start',
+            gap: '20px',
+            width: '100%',
+            minWidth: 0,
+            boxSizing: 'border-box'
+          }}
+        >
+          <section
+            className="platform-card main-card"
+            style={{ width: '100%', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}
+          >
+            <div style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: '12px',
+              width: '100%',
+              minWidth: 0,
+              marginBottom: '16px',
+              boxSizing: 'border-box'
+            }}>
               <div>
                 <h2>Subscription Plans</h2>
                 <p>Create and manage pricing plans for workers and vendors.</p>
@@ -604,8 +652,20 @@ export default function PlatformSettings() {
             ) : plans.length === 0 ? (
               <p style={{ color: '#9ca3af', fontSize: '14px' }}>No plans created yet. Click "Add Plan" to get started.</p>
             ) : (
-              <div className="pricing-table-wrapper">
-              <table className="pricing-table">
+              <div
+                className="pricing-table-wrapper"
+                style={{
+                  display: 'block',
+                  width: '100%',
+                  maxWidth: '100%',
+                  minWidth: 0,
+                  overflowX: 'auto',
+                  overflowY: 'hidden',
+                  WebkitOverflowScrolling: 'touch',
+                  boxSizing: 'border-box'
+                }}
+              >
+              <table className="pricing-table" style={{ minWidth: '680px', width: '100%', borderCollapse: 'collapse' }}>
                 <thead>
                   <tr>
                     <th>Plan Name</th>
@@ -657,11 +717,36 @@ export default function PlatformSettings() {
             )}
           </section>
 
-          <aside className="platform-side-stack">
-            <section className="platform-card">
+          <aside
+            className="platform-side-stack"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '16px',
+              width: '100%',
+              minWidth: 0,
+              maxWidth: '100%',
+              boxSizing: 'border-box'
+            }}
+          >
+            <section
+              className="platform-card"
+              style={{ width: '100%', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}
+            >
               <h3>Skills Management</h3>
               <p>Add skills for workers and vendors.</p>
-              <div className="skill-input-group">
+              <div
+                className="skill-input-group"
+                style={{
+                  display: 'flex',
+                  flexWrap: 'nowrap',
+                  alignItems: 'stretch',
+                  gap: '8px',
+                  width: '100%',
+                  minWidth: 0,
+                  boxSizing: 'border-box'
+                }}
+              >
                 <input
                   type="text"
                   value={newSkill}
@@ -669,17 +754,45 @@ export default function PlatformSettings() {
                   placeholder="Enter skill name"
                   onKeyPress={(e) => e.key === 'Enter' && handleAddSkill()}
                   className="skill-input"
+                  style={{ flex: '1 1 auto', width: '1%', minWidth: 0, boxSizing: 'border-box' }}
                 />
-                <button type="button" onClick={handleAddSkill} className="skill-add-btn">Add</button>
+                <button
+                  type="button"
+                  onClick={handleAddSkill}
+                  className="skill-add-btn"
+                  style={{ flex: '0 0 auto', whiteSpace: 'nowrap' }}
+                >
+                  Add
+                </button>
               </div>
-              <div className="skills-list">
+              <div
+                className="skills-list"
+                style={{
+                  width: '100%',
+                  minWidth: 0,
+                  maxWidth: '100%',
+                  boxSizing: 'border-box',
+                  overflowX: 'hidden'
+                }}
+              >
                 {skillsLoading ? (
                   <p className="no-skills-text">Loading skills...</p>
                 ) : skills.length > 0 ? (
                   skills.map((skill) => (
-                    <div key={skill.id} className="skill-item">
+                    <div
+                      key={skill.id}
+                      className="skill-item"
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        gap: '8px',
+                        width: '100%',
+                        minWidth: 0,
+                        boxSizing: 'border-box'
+                      }}
+                    >
                       <span className="skill-id">{skill.id}</span>
-                      <span className="skill-name">{skill.name}</span>
+                      <span className="skill-name" style={{ flex: '1 1 auto', minWidth: 0, overflowWrap: 'anywhere' }}>{skill.name}</span>
                       <button
                         type="button"
                         onClick={() => handleDeleteSkill(skill.name)}
@@ -697,12 +810,22 @@ export default function PlatformSettings() {
               </div>
             </section>
 
-            <section className="platform-card">
+            <section
+              className="platform-card"
+              style={{ width: '100%', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}
+            >
               <h3>Language Settings</h3>
               <p>Set the default platform language.</p>
               <select
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
+                style={{
+                  display: 'block',
+                  width: '100%',
+                  maxWidth: '100%',
+                  minWidth: 0,
+                  boxSizing: 'border-box'
+                }}
               >
                 <option>English (United States)</option>
                 <option>English (United Kingdom)</option>
@@ -711,51 +834,105 @@ export default function PlatformSettings() {
               </select>
             </section>
 
-            <section className="platform-card">
+            <section
+              className="platform-card"
+              style={{ width: '100%', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}
+            >
               <h3>Notification Settings</h3>
               <p>Configure how admins receive updates.</p>
-              <label>
+              <label style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                width: '100%',
+                minWidth: 0,
+                boxSizing: 'border-box',
+                flexWrap: 'wrap'
+              }}>
                 <input
                   type="checkbox"
                   checked={notifications.systemAlerts}
                   onChange={() => handleNotificationChange('systemAlerts')}
                 />
-                <span>System Alerts</span>
+                <span style={{ flex: 1, minWidth: 0 }}>System Alerts</span>
               </label>
-              <label>
+              <label style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                width: '100%',
+                minWidth: 0,
+                boxSizing: 'border-box',
+                flexWrap: 'wrap'
+              }}>
                 <input
                   type="checkbox"
                   checked={notifications.subscriptionNotifications}
                   onChange={() => handleNotificationChange('subscriptionNotifications')}
                 />
-                <span>Subscription Notifications</span>
+                <span style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>Subscription Notifications</span>
               </label>
-              <label>
+              <label style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '10px',
+                width: '100%',
+                minWidth: 0,
+                boxSizing: 'border-box',
+                flexWrap: 'wrap'
+              }}>
                 <input
                   type="checkbox"
                   checked={notifications.userNotifications}
                   onChange={() => handleNotificationChange('userNotifications')}
                 />
-                <span>User Notifications</span>
+                <span style={{ flex: 1, minWidth: 0 }}>User Notifications</span>
               </label>
             </section>
           </aside>
 
-          <section className="platform-card main-card verification-card">
+          <section
+            className="platform-card main-card verification-card"
+            style={{ width: '100%', minWidth: 0, maxWidth: '100%', boxSizing: 'border-box' }}
+          >
             <h2>Verification Rules</h2>
             <p>Control mandatory documentation for onboarding.</p>
 
-            <div className="rule-columns">
+            <div
+              className="rule-columns"
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 260px), 1fr))',
+                gap: '16px',
+                width: '100%',
+                minWidth: 0,
+                alignItems: 'start',
+                boxSizing: 'border-box'
+              }}
+            >
               <div>
                 <h4>Worker Requirements</h4>
                 {workerRules.map((rule) => (
-                  <div className="rule-row" key={rule.key}>
-                    <span>{rule.name}</span>
+                  <div
+                    className="rule-row"
+                    key={rule.key}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '12px',
+                      width: '100%',
+                      minWidth: 0,
+                      boxSizing: 'border-box'
+                    }}
+                  >
+                    <span style={{ flex: '1 1 auto', minWidth: 0, overflowWrap: 'anywhere' }}>{rule.name}</span>
                     <input
                       type="checkbox"
                       checked={rule.enabled}
                       onChange={() => handleWorkerRuleToggle(rule.key)}
                       className="rule-toggle-input"
+                      style={{ flex: '0 0 auto' }}
                     />
                   </div>
                 ))}
@@ -764,13 +941,26 @@ export default function PlatformSettings() {
               <div>
                 <h4>Vendor Requirements</h4>
                 {vendorRules.map((rule) => (
-                  <div className="rule-row" key={rule.key}>
-                    <span>{rule.name}</span>
+                  <div
+                    className="rule-row"
+                    key={rule.key}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '12px',
+                      width: '100%',
+                      minWidth: 0,
+                      boxSizing: 'border-box'
+                    }}
+                  >
+                    <span style={{ flex: '1 1 auto', minWidth: 0, overflowWrap: 'anywhere' }}>{rule.name}</span>
                     <input
                       type="checkbox"
                       checked={rule.enabled}
                       onChange={() => handleVendorRuleToggle(rule.key)}
                       className="rule-toggle-input"
+                      style={{ flex: '0 0 auto' }}
                     />
                   </div>
                 ))}
@@ -793,7 +983,13 @@ export default function PlatformSettings() {
                   <input value={planForm.planName} onChange={e => setPlanForm(p => ({ ...p, planName: e.target.value }))} style={{ width: '100%', padding: '9px 12px', border: '1px solid #e5e7eb', borderRadius: '8px', fontSize: '14px' }} />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px' }}>
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 140px), 1fr))',
+                  gap: '12px',
+                  width: '100%',
+                  minWidth: 0
+                }}>
                   <div>
                     <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', marginBottom: '6px', color: '#374151' }}>For *</label>
                     <select value={planForm.userType} onChange={e => setPlanForm(p => ({ ...p, userType: e.target.value }))} style={{ width: '100%', padding: '9px 12px', border: '1px solid #e5e7eb', borderRadius: '8px', fontSize: '14px' }}>
