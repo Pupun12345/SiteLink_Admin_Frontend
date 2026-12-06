@@ -1,0 +1,121 @@
+/* ═══════════════════════════════════════════════════════════════════
+   UI POLISH — har page par thodi si safai (ek hi jagah se)
+   ═══════════════════════════════════════════════════════════════════
+   Rahul ka design wahi rehta hai — rang, layout, header sab. Ye file
+   sirf woh chhoti cheezein jodti hai jo kai pages par missing thi:
+   hover / focus, table ke numbers, form fields, buttons ka feedback,
+   modal, scrollbar, mobile par table scroll.
+
+   Sab kuch `html.ui-polish` ke andar hai. Band karna ho to:
+   - browser me ?polish=off (us browser me yaad rehta hai, ?polish=on se wapas)
+   - ya main.jsx me ek line hata do.
+   ═══════════════════════════════════════════════════════════════════ */
+
+.ui-polish body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.ui-polish ::selection { background: #dbe7fd; color: #172033; }
+
+/* ── Scrollbar: patla, shaant ─────────────────────────────────── */
+.ui-polish * { scrollbar-width: thin; scrollbar-color: #cdd3dd transparent; }
+.ui-polish *::-webkit-scrollbar { width: 9px; height: 9px; }
+.ui-polish *::-webkit-scrollbar-track { background: transparent; }
+.ui-polish *::-webkit-scrollbar-thumb {
+  background: #cdd3dd;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.ui-polish *::-webkit-scrollbar-thumb:hover { background: #aab3c1; background-clip: padding-box; }
+
+/* ── Keyboard focus: sirf keyboard par saaf ring ──────────────── */
+.ui-polish :is(button, a, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid #2463eb;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* ── Buttons: hover / dabane ka ehsaas ────────────────────────── */
+.ui-polish button:not(:disabled) {
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease,
+    box-shadow .15s ease, transform .08s ease, opacity .15s ease;
+}
+.ui-polish button:not(:disabled):active { transform: translateY(1px); }
+.ui-polish button:disabled { cursor: not-allowed; opacity: .55; }
+/* Sidebar ke links / tabs hilne nahi chahiye */
+.ui-polish .sidebar button:active,
+.ui-polish [role="tab"]:active { transform: none; }
+
+/* ── Form fields: ek jaisa focus ──────────────────────────────── */
+.ui-polish :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea) {
+  transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.ui-polish :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea):focus {
+  outline: none;
+  border-color: #2463eb !important;
+  box-shadow: 0 0 0 3px rgba(36, 99, 235, .14);
+}
+.ui-polish :is(input, textarea)::placeholder { color: #9aa3b2; opacity: 1; }
+.ui-polish :is(input, select, textarea):disabled { background-color: #f4f6f9; cursor: not-allowed; }
+.ui-polish textarea { line-height: 1.5; }
+.ui-polish input[type="checkbox"], .ui-polish input[type="radio"] { accent-color: #2463eb; }
+
+/* ── Tables: numbers seedhe, row hover, mobile par scroll ─────── */
+.ui-polish table { font-variant-numeric: tabular-nums; }
+.ui-polish tbody tr { transition: background-color .12s ease; }
+.ui-polish tbody tr:hover > td { background-color: #f7f9fc; }
+@media (max-width: 900px) {
+  /* Table apne dabbe se bahar na nikle — andar hi side-scroll */
+  .ui-polish :is(.table-container, .table-wrapper, .table-wrap, [class*="table-wrap"], [class*="table-container"]) {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* ── Cards: halka, ek jaisa saya; click wale par hover ─────────── */
+.ui-polish :is(.card, [class$="-card"]):not(.dh-card):not(.dh-kpi) {
+  transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+}
+.ui-polish :is(.stat-card, .stat-box, .support-card, .platform-card, [class*="card-clickable"]):hover {
+  box-shadow: 0 6px 18px rgba(23, 32, 51, .07);
+}
+
+/* ── Modals: halka blur, aaram se khulna ──────────────────────── */
+.ui-polish :is(.modal-overlay, [class*="modal-overlay"]) {
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  animation: ui-fade .16s ease-out;
+}
+.ui-polish :is(.modal-overlay, [class*="modal-overlay"]) > :first-child {
+  animation: ui-rise .2s cubic-bezier(.2, .8, .2, 1);
+}
+@keyframes ui-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ui-rise { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: none; } }
+
+/* ── Khaali state: saaf aur beech me ──────────────────────────── */
+.ui-polish .no-data-state { text-align: center; padding: 28px 16px; }
+.ui-polish .no-data-icon { opacity: .35; }
+.ui-polish .no-data-text { font-weight: 600; color: #2c3445; margin: 10px 0 4px; }
+.ui-polish .no-data-subtext { color: #6b7486; font-size: 13px; margin: 0; }
+
+/* ── Pagination: current page saaf dikhe ──────────────────────── */
+.ui-polish :is(.page-btn, .pagination button) { min-width: 34px; font-variant-numeric: tabular-nums; }
+
+/* ── Links ────────────────────────────────────────────────────── */
+.ui-polish main a:not([class]) { text-underline-offset: 2px; }
+
+/* ── Images: tooti image ka jagah na bigde ────────────────────── */
+.ui-polish img { image-rendering: auto; }
+.ui-polish img[alt]:not([src]),
+.ui-polish img[src=""] { visibility: hidden; }
+
+/* ── Kam animation chahne walon ke liye ───────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .ui-polish *, .ui-polish *::before, .ui-polish *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
