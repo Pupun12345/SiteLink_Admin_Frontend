@@ -45,6 +45,7 @@ export default function SupportPage() {
         {/* HERO */}
         <div className="support-hero">
           <div className="support-hero-text">
+            <p className="support-eyebrow">Help &amp; support</p>
             <h1>How can we help you?</h1>
             <p>Reach out to the Smartnex team through any channel below. We're always ready to assist with your project.</p>
           </div>

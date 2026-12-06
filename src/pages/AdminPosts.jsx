@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FileText, Briefcase, Plus, Trash2, Eye, MessageCircle, ChevronDown, ChevronUp, Send, X } from 'lucide-react';
+import { FileText, Briefcase, Plus, Trash2, Eye, MessageCircle, ChevronDown, ChevronUp, Send, X, Building2, MapPin, IndianRupee } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import api from '../api/axios';
 import './AdminPosts.css';
@@ -248,6 +248,10 @@ export default function AdminPosts() {
           </div>
           <div className="ap-hero-right">
             <img src="/SiteLinkIcon.png" alt="SiteLink" className="ap-hero-logo" />
+            <button className="ap-create-btn" onClick={() => navigate('/admin/create-post')}>
+              <Plus size={16} />
+              Create Post
+            </button>
           </div>
         </div>
 
@@ -266,10 +270,6 @@ export default function AdminPosts() {
             <span className="ap-stat-num">{jobPosts.length}</span>
             <span className="ap-stat-label">Job Posts</span>
           </div>
-          <button className="ap-create-btn" onClick={() => navigate('/admin/create-post')}>
-            <Plus size={16} />
-            Create Post
-          </button>
         </div>
 
         <div className="ap-tabs">
@@ -315,11 +315,11 @@ export default function AdminPosts() {
                   <div className="ap-card-body">
                     <div className="ap-card-top">
                       <span className={`ap-type-badge ${item._type}`}>
-                        {item._type === 'job' ? '💼 Job Post' : '📢 General Post'}
+                        {item._type === 'job' ? 'Job post' : 'General post'}
                       </span>
-                      {item.isPermanent && <span className="ap-badge permanent">♾ Permanent</span>}
+                      {item.isPermanent && <span className="ap-badge permanent">Permanent</span>}
                       {item.expiresAt && !item.isPermanent && (
-                        <span className="ap-badge timed">⏱ Expires {fmt(item.expiresAt)}</span>
+                        <span className="ap-badge timed">Expires {fmt(item.expiresAt)}</span>
                       )}
                       <span className="ap-date">{fmt(item.createdAt)}</span>
                     </div>
@@ -328,10 +328,10 @@ export default function AdminPosts() {
                       <>
                         <h3 className="ap-card-title">{item.title}</h3>
                         <div className="ap-chips-row">
-                          <span className="ap-chip">🏢 {item.company}</span>
-                          <span className="ap-chip">📍 {item.location}</span>
-                          <span className="ap-chip">💰 ₹{item.salary} / {item.salaryType}</span>
-                          {item.isUrgent && <span className="ap-chip urgent">🔥 Urgent</span>}
+                          <span className="ap-chip"><Building2 size={12} /> {item.company}</span>
+                          <span className="ap-chip"><MapPin size={12} /> {item.location}</span>
+                          <span className="ap-chip"><IndianRupee size={12} /> {item.salary} / {item.salaryType}</span>
+                          {item.isUrgent && <span className="ap-chip urgent">Urgent</span>}
                           <span className={`ap-chip status-${(item.status || 'open').toLowerCase()}`}>
                             {item.status || 'Open'}
                           </span>

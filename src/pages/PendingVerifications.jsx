@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { CheckCircle, Eye, RefreshCw, Users, Store, Clock } from 'lucide-react';
+import { CheckCircle, Eye, RefreshCw, Users, Store, Clock, Phone, MapPin, Calendar, AlertTriangle } from 'lucide-react';
 import api from '../api/axios';
 import Sidebar from '../components/Sidebar';
 import { useToast } from '../components/ToastProvider';
@@ -111,7 +111,8 @@ export default function PendingVerifications() {
       <Sidebar />
       <main className="pv-main">
         <header className="pv-header">
-          <div>
+          <div className="pv-head-text">
+            <p className="pv-eyebrow">Verification</p>
             <h1><Clock size={22} /> Pending Verifications</h1>
             <p>Workers and vendors waiting for approval. Verify directly, or open a profile to check documents first.</p>
           </div>
@@ -160,9 +161,9 @@ export default function PendingVerifications() {
                   </div>
                   {i.subtitle && <div className="pv-sub">{i.subtitle}</div>}
                   <div className="pv-meta">
-                    {i.phone && <span>📞 {i.phone}</span>}
-                    {i.place && <span>📍 {i.place}</span>}
-                    <span>🗓 {fmtDate(i.createdAt)}</span>
+                    {i.phone && <span><Phone size={13} /> {i.phone}</span>}
+                    {i.place && <span><MapPin size={13} /> {i.place}</span>}
+                    <span><Calendar size={13} /> {fmtDate(i.createdAt)}</span>
                   </div>
                   <div className={`pv-docs ${i.docsReady ? 'ok' : 'missing'}`}>{i.docsLabel}</div>
                 </div>
@@ -193,7 +194,7 @@ export default function PendingVerifications() {
             <h3>Verify {confirm.type === 'worker' ? 'worker' : 'vendor'}?</h3>
             <p><b>{confirm.title}</b> will be marked verified{confirm.type === 'worker' ? ' and can apply to jobs and buy a plan' : ''}. They will get a notification.</p>
             {!confirm.docsReady && (
-              <p className="pv-warn">⚠ {confirm.docsLabel}. Open the profile to check before verifying.</p>
+              <p className="pv-warn"><AlertTriangle size={14} /> {confirm.docsLabel}. Open the profile to check before verifying.</p>
             )}
             <div className="pv-modal-actions">
               <button type="button" className="pv-btn view" onClick={() => setConfirm(null)}>Cancel</button>

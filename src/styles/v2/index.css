@@ -1,0 +1,21 @@
+/* Admin UI v2 — sab page files yahin se. Band karna ho: ?v2=off */
+@import './base.css';
+@import './UserManagement.css';
+@import './UserDetail.css';
+@import './Requirements.css';
+@import './JobRequirements.css';
+@import './WorkerVerification.css';
+@import './WorkerDetail.css';
+@import './VendorVerification.css';
+@import './VendorDetails.css';
+@import './VerificationOverview.css';
+@import './PendingVerifications.css';
+@import './CreatePost.css';
+@import './AdminPosts.css';
+@import './NotificationsPage.css';
+@import './SupportPage.css';
+@import './RevenuePage.css';
+@import './ReportsPage.css';
+@import './AdminSettings.css';
+@import './PlatformSettings.css';
+@import './SystemMonitoring.css';

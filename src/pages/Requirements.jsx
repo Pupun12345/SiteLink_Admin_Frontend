@@ -229,6 +229,7 @@ export default function RequirementsDashboard() {
         {/* Header */}
         <div className="req-page-header">
           <div className="req-page-header-left">
+            <p className="v2-eyebrow req-eyebrow">Operations</p>
             <h1>Job Requirements</h1>
             <p>Review and manage active requisitions for field operations.</p>
           </div>
@@ -339,12 +340,12 @@ export default function RequirementsDashboard() {
                             </strong>
                             <div className="role-type">
                               {job.salary ? `₹${job.salary}` : 'N/A'} / {job.salaryType ? job.salaryType.charAt(0).toUpperCase() + job.salaryType.slice(1) : 'N/A'}
-                              {job.isUrgent && <span style={{ color: 'red', marginLeft: '8px' }}>🔥 Urgent</span>}
+                              {job.isUrgent && <span className="req-urgent" style={{ color: 'red', marginLeft: '8px' }}><span className="req-emoji" aria-hidden="true">🔥 </span>Urgent</span>}
                             </div>
                             {job.amenities && job.amenities.length > 0 && (
                               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '6px' }}>
                                 {job.amenities.slice(0, 3).map((amenity) => (
-                                  <span key={amenity._id} style={{
+                                  <span key={amenity._id} className="req-amenity" style={{
                                     fontSize: '10px',
                                     padding: '2px 6px',
                                     background: '#f0f4ff',
@@ -359,7 +360,7 @@ export default function RequirementsDashboard() {
                                   </span>
                                 ))}
                                 {job.amenities.length > 3 && (
-                                  <span style={{ fontSize: '10px', color: '#94a3b8' }}>
+                                  <span className="req-amenity-more" style={{ fontSize: '10px', color: '#94a3b8' }}>
                                     +{job.amenities.length - 3}
                                   </span>
                                 )}
@@ -405,7 +406,7 @@ export default function RequirementsDashboard() {
                       </div>
                       <div className="card-title">
                         <strong>{job.title}</strong>
-                        {job.isUrgent && <span style={{ color: 'red', marginLeft: '8px' }}>🔥 Urgent</span>}
+                        {job.isUrgent && <span className="req-urgent" style={{ color: 'red', marginLeft: '8px' }}><span className="req-emoji" aria-hidden="true">🔥 </span>Urgent</span>}
                       </div>
                       <div className="card-details">
                         <div><strong>Vendor:</strong> {job.company}</div>

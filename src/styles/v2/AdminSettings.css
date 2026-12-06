@@ -1,0 +1,263 @@
+/* v2 styles for src/pages/AdminSettings.jsx — scope every rule under .ui-v2 */
+/* Admin Settings — light top bar, calm form cards, quiet table.
+   Header par inline styles hain (padding/margin/align), isliye kuch jagah !important. */
+
+.ui-v2 .admin-settings-page {
+  background: var(--v2-soft);
+  color: var(--v2-text);
+  font-family: var(--v2-font);
+  font-size: 14px;
+}
+
+.ui-v2 .admin-settings-page .admin-settings-content {
+  max-width: 1440px;
+  padding: 28px 32px 48px;
+}
+/* Purani CSS 1200px se neeche margin hata deti thi jabki sidebar 1080px tak dikhta hai */
+@media (min-width: 1081px) {
+  .ui-v2 .admin-settings-page .admin-settings-content {
+    margin-left: 260px !important;
+    width: calc(100% - 260px) !important;
+  }
+}
+
+/* ── Top bar (was navy gradient) ───────────────────────────────── */
+.ui-v2 .admin-settings-page .admin-settings-header {
+  margin: 0 0 22px !important;
+  padding: 0 !important;
+  align-items: flex-start !important;
+  gap: 12px 16px !important;
+  background: none;
+  border: 0;
+}
+.ui-v2 .admin-settings-page .admin-settings-header::before,
+.ui-v2 .admin-settings-page .admin-settings-header::after { content: none; display: none; }
+
+.ui-v2 .admin-settings-page .admin-settings-header-left { gap: 0 !important; }
+.ui-v2 .admin-settings-page .admin-settings-header-left::before {
+  content: 'Account';
+  display: block;
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.ui-v2 .admin-settings-page .admin-settings-header h1 {
+  font-family: var(--v2-font-head);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--v2-ink);
+}
+.ui-v2 .admin-settings-page .admin-settings-header p {
+  margin: 6px 0 0 !important;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--v2-muted);
+}
+.ui-v2 .admin-settings-page .admin-settings-header-actions { gap: 8px !important; }
+
+.ui-v2 .admin-settings-page .admin-settings-icon-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--v2-line);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  backdrop-filter: none;
+}
+.ui-v2 .admin-settings-page .admin-settings-icon-btn:hover { background: var(--v2-panel); border-color: #cfd5df; }
+
+.ui-v2 .admin-settings-page .admin-settings-save-btn,
+.ui-v2 .admin-settings-page .save-btn {
+  height: 36px !important;
+  padding: 0 14px;
+  gap: 6px !important;
+  border: 1px solid var(--v2-accent);
+  border-radius: 9px;
+  background: var(--v2-accent);
+  color: #fff;
+  font: 600 13px/1 var(--v2-font);
+  box-shadow: none;
+}
+.ui-v2 .admin-settings-page .admin-settings-save-btn:hover,
+.ui-v2 .admin-settings-page .save-btn:hover,
+.ui-v2 .admin-settings-page .settings-panel .save-btn:hover {
+  background: var(--v2-accent-dark);
+  border-color: var(--v2-accent-dark);
+}
+
+/* ── Message banner ────────────────────────────────────────────── */
+.ui-v2 .admin-settings-page .message-banner {
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.ui-v2 .admin-settings-page .message-banner.success { background: var(--v2-good-soft); border: 1px solid #cde8da; color: #23704f; }
+.ui-v2 .admin-settings-page .message-banner.error { background: var(--v2-bad-soft); border: 1px solid #f1cdd2; color: #a83242; }
+
+/* ── Cards ─────────────────────────────────────────────────────── */
+.ui-v2 .admin-settings-page .settings-panel {
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  padding: 18px 20px 20px;
+  margin-bottom: 16px;
+  box-shadow: var(--v2-shadow);
+}
+.ui-v2 .admin-settings-page .settings-panel h2 {
+  margin: 0 0 16px;
+  gap: 8px;
+  font-family: var(--v2-font-head);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--v2-ink);
+}
+.ui-v2 .admin-settings-page .settings-panel h2 svg { color: var(--v2-muted); flex-shrink: 0; }
+
+/* Profile */
+.ui-v2 .admin-settings-page .profile-grid { gap: 24px; }
+.ui-v2 .admin-settings-page .profile-avatar-area img {
+  width: 88px;
+  height: 88px;
+  border: 1px solid var(--v2-line);
+}
+.ui-v2 .admin-settings-page .profile-avatar-area p {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--v2-muted);
+}
+.ui-v2 .admin-settings-page .image-upload-label {
+  margin-top: 12px;
+  padding: 0 12px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 8px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.ui-v2 .admin-settings-page .image-upload-label:hover { background: var(--v2-panel); border-color: #b9c1ce; }
+
+/* Form fields */
+.ui-v2 .admin-settings-page .profile-form-grid,
+.ui-v2 .admin-settings-page .password-form-grid { gap: 14px 16px; }
+.ui-v2 .admin-settings-page .profile-form-grid span,
+.ui-v2 .admin-settings-page .password-form-grid span {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--v2-muted);
+}
+.ui-v2 .admin-settings-page .profile-form-grid input,
+.ui-v2 .admin-settings-page .profile-form-grid select,
+.ui-v2 .admin-settings-page .password-form-grid input {
+  height: 38px;
+  padding: 0 11px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: var(--v2-radius-sm);
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font: 400 13.5px var(--v2-font);
+  outline: none;
+}
+.ui-v2 .admin-settings-page .password-form-grid .password-input-wrapper input { padding-right: 40px; }
+.ui-v2 .admin-settings-page .profile-form-grid input:focus,
+.ui-v2 .admin-settings-page .profile-form-grid select:focus,
+.ui-v2 .admin-settings-page .password-form-grid input:focus {
+  border-color: var(--v2-accent);
+  box-shadow: 0 0 0 3px var(--v2-accent-soft);
+}
+.ui-v2 .admin-settings-page .password-form-grid input::placeholder { color: var(--v2-faint); }
+.ui-v2 .admin-settings-page .password-visibility-btn { color: var(--v2-faint); }
+.ui-v2 .admin-settings-page .password-visibility-btn:hover { color: var(--v2-accent); }
+
+.ui-v2 .admin-settings-page .security-hint {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--v2-radius-sm);
+  background: var(--v2-softer);
+  color: var(--v2-muted);
+  font-size: 12.5px;
+}
+.ui-v2 .admin-settings-page .settings-panel > .save-btn { margin-top: 16px; }
+.ui-v2 .admin-settings-page .settings-panel div > .save-btn { margin-top: 0; }
+
+/* ── Admin users table ─────────────────────────────────────────── */
+.ui-v2 .admin-settings-page .admin-users-table {
+  margin-top: 0;
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+}
+.ui-v2 .admin-settings-page .admin-users-table th {
+  padding: 11px 14px;
+  background: var(--v2-softer);
+  border-bottom: 1px solid var(--v2-line);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+  white-space: nowrap;
+}
+.ui-v2 .admin-settings-page .admin-users-table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--v2-line);
+  font-size: 13.5px;
+  color: var(--v2-text);
+}
+.ui-v2 .admin-settings-page .admin-users-table td:first-child { font-weight: 600; color: var(--v2-ink); }
+.ui-v2 .admin-settings-page .admin-users-table tbody tr:last-child td { border-bottom: 0; }
+.ui-v2 .admin-settings-page .admin-users-table tbody tr:hover td { background: var(--v2-softer); }
+
+.ui-v2 .admin-settings-page .admin-users-table .slider { width: 36px; height: 20px; background: var(--v2-line-strong); }
+.ui-v2 .admin-settings-page .admin-users-table .slider::after { width: 16px; height: 16px; box-shadow: 0 1px 2px rgba(23, 32, 51, .15); }
+.ui-v2 .admin-settings-page .admin-users-table input:checked + .slider { background: var(--v2-accent); }
+.ui-v2 .admin-settings-page .admin-users-table input:checked + .slider::after { left: 18px; }
+
+.ui-v2 .admin-settings-page .delete-btn {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  justify-content: center;
+  border: 1px solid #efc3ca;
+  border-radius: 8px;
+  background: var(--v2-panel);
+  color: var(--v2-bad);
+}
+.ui-v2 .admin-settings-page .delete-btn:hover { background: var(--v2-bad-soft); border-color: #e6a9b2; }
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .ui-v2 .admin-settings-page .admin-settings-content { padding: 18px 18px 40px; }
+
+  /* menu button ki jagah, phir title poori line par — dashboard jaisa */
+  .ui-v2 .admin-settings-page .admin-settings-header { align-items: center !important; }
+  .ui-v2 .admin-settings-page .admin-settings-header::before {
+    content: '';
+    display: block;
+    position: static;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 0;
+    transform: none;
+  }
+  .ui-v2 .admin-settings-page .admin-settings-header-actions { order: 1; margin-left: auto !important; }
+  .ui-v2 .admin-settings-page .admin-settings-header-left { order: 3; flex: 1 1 100% !important; }
+}
+
+@media (max-width: 640px) {
+  .ui-v2 .admin-settings-page .admin-settings-content { padding: 16px 14px 32px; }
+  .ui-v2 .admin-settings-page .admin-settings-header h1 { font-size: 22px; }
+  .ui-v2 .admin-settings-page .settings-panel { padding: 16px; }
+  .ui-v2 .admin-settings-page .settings-panel > .save-btn { width: 100%; justify-content: center; }
+}

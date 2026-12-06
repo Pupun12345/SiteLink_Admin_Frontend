@@ -1,0 +1,119 @@
+/* ═══════════════════════════════════════════════════════════════════
+   ADMIN UI v2 — dashboard jaisi design, har page par
+   ═══════════════════════════════════════════════════════════════════
+   Reference: src/pages/DashboardHome.css (home dashboard).
+
+   Sab kuch `html.ui-v2` ke andar hai — Rahul ka pichhla design
+   neeche wahi rehta hai. Band karna ho:
+     - browser me ?v2=off   (yaad rehta hai; ?v2=on se wapas)
+     - sabke liye: main.jsx me v2 wala block hata do.
+
+   Har page ki apni file: src/styles/v2/<PageName>.css
+   ═══════════════════════════════════════════════════════════════════ */
+
+.ui-v2 {
+  --v2-ink: #172033;          /* headings, bade numbers */
+  --v2-text: #2c3445;         /* body text */
+  --v2-muted: #6b7486;        /* secondary text */
+  --v2-faint: #9aa3b2;        /* placeholders, hints */
+  --v2-line: #e6e9ef;         /* card / table borders */
+  --v2-line-strong: #d5dae3;  /* input borders, hover borders */
+  --v2-soft: #f6f7f9;         /* page background */
+  --v2-softer: #f8fafc;       /* table header, subtle fills */
+  --v2-panel: #ffffff;        /* cards */
+
+  --v2-accent: #2463eb;       /* primary actions, links */
+  --v2-accent-dark: #1d4ed8;
+  --v2-accent-soft: #eaf1fe;
+  --v2-warm: #d9822b;         /* waiting / pending */
+  --v2-warm-soft: #fbf1e6;
+  --v2-sage: #3f8f6b;
+  --v2-good: #2f9e6e;         /* verified / success */
+  --v2-good-soft: #e8f5ee;
+  --v2-warn: #e0a526;
+  --v2-warn-soft: #fdf5e1;
+  --v2-bad: #d1495b;          /* rejected / danger */
+  --v2-bad-soft: #fbeaec;
+
+  --v2-radius: 12px;
+  --v2-radius-lg: 14px;
+  --v2-radius-sm: 8px;
+  --v2-shadow: 0 1px 2px rgba(23, 32, 51, .04);
+  --v2-shadow-hover: 0 6px 18px rgba(23, 32, 51, .07);
+
+  --v2-font: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --v2-font-head: 'Manrope', 'DM Sans', system-ui, sans-serif;
+}
+
+/* ── Reusable building blocks (pages may use these class names) ── */
+
+/* Light top bar — same as dashboard (eyebrow + title + one-line lede) */
+.ui-v2 .v2-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.ui-v2 .v2-eyebrow {
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.ui-v2 .v2-title {
+  margin: 0;
+  font-family: var(--v2-font-head);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--v2-ink);
+  letter-spacing: -.01em;
+}
+.ui-v2 .v2-lede { margin: 6px 0 0; color: var(--v2-muted); max-width: 640px; line-height: 1.5; }
+
+.ui-v2 .v2-card {
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  padding: 18px 20px 20px;
+  box-shadow: var(--v2-shadow);
+}
+
+.ui-v2 .v2-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  background: var(--v2-softer);
+  color: var(--v2-muted);
+}
+.ui-v2 .v2-pill.good { background: var(--v2-good-soft); color: #23704f; }
+.ui-v2 .v2-pill.warm { background: var(--v2-warm-soft); color: #9a5a1c; }
+.ui-v2 .v2-pill.bad  { background: var(--v2-bad-soft);  color: #a83242; }
+.ui-v2 .v2-pill.info { background: var(--v2-accent-soft); color: var(--v2-accent-dark); }
+
+.ui-v2 .v2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  border: 1px solid var(--v2-line-strong);
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font: 600 13px/1 var(--v2-font);
+  cursor: pointer;
+}
+.ui-v2 .v2-btn:hover { border-color: #b9c1ce; }
+.ui-v2 .v2-btn.primary { background: var(--v2-accent); border-color: var(--v2-accent); color: #fff; }
+.ui-v2 .v2-btn.primary:hover { background: var(--v2-accent-dark); border-color: var(--v2-accent-dark); }
+.ui-v2 .v2-btn.danger { color: var(--v2-bad); border-color: #efc3ca; }
+.ui-v2 .v2-btn.danger:hover { background: var(--v2-bad-soft); }

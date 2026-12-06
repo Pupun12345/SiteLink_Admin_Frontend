@@ -76,6 +76,7 @@ export default function VerificationOverview() {
       <main className="verification-overview-main">
         <header className="verification-overview-header">
           <div className="verification-overview-title">
+            <p className="vo-eyebrow">Verification</p>
             <h1>Verification Center</h1>
             <p>Track verification queues and jump directly into worker or vendor review flows.</p>
           </div>

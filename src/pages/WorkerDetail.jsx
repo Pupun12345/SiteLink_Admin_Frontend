@@ -524,7 +524,7 @@ export default function WorkerDetail() {
                   </div>
                 </div>
 
-                <div className="worker-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '10px', marginTop: '20px' }}>
+                <div className="worker-stats wd-stats" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))', gap: '10px', marginTop: '20px' }}>
                   <div className="stat-item" style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                     <div className="stat-label" style={{ fontSize: '11px', fontWeight: '600', color: '#9ca3af', letterSpacing: '0.5px' }}>PRIMARY ROLE</div>
                     <div className="stat-value" style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '15px', fontWeight: '600', color: '#1f2937' }}>
@@ -543,6 +543,7 @@ export default function WorkerDetail() {
                       value={worker.education || ''}
                       onChange={(e) => handleEducationChange(e.target.value)}
                       disabled={savingEducation}
+                      className="wd-edu-select"
                       style={{ fontSize: '14px', fontWeight: '600', color: '#1f2937', border: '1px solid #e5e7eb', borderRadius: 6, padding: '4px 6px', background: '#fff' }}
                     >
                       <option value="">Not specified</option>
@@ -584,7 +585,7 @@ export default function WorkerDetail() {
 
             <div className="profile-actions" style={{ display: 'flex', gap: '12px', minWidth: '200px' }}>
               {worker.adminRating && worker.subscription && (
-                <div style={{
+                <div className="wd-rating-summary" style={{
                   display: 'flex',
                   flexDirection: 'column',
                   gap: '8px',
@@ -637,6 +638,7 @@ export default function WorkerDetail() {
                 </button>
               ) : (
                 <div
+                  className="wd-sub-note"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -674,7 +676,7 @@ export default function WorkerDetail() {
                   </div>
                 </div>
                 <div className="locations-content">
-                  <div style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+                  <div className="wd-details-list" style={{ padding: '16px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', borderBottom: '1px solid #e5e7eb', paddingBottom: '12px' }}>
                       <span style={{ fontWeight: '600', color: '#6b7280' }}>Date of Birth:</span>
                       <span style={{ color: '#1f2937' }}>{worker.dateOfBirth}</span>
@@ -895,7 +897,7 @@ export default function WorkerDetail() {
                 <div className="card-header">
                   <div className="card-title">SKILLS</div>
                   <button
-                    className="view-all-btn"
+                    className="view-all-btn wd-add-skill-btn"
                     onClick={() => setShowAddSkillModal(true)}
                     style={{ background: '#10b981', color: 'white', padding: '6px 12px', borderRadius: '6px', border: 'none', cursor: 'pointer', fontSize: '13px', fontWeight: '600' }}
                   >
@@ -904,10 +906,11 @@ export default function WorkerDetail() {
                 </div>
                 <div className="certifications-content">
                   {worker.skills && worker.skills.length > 0 ? (
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    <div className="wd-skills-list" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                       {worker.skills.map((skill, index) => (
                         <div
                           key={index}
+                          className="wd-skill-chip"
                           style={{
                             display: 'flex',
                             alignItems: 'center',
@@ -1001,16 +1004,18 @@ export default function WorkerDetail() {
         {
           showAllPhotos && worker.workPhotos && (
             <div
+              className="wd-modal-overlay"
               style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.8)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999 }}
               onClick={() => setShowAllPhotos(false)}
             >
               <div
+                className="wd-modal wd-modal-wide"
                 style={{ background: 'white', borderRadius: '12px', padding: '24px', maxWidth: '900px', width: '90%', maxHeight: '85vh', overflowY: 'auto' }}
                 onClick={(e) => e.stopPropagation()}
               >
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                  <h3 style={{ margin: 0, fontSize: '20px', fontWeight: '700' }}>Work Photos Portfolio ({worker.workPhotos.length})</h3>
-                  <button onClick={() => setShowAllPhotos(false)} style={{ background: 'transparent', border: 'none', fontSize: '24px', cursor: 'pointer', color: '#6b7280' }}>×</button>
+                  <h3 className="wd-modal-title" style={{ margin: 0, fontSize: '20px', fontWeight: '700' }}>Work Photos Portfolio ({worker.workPhotos.length})</h3>
+                  <button className="wd-modal-close" onClick={() => setShowAllPhotos(false)} style={{ background: 'transparent', border: 'none', fontSize: '24px', cursor: 'pointer', color: '#6b7280' }}>×</button>
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '12px' }}>
                   {worker.workPhotos.map((photo, index) => {
@@ -1020,6 +1025,7 @@ export default function WorkerDetail() {
                         key={index}
                         src={photoUrl}
                         alt={`Work ${index + 1}`}
+                        className="wd-modal-photo"
                         style={{ width: '100%', height: '160px', objectFit: 'cover', borderRadius: '8px', cursor: 'pointer' }}
                         onClick={() => setViewer({ url: photoUrl, name: `Work Photo ${index + 1}` })}
                         onError={(e) => { e.target.style.display = 'none'; }}
@@ -1034,16 +1040,17 @@ export default function WorkerDetail() {
 
         {
           showApprovalConfirm && (
-            <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999 }}>
-              <div style={{ background: 'white', borderRadius: '12px', padding: '32px', maxWidth: '500px', width: '90%', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
-                <h3 style={{ margin: '0 0 16px 0', fontSize: '24px', fontWeight: '700', color: '#1f2937' }}>Approve Worker</h3>
-                <p style={{ margin: '0 0 24px 0', fontSize: '16px', color: '#6b7280', lineHeight: '1.6' }}>
+            <div className="wd-modal-overlay" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999 }}>
+              <div className="wd-modal" style={{ background: 'white', borderRadius: '12px', padding: '32px', maxWidth: '500px', width: '90%', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
+                <h3 className="wd-modal-title" style={{ margin: '0 0 16px 0', fontSize: '24px', fontWeight: '700', color: '#1f2937' }}>Approve Worker</h3>
+                <p className="wd-modal-text" style={{ margin: '0 0 24px 0', fontSize: '16px', color: '#6b7280', lineHeight: '1.6' }}>
                   Are you sure you want to approve <strong>{worker.name}</strong>?
                   This action will verify the worker and allow them to receive job assignments.
                 </p>
-                <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+                <div className="wd-modal-actions" style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
                   <button
                     onClick={() => setShowApprovalConfirm(false)}
+                    className="wd-modal-cancel"
                     style={{ padding: '10px 24px', background: '#f3f4f6', color: '#374151', border: 'none', borderRadius: '8px', fontSize: '15px', fontWeight: '600', cursor: 'pointer' }}
                   >
                     No, Cancel
@@ -1051,6 +1058,7 @@ export default function WorkerDetail() {
                   <button
                     onClick={confirmApproval}
                     disabled={isProcessing}
+                    className="wd-modal-confirm"
                     style={{ padding: '10px 24px', background: '#10b981', color: 'white', border: 'none', borderRadius: '8px', fontSize: '15px', fontWeight: '600', cursor: isProcessing ? 'not-allowed' : 'pointer', opacity: isProcessing ? 0.6 : 1 }}
                   >
                     {isProcessing ? 'Approving...' : 'Yes, Approve'}
@@ -1063,10 +1071,10 @@ export default function WorkerDetail() {
 
         {
           showRejectModal && (
-            <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999 }}>
-              <div style={{ background: 'white', borderRadius: '12px', padding: '32px', maxWidth: '560px', width: '90%', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
-                <h3 style={{ margin: '0 0 8px 0', fontSize: '24px', fontWeight: '700', color: '#1f2937' }}>Reject Worker</h3>
-                <p style={{ margin: '0 0 16px 0', fontSize: '14px', color: '#6b7280' }}>
+            <div className="wd-modal-overlay" style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999 }}>
+              <div className="wd-modal" style={{ background: 'white', borderRadius: '12px', padding: '32px', maxWidth: '560px', width: '90%', maxHeight: '90vh', overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
+                <h3 className="wd-modal-title" style={{ margin: '0 0 8px 0', fontSize: '24px', fontWeight: '700', color: '#1f2937' }}>Reject Worker</h3>
+                <p className="wd-modal-text" style={{ margin: '0 0 16px 0', fontSize: '14px', color: '#6b7280' }}>
                   Tick <strong>Government ID</strong> if it is wrong for <strong>{worker.name}</strong> — the worker
                   will be asked to re-upload it. Experience certificates are not reviewed (they are only shown to vendors).
                 </p>
@@ -1076,7 +1084,7 @@ export default function WorkerDetail() {
                     {worker.documents.filter(d => d.reviewable).map((doc) => {
                       const selected = doc.path in rejectedDocs;
                       return (
-                        <div key={doc.path} style={{ border: `1px solid ${selected ? '#fca5a5' : '#e5e7eb'}`, background: selected ? '#fef2f2' : 'white', borderRadius: '8px', padding: '10px 12px' }}>
+                        <div key={doc.path} className="wd-reject-doc" style={{ border: `1px solid ${selected ? '#fca5a5' : '#e5e7eb'}`, background: selected ? '#fef2f2' : 'white', borderRadius: '8px', padding: '10px 12px' }}>
                           <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer' }}>
                             <input type="checkbox" checked={selected} onChange={() => toggleRejectedDoc(doc.path)} />
                             <span style={{ flex: 1, fontSize: '14px', fontWeight: '600', color: '#1f2937' }}>{doc.name}</span>
@@ -1096,6 +1104,7 @@ export default function WorkerDetail() {
                               value={rejectedDocs[doc.path]}
                               onChange={(e) => setRejectedDocs(prev => ({ ...prev, [doc.path]: e.target.value }))}
                               placeholder="Why is this document rejected? e.g. Photo is blurry"
+                              className="wd-modal-input"
                               style={{ width: '100%', marginTop: '8px', padding: '8px 10px', border: '1px solid #fca5a5', borderRadius: '6px', fontSize: '14px', boxSizing: 'border-box' }}
                             />
                           )}
@@ -1107,7 +1116,7 @@ export default function WorkerDetail() {
                   <p style={{ fontSize: '14px', color: '#9ca3af', marginBottom: '16px' }}>No Government ID uploaded.</p>
                 )}
 
-                <label style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#374151', marginBottom: '6px' }}>
+                <label className="wd-modal-label" style={{ display: 'block', fontSize: '13px', fontWeight: '600', color: '#374151', marginBottom: '6px' }}>
                   {selectedDocPaths.length ? 'Additional note (optional)' : 'Reason for rejection'}
                 </label>
                 <textarea
@@ -1115,15 +1124,17 @@ export default function WorkerDetail() {
                   onChange={(e) => setRejectReason(e.target.value)}
                   placeholder={selectedDocPaths.length ? 'Any extra note for the worker...' : 'Enter rejection reason...'}
                   rows={3}
+                  className="wd-modal-input"
                   style={{ width: '100%', padding: '12px', border: '1px solid #e5e7eb', borderRadius: '8px', fontSize: '15px', fontFamily: 'inherit', resize: 'vertical', marginBottom: '24px', boxSizing: 'border-box' }}
                 />
-                <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+                <div className="wd-modal-actions" style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
                   <button
                     onClick={() => {
                       setShowRejectModal(false);
                       setRejectReason('');
                       setRejectedDocs({});
                     }}
+                    className="wd-modal-cancel"
                     style={{ padding: '10px 24px', background: '#f3f4f6', color: '#374151', border: 'none', borderRadius: '8px', fontSize: '15px', fontWeight: '600', cursor: 'pointer' }}
                   >
                     Cancel
@@ -1131,6 +1142,7 @@ export default function WorkerDetail() {
                   <button
                     onClick={confirmReject}
                     disabled={!canConfirmReject}
+                    className="wd-modal-confirm danger"
                     style={{ padding: '10px 24px', background: '#ef4444', color: 'white', border: 'none', borderRadius: '8px', fontSize: '15px', fontWeight: '600', cursor: canConfirmReject ? 'pointer' : 'not-allowed', opacity: canConfirmReject ? 1 : 0.6 }}
                   >
                     {isProcessing
@@ -1312,6 +1324,7 @@ export default function WorkerDetail() {
   {
     showAddSkillModal && (
       <div
+        className="wd-modal-overlay"
         style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 9999 }}
         onMouseDown={(e) => {
           if (e.target === e.currentTarget) {
@@ -1321,15 +1334,15 @@ export default function WorkerDetail() {
           }
         }}
       >
-        <div style={{ background: 'white', borderRadius: '12px', padding: '32px', maxWidth: '600px', width: '90%', maxHeight: '80vh', overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
-          <h3 style={{ margin: '0 0 16px 0', fontSize: '24px', fontWeight: '700', color: '#1f2937' }}>Add Skills to Worker</h3>
-          <p style={{ margin: '0 0 24px 0', fontSize: '16px', color: '#6b7280' }}>
+        <div className="wd-modal" style={{ background: 'white', borderRadius: '12px', padding: '32px', maxWidth: '600px', width: '90%', maxHeight: '80vh', overflowY: 'auto', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
+          <h3 className="wd-modal-title" style={{ margin: '0 0 16px 0', fontSize: '24px', fontWeight: '700', color: '#1f2937' }}>Add Skills to Worker</h3>
+          <p className="wd-modal-text" style={{ margin: '0 0 24px 0', fontSize: '16px', color: '#6b7280' }}>
             Select skills to add to <strong>{worker.name}</strong>'s profile:
           </p>
 
           {/* Custom Skill Input */}
           <div style={{ marginBottom: '24px' }}>
-            <label style={{ display: 'block', fontSize: '14px', fontWeight: '600', marginBottom: '8px', color: '#374151' }}>
+            <label className="wd-modal-label" style={{ display: 'block', fontSize: '14px', fontWeight: '600', marginBottom: '8px', color: '#374151' }}>
               Add Custom Skill
             </label>
             <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
@@ -1338,6 +1351,7 @@ export default function WorkerDetail() {
                 value={customSkillName}
                 onChange={(e) => setCustomSkillName(e.target.value)}
                 placeholder="Enter custom skill name (e.g., Welding, Plumbing)"
+                className="wd-modal-input"
                 style={{
                   flex: 1,
                   padding: '10px 14px',
@@ -1383,12 +1397,13 @@ export default function WorkerDetail() {
           </div>
 
           {/* Existing Skills Checkboxes */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', marginBottom: '24px' }}>
+          <div className="wd-skill-options" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', marginBottom: '24px' }}>
             {availableSkills
               .filter(skill => !worker.skills.some(ws => ws.skillId === skill.id))
               .map(skill => (
                 <label
                   key={skill.id}
+                  className="wd-skill-option"
                   style={{
                     display: 'flex',
                     alignItems: 'center',
@@ -1415,19 +1430,21 @@ export default function WorkerDetail() {
           {availableSkills.filter(skill => !worker.skills.some(ws => ws.skillId === skill.id)).length === 0 && (
             <p style={{ textAlign: 'center', color: '#6b7280', padding: '20px' }}>All available skills have been added to this worker.</p>
           )}
-          <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
+          <div className="wd-modal-actions" style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end' }}>
             <button
               onClick={() => {
                 setShowAddSkillModal(false);
                 setSelectedSkills([]);
                 setCustomSkillName('');
               }}
-              style={{ padding: '10px 24px', background: '#f3f4f6', color: '#374151', border: 'none', borderRadius: '8px', fontSize: '15px', fontWeight: '600', cursor: 'pointer' }}
+              className="wd-modal-cancel"
+                    style={{ padding: '10px 24px', background: '#f3f4f6', color: '#374151', border: 'none', borderRadius: '8px', fontSize: '15px', fontWeight: '600', cursor: 'pointer' }}
             >
               Cancel
             </button>
             <button
               onClick={handleAddSkills}
+              className="wd-modal-confirm"
               disabled={isProcessing || (selectedSkills.length === 0 && !customSkillName.trim())}
               style={{ padding: '10px 24px', background: '#10b981', color: 'white', border: 'none', borderRadius: '8px', fontSize: '15px', fontWeight: '600', cursor: (isProcessing || (selectedSkills.length === 0 && !customSkillName.trim())) ? 'not-allowed' : 'pointer', opacity: (isProcessing || (selectedSkills.length === 0 && !customSkillName.trim())) ? 0.6 : 1 }}
             >

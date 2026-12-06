@@ -432,6 +432,7 @@ export default function NotificationsPage() {
       <main className="notifications-content">
         <header className="notifications-topbar">
           <div className="notifications-topbar-left">
+            <p className="notifications-eyebrow">Alerts &amp; messages</p>
             <h1>Notifications</h1>
             <p>Manage and track all system and user alerts across the platform.</p>
           </div>

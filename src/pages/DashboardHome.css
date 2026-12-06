@@ -150,7 +150,7 @@
 .dh-spark {
   position: absolute;
   right: 12px;
-  top: 16px;
+  top: 44px; /* number ki line par — label se na takraye */
   width: 72px;
   height: 26px;
   opacity: .55;

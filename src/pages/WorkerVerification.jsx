@@ -68,7 +68,14 @@ export default function WorkerVerification() {
     const files = [];
     if (worker.profileImage) files.push({ name: 'Profile Image', url: worker.profileImage });
     if (worker.governmentID) files.push({ name: 'Government ID', url: worker.governmentID });
-    if (worker.experienceCertificate) files.push({ name: 'Experience Certificate / Resume', url: worker.experienceCertificate });
+    // Certificate kai ho sakte hain (array) — har ek alag file.
+    const certs = (Array.isArray(worker.experienceCertificate)
+      ? worker.experienceCertificate
+      : [worker.experienceCertificate]).filter(Boolean);
+    certs.forEach((url, i) => files.push({
+      name: `Experience Certificate / Resume${certs.length > 1 ? ` ${i + 1}` : ''}`,
+      url,
+    }));
     if (files.length === 0) { toast.error('No files available for this worker'); return; }
     if (files.length === 1) { setViewer(files[0]); } else { setFilePicker(files); }
   };
@@ -446,7 +453,7 @@ export default function WorkerVerification() {
           </main>
         </div>
       ) : (
-        <div className="verification-page">
+        <div className="verification-page wv-page">
           <Toaster position="top-right" reverseOrder={false} />
           <Sidebar onLogout={handleLogout} />
 
@@ -590,7 +597,7 @@ export default function WorkerVerification() {
 
             <div className="verification-content">
               {showAddForm && (
-                <div style={{
+                <div className="wv-add-card" style={{
                   background: 'white',
                   border: '1px solid #e5e7eb',
                   borderRadius: '12px',
@@ -598,9 +605,9 @@ export default function WorkerVerification() {
                   marginBottom: '24px',
                   boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
                 }}>
-                  <h3 style={{ margin: '0 0 20px 0', fontSize: '18px', fontWeight: '700' }}>Add New Worker</h3>
+                  <h3 className="wv-add-title" style={{ margin: '0 0 20px 0', fontSize: '18px', fontWeight: '700' }}>Add New Worker</h3>
                   <form onSubmit={handleAddWorker}>
-                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
+                    <div className="wv-form-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
                       <div>
                         <label style={{ display: 'block', fontSize: '14px', fontWeight: '600', marginBottom: '8px' }}>Full Name *</label>
                         <input
@@ -916,7 +923,7 @@ export default function WorkerVerification() {
                           }}
                         />
                         {experienceCertificates.map((file, i) => (
-                          <div key={`${file.name}-${i}`} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '12px', color: '#10b981', marginTop: '6px' }}>
+                          <div key={`${file.name}-${i}`} className="wv-file-row" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '12px', color: '#10b981', marginTop: '6px' }}>
                             <span>{i + 1}. {file.name}</span>
                             <button
                               type="button"
@@ -929,9 +936,10 @@ export default function WorkerVerification() {
                         ))}
                       </div>
                     </div>
-                    <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', marginTop: '20px' }}>
+                    <div className="wv-form-actions" style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', marginTop: '20px' }}>
                       <button
                         type="button"
+                        className="wv-btn-cancel"
                         onClick={handleCancelAdd}
                         style={{
                           padding: '10px 20px',
@@ -948,6 +956,7 @@ export default function WorkerVerification() {
                       </button>
                       <button
                         type="submit"
+                        className="wv-btn-submit"
                         disabled={submitting}
                         style={{
                           padding: '10px 20px',
@@ -977,7 +986,7 @@ export default function WorkerVerification() {
                 >
                   <p className="stat-box-label">TOTAL REQUESTS</p>
                   <div className="stat-box-value">{workers.length.toLocaleString()}</div>
-                  <p className="stat-box-change success">↑ 12% this month</p>
+                  <p className="stat-box-change success">{workers.length === 1 ? "worker" : "workers"} on SiteLink</p>
                 </motion.div>
 
                 <motion.div
@@ -1364,6 +1373,37 @@ export default function WorkerVerification() {
           </main>
         </div>
       )}
+
+      {/* "View N files" — kai file ho to pehle chuno. Pehle ye state set
+          hoti thi par kuch render hi nahi hota tha, button kuch nahi karta tha. */}
+      {filePicker && (
+        <div
+          className="vv-picker-overlay"
+          style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10000, padding: '16px' }}
+          onClick={(e) => { if (e.target === e.currentTarget) setFilePicker(null); }}
+        >
+          <div style={{ background: '#fff', borderRadius: '12px', padding: '24px', minWidth: '280px', maxWidth: '400px', width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
+              <h3 style={{ margin: 0, fontSize: '16px', fontWeight: '700' }}>Select File to View</h3>
+              <button onClick={() => setFilePicker(null)} style={{ background: '#f3f4f6', border: 'none', borderRadius: '6px', width: '30px', height: '30px', cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }} aria-label="Close"><X size={16} /></button>
+            </div>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              {filePicker.map((file, i) => (
+                <button
+                  key={i}
+                  onClick={() => { setViewer(file); setFilePicker(null); }}
+                  style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '12px 16px', background: '#f9fafb', border: '1px solid #e5e7eb', borderRadius: '8px', cursor: 'pointer', fontSize: '14px', fontWeight: '500', textAlign: 'left' }}
+                >
+                  <FileText size={16} color="#3b82f6" />
+                  {file.name}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {viewer && <FileViewer url={viewer.url} name={viewer.name} onClose={() => setViewer(null)} />}
     </>
   );
 }

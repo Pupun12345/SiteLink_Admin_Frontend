@@ -181,6 +181,7 @@ export default function UserManagement() {
         <main className="user-mgmt-main">
           <div className="user-mgmt-header">
             <div className="user-mgmt-header-left">
+              <p className="um-eyebrow">Workers &amp; vendors</p>
               <h1>User Management</h1>
               <p>Manage system access, roles, and user compliance.</p>
             </div>
@@ -204,6 +205,7 @@ export default function UserManagement() {
         {/* ── HEADER ── */}
         <div className="user-mgmt-header">
           <div className="user-mgmt-header-left">
+            <p className="um-eyebrow">Workers &amp; vendors</p>
             <h1>User Management</h1>
             <p>Manage system access, roles, and user compliance across the organization.</p>
           </div>

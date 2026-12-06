@@ -1,0 +1,408 @@
+/* v2 styles for src/pages/PlatformSettings.jsx — scope every rule under .ui-v2 */
+/* Platform Settings (/admin/platform-settings aur /admin/subscriptions).
+   Header/grid par inline styles hain, isliye kuch jagah !important. */
+
+.ui-v2 .platform-settings-page {
+  background: var(--v2-soft);
+  color: var(--v2-text);
+  font-family: var(--v2-font);
+  font-size: 14px;
+}
+
+.ui-v2 .platform-settings-page .platform-settings-content {
+  max-width: 1440px;
+  padding: 28px 32px 48px;
+}
+
+/* Purani CSS har direct child ko 32px side padding deti thi — ab content khud padded hai */
+.ui-v2 .platform-settings-page .platform-settings-content > .platform-grid {
+  padding: 0;
+  margin: 0 0 16px;
+  gap: 16px !important;
+}
+.ui-v2 .platform-settings-page .platform-settings-content > .platform-card {
+  margin: 0 0 16px;
+  padding: 18px 20px 20px;
+}
+
+/* ── Top bar (was navy gradient) ───────────────────────────────── */
+.ui-v2 .platform-settings-page .platform-header {
+  margin: 0 0 22px;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+  align-items: flex-start !important;
+  gap: 12px 16px !important;
+}
+.ui-v2 .platform-settings-page .platform-header::before,
+.ui-v2 .platform-settings-page .platform-header::after { content: none; display: none; }
+
+.ui-v2 .platform-settings-page .platform-header-left::before {
+  content: 'Configuration';
+  display: block;
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.ui-v2 .platform-settings-page .platform-header h1 {
+  margin: 0;
+  font-family: var(--v2-font-head);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--v2-ink);
+}
+.ui-v2 .platform-settings-page .platform-header p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--v2-muted);
+}
+.ui-v2 .platform-settings-page .platform-header-actions { gap: 8px !important; }
+
+.ui-v2 .platform-settings-page .platform-icon-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--v2-line);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  backdrop-filter: none;
+}
+.ui-v2 .platform-settings-page .platform-icon-btn:hover { background: var(--v2-panel); border-color: #cfd5df; }
+
+/* Primary actions: Save Changes, Add Plan, Update policy, Save contact/maintenance */
+.ui-v2 .platform-settings-page .platform-save-btn {
+  height: 36px;
+  padding: 0 14px;
+  gap: 6px;
+  border: 1px solid var(--v2-accent);
+  border-radius: 9px;
+  background: var(--v2-accent);
+  color: #fff;
+  font: 600 13px/1 var(--v2-font);
+  backdrop-filter: none;
+}
+.ui-v2 .platform-settings-page .platform-save-btn:hover:not(:disabled) { background: var(--v2-accent-dark); border-color: var(--v2-accent-dark); }
+
+/* ── Message banner ────────────────────────────────────────────── */
+.ui-v2 .platform-settings-page .platform-settings-content > .message-banner {
+  margin: 0 0 16px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.ui-v2 .platform-settings-page .message-banner.success { background: var(--v2-good-soft); border: 1px solid #cde8da; color: #23704f; }
+.ui-v2 .platform-settings-page .message-banner.error { background: var(--v2-bad-soft); border: 1px solid #f1cdd2; color: #a83242; }
+
+/* ── Cards ─────────────────────────────────────────────────────── */
+.ui-v2 .platform-settings-page .platform-card {
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  padding: 18px 20px 20px;
+  box-shadow: var(--v2-shadow);
+}
+.ui-v2 .platform-settings-page .platform-card h2 {
+  margin: 0 0 3px;
+  gap: 8px;
+  font-family: var(--v2-font-head);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--v2-ink);
+}
+.ui-v2 .platform-settings-page .platform-card h2 svg { color: var(--v2-muted); flex-shrink: 0; }
+.ui-v2 .platform-settings-page .platform-card h3 {
+  margin: 0 0 3px;
+  font-family: var(--v2-font-head);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--v2-ink);
+}
+.ui-v2 .platform-settings-page .platform-card p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--v2-muted);
+}
+.ui-v2 .platform-settings-page .platform-card > p,
+.ui-v2 .platform-settings-page .platform-card h2 + p,
+.ui-v2 .platform-settings-page .platform-card h3 + p { margin: 0 0 14px; }
+.ui-v2 .platform-settings-page .legal-header-row p,
+.ui-v2 .platform-settings-page .main-card > div:first-child p { margin: 0; max-width: 640px; }
+
+/* ── Pricing table ─────────────────────────────────────────────── */
+.ui-v2 .platform-settings-page .pricing-table-wrapper {
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+}
+.ui-v2 .platform-settings-page .pricing-table thead tr { background: var(--v2-softer); border-bottom: 1px solid var(--v2-line); }
+.ui-v2 .platform-settings-page .pricing-table th {
+  padding: 11px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+  white-space: nowrap;
+}
+.ui-v2 .platform-settings-page .pricing-table td {
+  padding: 12px 14px;
+  border-top: 1px solid var(--v2-line);
+  font-size: 13.5px;
+  color: var(--v2-text);
+  vertical-align: top;
+}
+.ui-v2 .platform-settings-page .pricing-table td:first-child { color: var(--v2-ink); }
+.ui-v2 .platform-settings-page .pricing-table tbody tr:first-child td { border-top: 0; }
+.ui-v2 .platform-settings-page .pricing-table tbody tr:hover { background: var(--v2-softer); }
+
+/* Pills */
+.ui-v2 .platform-settings-page .status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  background: var(--v2-good-soft);
+  color: #23704f;
+}
+.ui-v2 .platform-settings-page .status-pill.muted,
+.ui-v2 .platform-settings-page .status-pill.basic-pill { background: var(--v2-softer); color: var(--v2-muted); border: 1px solid var(--v2-line); }
+.ui-v2 .platform-settings-page .status-pill.vendor-pill { background: var(--v2-warm-soft); color: #9a5a1c; }
+.ui-v2 .platform-settings-page .status-pill.worker-pill { background: var(--v2-accent-soft); color: var(--v2-accent-dark); }
+.ui-v2 .platform-settings-page .status-pill.vendor-pill,
+.ui-v2 .platform-settings-page .status-pill.worker-pill { text-transform: capitalize; }
+.ui-v2 .platform-settings-page .status-pill.premium-pill { background: var(--v2-accent-soft); color: var(--v2-accent-dark); }
+
+/* Row actions */
+.ui-v2 .platform-settings-page .legal-action-btn,
+.ui-v2 .platform-settings-page .legal-delete-btn {
+  height: 30px;
+  padding: 0 10px;
+  gap: 5px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 8px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font: 600 12.5px/1 var(--v2-font);
+}
+.ui-v2 .platform-settings-page .legal-action-btn:hover { background: var(--v2-panel); border-color: #b9c1ce; }
+.ui-v2 .platform-settings-page .legal-delete-btn { color: var(--v2-bad); border-color: #efc3ca; }
+.ui-v2 .platform-settings-page .legal-delete-btn:hover { background: var(--v2-bad-soft); border-color: #e6a9b2; }
+
+/* ── Side stack: skills, language, notifications ───────────────── */
+.ui-v2 .platform-settings-page .platform-side-stack { gap: 16px !important; }
+
+.ui-v2 .platform-settings-page .skill-input-group { margin-bottom: 12px; }
+.ui-v2 .platform-settings-page .skill-input,
+.ui-v2 .platform-settings-page .platform-side-stack select {
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: var(--v2-radius-sm);
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font: 400 13.5px var(--v2-font);
+}
+.ui-v2 .platform-settings-page .skill-input::placeholder { color: var(--v2-faint); }
+.ui-v2 .platform-settings-page .skill-input:focus,
+.ui-v2 .platform-settings-page .platform-side-stack select:focus {
+  border-color: var(--v2-accent);
+  box-shadow: 0 0 0 3px var(--v2-accent-soft);
+}
+.ui-v2 .platform-settings-page .skill-add-btn {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--v2-accent);
+  border-radius: 9px;
+  background: var(--v2-accent);
+  font: 600 13px/1 var(--v2-font);
+}
+.ui-v2 .platform-settings-page .skill-add-btn:hover { background: var(--v2-accent-dark); border-color: var(--v2-accent-dark); }
+
+.ui-v2 .platform-settings-page .skills-list {
+  padding: 4px;
+  border: 1px solid var(--v2-line);
+  border-radius: 10px;
+}
+.ui-v2 .platform-settings-page .skill-item {
+  margin-bottom: 2px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  font-size: 13.5px;
+  color: var(--v2-text);
+}
+.ui-v2 .platform-settings-page .skill-item:hover { background: var(--v2-softer); }
+.ui-v2 .platform-settings-page .skill-id {
+  min-width: 26px;
+  text-align: center;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--v2-softer);
+  border: 1px solid var(--v2-line);
+  color: var(--v2-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+.ui-v2 .platform-settings-page .skill-delete-btn { padding: 4px; border-radius: 6px; color: var(--v2-faint); }
+.ui-v2 .platform-settings-page .skill-delete-btn:hover { color: var(--v2-bad); background: var(--v2-bad-soft); }
+.ui-v2 .platform-settings-page .no-skills-text { color: var(--v2-muted); font-size: 13px; }
+
+.ui-v2 .platform-settings-page .platform-side-stack label {
+  margin-bottom: 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--v2-text);
+}
+.ui-v2 .platform-settings-page .platform-side-stack label:last-child { margin-bottom: 0; }
+.ui-v2 .platform-settings-page .platform-side-stack input[type="checkbox"],
+.ui-v2 .platform-settings-page .rule-toggle-input { accent-color: var(--v2-accent); }
+
+/* ── Verification rules ────────────────────────────────────────── */
+.ui-v2 .platform-settings-page .rule-columns h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.ui-v2 .platform-settings-page .rule-row {
+  margin: 0;
+  padding: 10px 0;
+  font-size: 13.5px;
+  color: var(--v2-text);
+}
+.ui-v2 .platform-settings-page .rule-row + .rule-row { border-top: 1px solid var(--v2-line); }
+
+/* ── Legal policies / support contact / maintenance ────────────── */
+.ui-v2 .platform-settings-page .legal-header-row { margin-bottom: 16px; gap: 12px; }
+.ui-v2 .platform-settings-page .legal-policy-stack { gap: 16px; }
+.ui-v2 .platform-settings-page .legal-policy-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  background: var(--v2-softer);
+}
+.ui-v2 .platform-settings-page .legal-policy-head h3 { font-size: 15px; }
+
+.ui-v2 .platform-settings-page .legal-policy-form { gap: 14px 16px; }
+.ui-v2 .platform-settings-page .legal-policy-form label {
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.ui-v2 .platform-settings-page .legal-policy-form input,
+.ui-v2 .platform-settings-page .legal-policy-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: var(--v2-radius-sm);
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.ui-v2 .platform-settings-page .legal-policy-form input { height: 38px; }
+.ui-v2 .platform-settings-page .legal-policy-form input::placeholder,
+.ui-v2 .platform-settings-page .legal-policy-form textarea::placeholder { color: var(--v2-faint); }
+.ui-v2 .platform-settings-page .legal-policy-form input:focus,
+.ui-v2 .platform-settings-page .legal-policy-form textarea:focus {
+  border-color: var(--v2-accent);
+  box-shadow: 0 0 0 3px var(--v2-accent-soft);
+}
+.ui-v2 .platform-settings-page .legal-policy-form label span em { color: var(--v2-bad); font-weight: 600; text-transform: none; letter-spacing: 0; }
+
+.ui-v2 .platform-settings-page .legal-actions { margin-top: 14px; }
+
+.ui-v2 .platform-settings-page .legal-versions { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--v2-line); }
+.ui-v2 .platform-settings-page .legal-versions h4 {
+  margin: 0 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.ui-v2 .platform-settings-page .legal-versions li {
+  padding: 10px 12px;
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-sm);
+  background: var(--v2-panel);
+}
+.ui-v2 .platform-settings-page .legal-versions li.active-version { border-color: #c4d6fb; background: var(--v2-panel); box-shadow: inset 3px 0 0 var(--v2-accent); }
+.ui-v2 .platform-settings-page .version-meta { min-width: 0; }
+.ui-v2 .platform-settings-page .version-meta strong { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--v2-ink); }
+.ui-v2 .platform-settings-page .version-meta span { font-size: 12px; color: var(--v2-muted); }
+.ui-v2 .platform-settings-page .version-meta p { font-size: 12.5px; color: var(--v2-muted); overflow-wrap: anywhere; }
+
+.ui-v2 .platform-settings-page .maintenance-toggle input { accent-color: var(--v2-good); }
+.ui-v2 .platform-settings-page .maintenance-toggle span {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+.ui-v2 .platform-settings-page .maintenance-toggle span.on { background: var(--v2-good-soft); color: #23704f; border: 0; }
+.ui-v2 .platform-settings-page .maintenance-toggle span.off { background: var(--v2-softer); color: var(--v2-muted); border: 1px solid var(--v2-line); }
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .ui-v2 .platform-settings-page .legal-policy-stack { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1080px) {
+  .ui-v2 .platform-settings-page .platform-settings-content { margin-left: 0; padding: 18px 18px 40px; }
+
+  /* menu button ki jagah, phir title poori line par */
+  .ui-v2 .platform-settings-page .platform-header { align-items: center !important; }
+  .ui-v2 .platform-settings-page .platform-header::before {
+    content: '';
+    display: block;
+    position: static;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 0;
+    transform: none;
+  }
+  .ui-v2 .platform-settings-page .platform-header-actions { order: 1; margin-left: auto; }
+  .ui-v2 .platform-settings-page .platform-header-left { order: 3; flex: 1 1 100% !important; }
+}
+
+@media (max-width: 768px) {
+  .ui-v2 .platform-settings-page .platform-settings-content > .platform-grid { padding: 0; }
+  .ui-v2 .platform-settings-page .platform-settings-content > .platform-card { margin: 0 0 14px; padding: 16px; }
+  .ui-v2 .platform-settings-page .platform-card { padding: 16px; }
+  .ui-v2 .platform-settings-page .legal-policy-form { grid-template-columns: 1fr; }
+  .ui-v2 .platform-settings-page .legal-policy-card { padding: 12px; }
+}
+
+@media (max-width: 640px) {
+  .ui-v2 .platform-settings-page .platform-settings-content { padding: 16px 14px 32px; }
+  .ui-v2 .platform-settings-page .platform-header h1 { font-size: 22px; }
+}
+
+@media (max-width: 480px) {
+  .ui-v2 .platform-settings-page .platform-header-actions { width: auto; }
+  .ui-v2 .platform-settings-page .platform-header-actions .platform-save-btn { flex: 0 0 auto; }
+}

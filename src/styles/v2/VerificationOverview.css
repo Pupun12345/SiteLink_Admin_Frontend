@@ -1,0 +1,131 @@
+/* v2 styles for src/pages/VerificationOverview.jsx — scope every rule under .ui-v2 */
+
+.ui-v2 .verification-overview-page {
+  background: var(--v2-soft);
+  color: var(--v2-text);
+  font-family: var(--v2-font);
+  font-size: 14px;
+}
+.ui-v2 .verification-overview-main {
+  padding: 28px 32px 48px;
+  max-width: 1440px;
+}
+
+/* ── Top bar ─────────────────────────────────────────────────────── */
+.ui-v2 .verification-overview-header { margin-bottom: 22px; }
+.ui-v2 .verification-overview-title .vo-eyebrow {
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.ui-v2 .verification-overview-title h1 {
+  font-family: var(--v2-font-head);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -.01em;
+  color: var(--v2-ink);
+}
+.ui-v2 .verification-overview-title p:not(.vo-eyebrow) {
+  margin: 6px 0 0;
+  max-width: 640px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--v2-muted);
+}
+
+/* ── Cards ───────────────────────────────────────────────────────── */
+.ui-v2 .verification-overview-grid { gap: 16px; }
+.ui-v2 .verification-chart-card {
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  padding: 18px 20px 20px;
+  gap: 16px;
+  box-shadow: var(--v2-shadow);
+}
+.ui-v2 .chart-card-head { gap: 12px; }
+.ui-v2 .chart-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  flex-shrink: 0;
+}
+.ui-v2 .chart-icon.worker { background: var(--v2-accent-soft); color: var(--v2-accent); }
+.ui-v2 .chart-icon.vendor { background: var(--v2-good-soft); color: var(--v2-sage); }
+.ui-v2 .chart-card-head h2 {
+  font-family: var(--v2-font-head);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--v2-ink);
+  letter-spacing: 0;
+}
+.ui-v2 .chart-card-head p { margin: 3px 0 0; font-size: 13px; color: var(--v2-muted); }
+
+/* Mini bar charts — quiet grid, calm colours */
+.ui-v2 .chart-visual {
+  min-height: 200px;
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  background-color: var(--v2-softer);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 39px,
+    #e9edf3 39px,
+    #e9edf3 40px
+  );
+  background-position: 0 19px;
+}
+.ui-v2 .worker-bars { padding: 20px 20px 0; gap: 14px; }
+.ui-v2 .worker-bars span {
+  border-radius: 4px 4px 0 0;
+  background: #d9e4fb;
+  max-width: 36px;
+}
+.ui-v2 .worker-bars span:nth-child(3) { background: var(--v2-accent); }
+.ui-v2 .verification-chart-card:nth-child(2) .worker-bars span { background: #cfe6da; }
+.ui-v2 .verification-chart-card:nth-child(2) .worker-bars span:nth-child(3) { background: var(--v2-sage); }
+.ui-v2 .vendor-line path { stroke: var(--v2-sage); }
+
+/* Link buttons: white secondary, accent text */
+.ui-v2 .chart-link-btn-worker,
+.ui-v2 .chart-link-btn-vendor {
+  height: 38px;
+  margin-top: 0;
+  padding: 0 14px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-accent);
+  font: 600 13.5px/1 var(--v2-font);
+}
+.ui-v2 .chart-link-btn-worker:hover,
+.ui-v2 .chart-link-btn-vendor:hover {
+  border-color: #c9d8fb;
+  background: var(--v2-accent-soft);
+}
+
+/* ── Responsive ──────────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .ui-v2 .verification-overview-main { padding: 18px 18px 40px; }
+  /* leave room for the fixed menu button (top-left, 42px) */
+  .ui-v2 .verification-overview-header { padding-left: 56px; min-height: 42px; }
+}
+
+@media (max-width: 768px) {
+  .ui-v2 .chart-card-head { flex-direction: row; align-items: center; }
+  .ui-v2 .chart-icon { width: 36px; height: 36px; }
+  .ui-v2 .verification-chart-card { padding: 16px; }
+  .ui-v2 .chart-visual { min-height: 170px; }
+}
+
+@media (max-width: 640px) {
+  .ui-v2 .verification-overview-main { padding: 14px 12px 32px; }
+  .ui-v2 .verification-overview-header { padding-left: 52px; }
+  .ui-v2 .verification-overview-title h1 { font-size: 22px; }
+  .ui-v2 .verification-overview-title p:not(.vo-eyebrow) { font-size: 13.5px; }
+  .ui-v2 .chart-visual { min-height: 150px; }
+  .ui-v2 .worker-bars { padding: 14px 14px 0; gap: 10px; }
+}

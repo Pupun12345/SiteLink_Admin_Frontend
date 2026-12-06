@@ -1,0 +1,294 @@
+/* v2 styles for src/pages/UserDetail.jsx — scope every rule under .ui-v2 */
+
+/* ── Page shell ───────────────────────────────────────────────── */
+.ui-v2 .ud-page {
+  background: var(--v2-soft);
+  color: var(--v2-text);
+  font-family: var(--v2-font);
+  font-size: 14px;
+}
+.ui-v2 .ud-page .ud-main {
+  background: transparent;
+  padding: 28px 32px 48px;
+  max-width: 1440px;
+}
+
+.ui-v2 .ud-page .ud-loading { color: var(--v2-muted); font-size: 13.5px; font-weight: 400; }
+.ui-v2 .ud-page .ud-loading.error { color: var(--v2-bad); }
+.ui-v2 .ud-page .ud-spinner {
+  width: 26px;
+  height: 26px;
+  border-width: 2px;
+  border-color: var(--v2-line);
+  border-top-color: var(--v2-accent);
+}
+
+/* ── Top bar: back link left, actions right ───────────────────── */
+.ui-v2 .ud-page .ud-header {
+  margin: 0 0 18px;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+  gap: 12px;
+}
+.ui-v2 .ud-page .ud-header::before,
+.ui-v2 .ud-page .ud-header::after { display: none; }
+
+.ui-v2 .ud-page .ud-back-btn {
+  height: 36px;
+  padding: 0 12px 0 10px;
+  gap: 6px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font: 600 13px/1 var(--v2-font);
+  backdrop-filter: none;
+}
+.ui-v2 .ud-page .ud-back-btn:hover { background: var(--v2-panel); border-color: #b9c1ce; color: var(--v2-ink); }
+
+.ui-v2 .ud-page .ud-header-actions { gap: 8px; }
+.ui-v2 .ud-page .ud-btn {
+  height: 36px;
+  padding: 0 14px;
+  gap: 6px;
+  border-radius: 9px;
+  font: 600 13px/1 var(--v2-font);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.ui-v2 .ud-page .ud-btn.edit,
+.ui-v2 .ud-page .ud-btn.save {
+  background: var(--v2-accent);
+  border: 1px solid var(--v2-accent);
+  color: #fff;
+}
+.ui-v2 .ud-page .ud-btn.edit:hover,
+.ui-v2 .ud-page .ud-btn.save:hover:not(:disabled) {
+  background: var(--v2-accent-dark);
+  border-color: var(--v2-accent-dark);
+}
+.ui-v2 .ud-page .ud-btn.cancel {
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line-strong);
+  color: var(--v2-text);
+}
+.ui-v2 .ud-page .ud-btn.cancel:hover:not(:disabled) { background: var(--v2-panel); border-color: #b9c1ce; }
+
+/* ── Profile card (was navy hero) ─────────────────────────────── */
+.ui-v2 .ud-page .ud-content { padding-top: 0; }
+.ui-v2 .ud-page .ud-profile-card {
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  box-shadow: var(--v2-shadow);
+}
+.ui-v2 .ud-page .ud-profile-card::before { display: none; }
+.ui-v2 .ud-page .ud-profile-card-inner { gap: 18px; }
+
+.ui-v2 .ud-page .ud-avatar-wrap {
+  width: 68px;
+  height: 68px;
+  min-width: 68px;
+  border: 1px solid var(--v2-line);
+  background: var(--v2-softer);
+  box-shadow: none;
+}
+
+.ui-v2 .ud-page .ud-profile-info h1 {
+  margin: 0 0 2px;
+  font-family: var(--v2-font-head);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--v2-ink);
+}
+.ui-v2 .ud-page .ud-contact-name {
+  margin: 0 0 8px;
+  font-size: 13.5px;
+  font-weight: 400;
+  color: var(--v2-muted);
+}
+.ui-v2 .ud-page .ud-meta-row { gap: 6px; margin: 6px 0 12px; }
+
+.ui-v2 .ud-page .ud-type-badge {
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: var(--v2-accent-soft);
+  color: var(--v2-accent);
+}
+.ui-v2 .ud-page .ud-status-badge {
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+.ui-v2 .ud-page .ud-status-badge.verified { background: var(--v2-good-soft); color: #23704f; }
+.ui-v2 .ud-page .ud-status-badge.pending  { background: var(--v2-warm-soft); color: #9a5a1c; }
+.ui-v2 .ud-page .ud-status-badge.rejected { background: var(--v2-bad-soft);  color: #a83242; }
+.ui-v2 .ud-page .ud-status-badge.blocked  { background: #eef0f4; color: #4a5263; }
+
+.ui-v2 .ud-page .ud-quick-info { gap: 6px 18px; }
+.ui-v2 .ud-page .ud-quick-info span {
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--v2-muted);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ui-v2 .ud-page .ud-quick-info svg { color: var(--v2-faint); flex-shrink: 0; }
+
+/* ── Section cards ────────────────────────────────────────────── */
+.ui-v2 .ud-page .ud-sections { gap: 16px; }
+.ui-v2 .ud-page .ud-section {
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  padding: 18px 20px 20px;
+  box-shadow: var(--v2-shadow);
+}
+.ui-v2 .ud-page .ud-section:hover { box-shadow: var(--v2-shadow); }
+.ui-v2 .ud-page .ud-section h3 {
+  margin: 0 0 16px;
+  padding: 0;
+  border: 0;
+  font-family: var(--v2-font-head);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--v2-ink);
+}
+.ui-v2 .ud-page .ud-section h3::before { display: none; }
+.ui-v2 .ud-page .ud-section h3 svg { color: var(--v2-muted); }
+
+/* fields: label above, value as plain text (no fake input boxes) */
+.ui-v2 .ud-page .ud-field-grid { gap: 16px 24px; }
+.ui-v2 .ud-page .ud-field { gap: 4px; }
+.ui-v2 .ud-page .ud-field label,
+.ui-v2 .ud-page .ud-skills label {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .02em;
+  text-transform: none;
+  color: var(--v2-muted);
+}
+.ui-v2 .ud-page .ud-field span {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--v2-ink);
+  line-height: 1.45;
+}
+.ui-v2 .ud-page .ud-field .ud-mono {
+  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  font-size: 12.5px !important;
+  font-weight: 400;
+  color: var(--v2-muted) !important;
+}
+
+.ui-v2 .ud-page .ud-field input,
+.ui-v2 .ud-page .ud-field select {
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 9px;
+  font-family: var(--v2-font);
+  font-size: 13.5px;
+  color: var(--v2-ink);
+  background: var(--v2-panel);
+}
+.ui-v2 .ud-page .ud-field input:focus,
+.ui-v2 .ud-page .ud-field select:focus {
+  border-color: var(--v2-accent);
+  box-shadow: 0 0 0 3px var(--v2-accent-soft);
+}
+
+/* inline status pills (base file uses !important, so we must too) */
+.ui-v2 .ud-page .ud-field .ud-inline-status {
+  align-self: flex-start;
+  gap: 5px;
+  min-height: 0 !important;
+  padding: 3px 9px !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1.5;
+}
+.ui-v2 .ud-page .ud-field .ud-inline-status.verified { background: var(--v2-good-soft) !important; color: #23704f !important; }
+.ui-v2 .ud-page .ud-field .ud-inline-status.pending  { background: var(--v2-warm-soft) !important; color: #9a5a1c !important; }
+.ui-v2 .ud-page .ud-field .ud-inline-status.rejected { background: var(--v2-bad-soft) !important;  color: #a83242 !important; }
+.ui-v2 .ud-page .ud-field .ud-inline-status.blocked  { background: #eef0f4 !important; color: #4a5263 !important; }
+
+/* skills */
+.ui-v2 .ud-page .ud-skills {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--v2-line);
+}
+.ui-v2 .ud-page .ud-skills label { margin-bottom: 8px; }
+.ui-v2 .ud-page .ud-skill-tags { gap: 6px; }
+.ui-v2 .ud-page .ud-skill-tags span {
+  padding: 4px 10px;
+  border: 1px solid var(--v2-line);
+  border-radius: 999px;
+  background: var(--v2-softer);
+  color: var(--v2-text);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.ui-v2 .ud-page .ud-skill-tags span:hover {
+  background: var(--v2-softer);
+  color: var(--v2-text);
+  border-color: var(--v2-line);
+  transform: none;
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .ui-v2 .ud-page .ud-main { padding: 18px 18px 40px; }
+  /* room for the fixed menu button at top-left */
+  .ui-v2 .ud-page .ud-header {
+    margin: 0 0 16px;
+    padding: 0 0 0 56px;
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 768px) {
+  .ui-v2 .ud-page .ud-main { padding: 16px 14px 32px; }
+  .ui-v2 .ud-page .ud-header {
+    margin: 0 0 16px;
+    padding: 0 0 0 52px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .ui-v2 .ud-page .ud-header-actions { width: auto; margin-left: auto; }
+  .ui-v2 .ud-page .ud-header-actions button { flex: 0 0 auto; }
+  .ui-v2 .ud-page .ud-profile-card { padding: 16px; }
+  .ui-v2 .ud-page .ud-profile-card-inner { flex-direction: row; align-items: flex-start; gap: 14px; }
+  .ui-v2 .ud-page .ud-section { padding: 16px; }
+}
+
+@media (max-width: 480px) {
+  .ui-v2 .ud-page .ud-main { padding: 14px 12px 28px; }
+  .ui-v2 .ud-page .ud-header { padding-left: 48px; }
+  .ui-v2 .ud-page .ud-header-actions { width: 100%; margin-left: 0; }
+  .ui-v2 .ud-page .ud-header-actions button { flex: 1; }
+  .ui-v2 .ud-page .ud-avatar-wrap { width: 52px; height: 52px; min-width: 52px; }
+  .ui-v2 .ud-page .ud-profile-info h1 { font-size: 20px; }
+}

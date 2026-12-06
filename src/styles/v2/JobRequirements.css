@@ -1,0 +1,726 @@
+/* v2 styles for src/pages/JobRequirements.jsx — scope every rule under .ui-v2 */
+/* Job detail (/admin/requirements/:id) — dashboard jaisa halka look.
+   Page root par `.jr-page` hai (app-shell ke saath), taaki .main / .card /
+   .btn jaise aam naam doosre pages par na lagein. Modals bhi .jr-page ke
+   andar hi render hote hain. */
+
+.ui-v2 .jr-page {
+  background: var(--v2-soft);
+  color: var(--v2-text);
+  font-family: var(--v2-font);
+}
+.ui-v2 .jr-emoji { display: none; }
+
+/* Layout: 1080px se upar sidebar 260px; neeche hamburger */
+.ui-v2 .jr-page .main {
+  margin-left: 260px !important;
+  width: calc(100% - 260px) !important;
+  min-width: 0;
+  padding: 28px 32px 48px;
+  background: var(--v2-soft);
+}
+
+/* ── Top bar: breadcrumb = eyebrow, actions right ─────────────── */
+.ui-v2 .jr-page .topbar {
+  position: static;
+  min-height: 0;
+  padding: 0;
+  margin: 0 0 4px;
+  background: none;
+  backdrop-filter: none;
+  border: 0;
+  align-items: center;
+  gap: 12px;
+  max-width: 1280px;
+}
+.ui-v2 .jr-page .breadcrumb {
+  gap: 4px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.ui-v2 .jr-page .breadcrumb-chevron { font-size: 14px !important; color: var(--v2-faint); }
+.ui-v2 .jr-page .breadcrumb-current { color: var(--v2-text); font-weight: 600; }
+
+.ui-v2 .jr-page .topbar-actions { gap: 8px; }
+
+/* Search inputs (topbar + modal) */
+.ui-v2 .jr-page .search-icon { left: 11px; color: var(--v2-faint); font-size: 18px !important; }
+.ui-v2 .jr-page .search-input {
+  height: 36px;
+  padding: 0 12px 0 34px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font: 400 13px var(--v2-font);
+}
+.ui-v2 .jr-page .search-input::placeholder { color: var(--v2-faint); }
+
+/* Buttons */
+.ui-v2 .jr-page .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font: 600 13px/1 var(--v2-font);
+  white-space: nowrap;
+}
+.ui-v2 .jr-page .btn:hover:not(:disabled) { border-color: #b9c1ce; background: var(--v2-panel); }
+.ui-v2 .jr-page .btn-edit,
+.ui-v2 .jr-page .btn-primary {
+  background: var(--v2-accent);
+  border-color: var(--v2-accent);
+  color: #fff;
+}
+.ui-v2 .jr-page .btn-edit:hover:not(:disabled),
+.ui-v2 .jr-page .btn-primary:hover:not(:disabled) { background: var(--v2-accent-dark); border-color: var(--v2-accent-dark); }
+.ui-v2 .jr-page .btn-danger { color: var(--v2-bad); border-color: #efc3ca; }
+.ui-v2 .jr-page .btn-danger:hover:not(:disabled) { background: var(--v2-bad-soft); border-color: #e6aab4; }
+.ui-v2 .jr-page .btn .material-symbols-outlined { font-size: 17px; }
+
+/* ── Page title ────────────────────────────────────────────────── */
+.ui-v2 .jr-page .content { padding: 0; max-width: 1280px; margin: 0; }
+.ui-v2 .jr-page .page-title { margin-bottom: 22px; }
+.ui-v2 .jr-page .title-row { gap: 10px; flex-wrap: wrap; margin-bottom: 4px; }
+.ui-v2 .jr-page .title-row h1 {
+  font-family: var(--v2-font-head);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+  color: var(--v2-ink);
+}
+.ui-v2 .jr-page .job-meta { margin: 2px 0 0; color: var(--v2-muted); font-size: 14px; }
+.ui-v2 .jr-page .job-meta strong { color: var(--v2-text); font-weight: 600; }
+.ui-v2 .jr-page .posted-meta { margin-top: 4px; font-size: 13px; color: var(--v2-muted); }
+.ui-v2 .jr-page .meta-icon { font-size: 15px !important; color: var(--v2-faint); }
+
+/* Status pills — job + applicant */
+.ui-v2 .jr-page .job-badge,
+.ui-v2 .jr-page .status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: capitalize;
+  white-space: nowrap;
+  background: #eef0f4;
+  color: var(--v2-muted);
+}
+.ui-v2 .jr-page .job-badge.open { background: var(--v2-good-soft); color: #23704f; }
+.ui-v2 .jr-page .job-badge.filled { background: var(--v2-accent-soft); color: var(--v2-accent-dark); }
+.ui-v2 .jr-page .job-badge.closed { background: #eef0f4; color: var(--v2-muted); border: 0; }
+.ui-v2 .jr-page .job-badge.cancelled { background: var(--v2-bad-soft); color: #a83242; }
+.ui-v2 .jr-page .status-badge.pending { background: var(--v2-warm-soft); color: #9a5a1c; border: 0; }
+.ui-v2 .jr-page .status-badge.shortlisted { background: var(--v2-accent-soft); color: var(--v2-accent-dark); }
+.ui-v2 .jr-page .status-badge.approved,
+.ui-v2 .jr-page .status-badge.hired { background: var(--v2-good-soft); color: #23704f; }
+.ui-v2 .jr-page .status-badge.rejected { background: var(--v2-bad-soft); color: #a83242; }
+
+/* ── Grid + cards ──────────────────────────────────────────────── */
+.ui-v2 .jr-page .dashboard-grid { gap: 16px; }
+.ui-v2 .jr-page .left-col,
+.ui-v2 .jr-page .right-col { gap: 16px; min-width: 0; }
+
+.ui-v2 .jr-page .card {
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  box-shadow: var(--v2-shadow);
+}
+.ui-v2 .jr-page .card-header {
+  gap: 8px;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--v2-line);
+  font-family: var(--v2-font-head);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--v2-ink);
+}
+.ui-v2 .jr-page .card-header-icon { color: var(--v2-faint); font-size: 19px !important; }
+.ui-v2 .jr-page .card-body { padding: 18px 20px 20px; }
+.ui-v2 .jr-page .card-footer { padding: 12px 20px; border-top: 1px solid var(--v2-line); }
+
+.ui-v2 .jr-page .total-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--v2-softer);
+  border: 1px solid var(--v2-line);
+  color: var(--v2-muted);
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--v2-font);
+}
+
+/* Job details */
+.ui-v2 .jr-page .req-grid { gap: 18px 24px; margin-bottom: 0; }
+.ui-v2 .jr-page .req-section {
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.ui-v2 .jr-page .label-upper {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--v2-muted);
+}
+.ui-v2 .jr-page .req-value { font-size: 14px; font-weight: 600; color: var(--v2-ink); }
+.ui-v2 .jr-page .amenities-section {
+  padding-top: 16px;
+  border-top: 1px solid var(--v2-line);
+  gap: 10px;
+}
+.ui-v2 .jr-page .amenities-section > div > div:first-child {
+  font-size: 13px;
+  color: var(--v2-text) !important;
+}
+.ui-v2 .jr-page .amenities-list { gap: 6px; }
+.ui-v2 .jr-page .amenity-chip {
+  padding: 3px 10px;
+  border: 1px solid var(--v2-line);
+  border-radius: 999px;
+  background: var(--v2-softer);
+  color: var(--v2-text);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+/* Location */
+.ui-v2 .jr-page .location-info {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ui-v2 .jr-page .location-name { font-size: 14px; font-weight: 600; color: var(--v2-ink); margin: 4px 0 0; }
+.ui-v2 .jr-page .directions-btn {
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font: 600 13px var(--v2-font);
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+.ui-v2 .jr-page .directions-btn:hover:not(:disabled) { opacity: 1; border-color: var(--v2-accent); color: var(--v2-accent); }
+.ui-v2 .jr-page .directions-icon { font-size: 15px !important; }
+
+/* Description */
+.ui-v2 .jr-page .description-text { font-size: 14px; line-height: 1.7; color: var(--v2-text); }
+
+/* ── Applicants table (card + modal) ───────────────────────────── */
+.ui-v2 .jr-page .applicant-table,
+.ui-v2 .jr-page .modal-applicant-table { font-variant-numeric: tabular-nums; }
+.ui-v2 .jr-page .applicant-table { min-width: 720px; }
+.ui-v2 .jr-page .applicant-table thead tr,
+.ui-v2 .jr-page .modal-applicant-table thead tr {
+  background: var(--v2-softer);
+  border-bottom: 1px solid var(--v2-line);
+}
+.ui-v2 .jr-page .applicant-table th,
+.ui-v2 .jr-page .modal-applicant-table th {
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--v2-muted);
+  white-space: nowrap;
+}
+.ui-v2 .jr-page .applicant-table td,
+.ui-v2 .jr-page .modal-applicant-table td {
+  padding: 11px 16px;
+  font-size: 13.5px;
+  color: var(--v2-text);
+}
+.ui-v2 .jr-page .applicant-row,
+.ui-v2 .jr-page .modal-applicant-row { border-bottom: 1px solid var(--v2-line); }
+.ui-v2 .jr-page .applicant-row:last-child,
+.ui-v2 .jr-page .modal-applicant-row:last-child { border-bottom: 0; }
+.ui-v2 .jr-page .applicant-row:hover,
+.ui-v2 .jr-page .modal-applicant-row:hover { background: #f9fafc; }
+
+.ui-v2 .jr-page .applicant-avatar,
+.ui-v2 .jr-page .modal-applicant-avatar {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--v2-line);
+  background: var(--v2-softer);
+}
+.ui-v2 .jr-page .applicant-name,
+.ui-v2 .jr-page .modal-applicant-name { font-size: 13.5px; font-weight: 600; color: var(--v2-ink); }
+.ui-v2 .jr-page .applicant-role { font-size: 13.5px; color: var(--v2-text); margin: 0; }
+.ui-v2 .jr-page .modal-applicant-role { font-size: 12.5px; color: var(--v2-muted); }
+.ui-v2 .jr-page .applicant-experience,
+.ui-v2 .jr-page .applicant-location,
+.ui-v2 .jr-page .modal-experience,
+.ui-v2 .jr-page .modal-location,
+.ui-v2 .jr-page .modal-rate { font-size: 13.5px; font-weight: 400; color: var(--v2-text); }
+.ui-v2 .jr-page .applied-time,
+.ui-v2 .jr-page .modal-applied-time {
+  font-family: var(--v2-font);
+  font-size: 13px;
+  color: var(--v2-muted);
+  white-space: nowrap;
+}
+
+.ui-v2 .jr-page .view-profile-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 8px;
+  background: var(--v2-panel);
+  color: var(--v2-muted);
+}
+.ui-v2 .jr-page .view-profile-btn:hover { border-color: var(--v2-accent); background: var(--v2-panel); color: var(--v2-accent); }
+.ui-v2 .jr-page .view-profile-btn .material-symbols-outlined { font-size: 17px; }
+
+.ui-v2 .jr-page .view-all-btn {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  color: var(--v2-accent);
+  font: 600 13px var(--v2-font);
+}
+.ui-v2 .jr-page .view-all-btn:hover { opacity: 1; background: var(--v2-accent-soft); }
+
+/* Skill chips (modal) */
+.ui-v2 .jr-page .modal-skills-list { gap: 4px; max-width: 180px; }
+.ui-v2 .jr-page .modal-skill-chip,
+.ui-v2 .jr-page .modal-skill-more {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: var(--v2-softer);
+  border: 1px solid var(--v2-line);
+  color: var(--v2-text);
+}
+.ui-v2 .jr-page .modal-skill-more { color: var(--v2-muted); }
+
+/* Row action buttons: approve / reject / view */
+.ui-v2 .jr-page .modal-actions { gap: 6px; justify-content: flex-start; }
+.ui-v2 .jr-page .modal-action-btn {
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 8px;
+  background: var(--v2-panel);
+  color: var(--v2-muted);
+}
+.ui-v2 .jr-page .modal-action-btn .material-symbols-outlined { font-size: 17px; }
+.ui-v2 .jr-page .modal-action-btn.hire-btn { background: var(--v2-good-soft); border-color: #c5e6d5; color: #23704f; }
+.ui-v2 .jr-page .modal-action-btn.hire-btn:hover:not(:disabled) { background: #d6eee1; }
+.ui-v2 .jr-page .modal-action-btn.reject-btn { background: var(--v2-bad-soft); border-color: #efc3ca; color: #a83242; }
+.ui-v2 .jr-page .modal-action-btn.reject-btn:hover:not(:disabled) { background: #f6d7dc; }
+.ui-v2 .jr-page .modal-action-btn.shortlist-btn,
+.ui-v2 .jr-page .modal-action-btn.info-btn { background: var(--v2-accent-soft); border-color: #cddcfb; color: var(--v2-accent-dark); }
+.ui-v2 .jr-page .modal-action-btn.view-btn:hover { background: var(--v2-panel); border-color: var(--v2-accent); color: var(--v2-accent); }
+
+/* ── Modals (all applicants, profile, approve/reject, edit, delete) ── */
+.ui-v2 .jr-page .jr-all-overlay,
+.ui-v2 .jr-page .modal-overlay,
+.ui-v2 .jr-page .jr-modal-overlay {
+  background-color: rgba(23, 32, 51, .42) !important;
+  backdrop-filter: blur(2px);
+}
+.ui-v2 .jr-page .jr-all-modal,
+.ui-v2 .jr-page .modal-content,
+.ui-v2 .jr-page .jr-modal {
+  border-radius: var(--v2-radius-lg) !important;
+  border: 1px solid var(--v2-line);
+  box-shadow: 0 18px 48px rgba(23, 32, 51, .18) !important;
+}
+
+.ui-v2 .jr-page .modal-header,
+.ui-v2 .jr-page .jr-modal-head {
+  padding: 16px 20px;
+  background: var(--v2-panel);
+  border-bottom: 1px solid var(--v2-line);
+  gap: 12px;
+}
+.ui-v2 .jr-page .modal-header h2,
+.ui-v2 .jr-page .jr-modal-head h2 {
+  font-family: var(--v2-font-head);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--v2-ink);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.ui-v2 .jr-page .modal-close {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--v2-line);
+  border-radius: 8px;
+  background: var(--v2-panel);
+  color: var(--v2-muted);
+  flex-shrink: 0;
+}
+.ui-v2 .jr-page .modal-close:hover { background: var(--v2-softer); border-color: var(--v2-line-strong); color: var(--v2-ink); }
+.ui-v2 .jr-page .modal-close .material-symbols-outlined { font-size: 18px; }
+
+.ui-v2 .jr-page .modal-body,
+.ui-v2 .jr-page .jr-modal-body { padding: 18px 20px 20px; }
+
+.ui-v2 .jr-page .jr-modal-foot {
+  gap: 8px;
+  padding: 12px 20px;
+  background: var(--v2-panel);
+  border-top: 1px solid var(--v2-line);
+}
+
+/* All-applicants stats */
+.ui-v2 .jr-page .applicants-stats {
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.ui-v2 .jr-page .stat-item {
+  padding: 12px 14px;
+  text-align: left;
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 2px;
+}
+.ui-v2 .jr-page .stat-number {
+  margin: 0;
+  font-family: var(--v2-font-head);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--v2-ink);
+}
+.ui-v2 .jr-page .stat-number[style*="--green"] { color: var(--v2-good) !important; }
+.ui-v2 .jr-page .stat-number[style*="--red-text"] { color: var(--v2-bad) !important; }
+.ui-v2 .jr-page .stat-label {
+  font-size: 12.5px;
+  color: var(--v2-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.ui-v2 .jr-page .applicants-search { gap: 10px; margin-bottom: 14px; justify-content: space-between; }
+.ui-v2 .jr-page .applicants-search .search-wrapper { flex: 1 1 240px; min-width: 0; max-width: 360px; }
+.ui-v2 .jr-page .applicants-search .search-input { width: 100%; }
+.ui-v2 .jr-page .applicants-search > div[style] { flex-wrap: wrap; }
+.ui-v2 .jr-page .applicants-search > div[style] > span { color: var(--v2-muted) !important; font-weight: 500 !important; }
+
+.ui-v2 .jr-page .modal-table-wrapper {
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  background: var(--v2-panel);
+}
+.ui-v2 .jr-page .no-applicants { padding: 32px 16px; color: var(--v2-muted); }
+.ui-v2 .jr-page .no-applicants .material-symbols-outlined { font-size: 36px; margin-bottom: 8px; opacity: .45; }
+
+/* Applicant profile modal */
+.ui-v2 .jr-page .profile-header { gap: 14px; margin-bottom: 18px; padding-bottom: 16px; border-bottom: 1px solid var(--v2-line); }
+.ui-v2 .jr-page .profile-photo { width: 64px; height: 64px; border: 1px solid var(--v2-line); }
+.ui-v2 .jr-page .profile-info h3 { font-family: var(--v2-font-head); font-size: 18px; color: var(--v2-ink); }
+.ui-v2 .jr-page .profile-role { font-size: 14px; color: var(--v2-muted); margin-bottom: 6px; }
+.ui-v2 .jr-page .profile-details { margin-bottom: 16px; }
+.ui-v2 .jr-page .detail-section { margin-bottom: 18px; }
+.ui-v2 .jr-page .detail-section h4 {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--v2-muted);
+  margin-bottom: 10px;
+}
+.ui-v2 .jr-page .detail-grid { gap: 8px 16px; }
+.ui-v2 .jr-page .detail-item { margin: 0; align-items: baseline; }
+.ui-v2 .jr-page .detail-label { font-size: 12.5px; font-weight: 500; color: var(--v2-muted); }
+.ui-v2 .jr-page .detail-value { font-size: 13.5px; color: var(--v2-text); overflow-wrap: anywhere; }
+.ui-v2 .jr-page .skill-badge {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--v2-softer);
+  border: 1px solid var(--v2-line);
+  color: var(--v2-text);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.ui-v2 .jr-page .profile-actions { gap: 8px; padding-top: 14px; border-top: 1px solid var(--v2-line); flex-wrap: wrap; }
+.ui-v2 .jr-page .action-btn {
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font: 600 13px var(--v2-font);
+}
+.ui-v2 .jr-page .profile-actions .action-btn { padding: 0 14px; font-size: 13px; }
+.ui-v2 .jr-page .action-btn .material-symbols-outlined { font-size: 17px; }
+.ui-v2 .jr-page .action-btn.hire-btn,
+.ui-v2 .jr-page .action-btn.shortlist-btn { background: var(--v2-accent); border-color: var(--v2-accent); color: #fff; }
+.ui-v2 .jr-page .action-btn.hire-btn:hover:not(:disabled),
+.ui-v2 .jr-page .action-btn.shortlist-btn:hover:not(:disabled) { background: var(--v2-accent-dark); }
+.ui-v2 .jr-page .action-btn.reject-btn { color: var(--v2-bad); border-color: #efc3ca; }
+.ui-v2 .jr-page .action-btn.reject-btn:hover:not(:disabled) { background: var(--v2-bad-soft); }
+
+/* Approve / reject popup */
+.ui-v2 .jr-page .jr-action-label {
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: var(--v2-text) !important;
+}
+.ui-v2 .jr-page .jr-action-textarea {
+  background: var(--v2-panel) !important;
+  border-color: var(--v2-line-strong) !important;
+  border-radius: 9px !important;
+  font-size: 14px !important;
+  color: var(--v2-text);
+  line-height: 1.5;
+}
+.ui-v2 .jr-page .jr-action-submit {
+  height: 36px;
+  padding: 0 16px !important;
+  border-radius: 9px !important;
+  font: 600 13px/1 var(--v2-font) !important;
+}
+.ui-v2 .jr-page .jr-action-submit.is-approve { background: var(--v2-good) !important; }
+.ui-v2 .jr-page .jr-action-submit.is-approve:hover:not(:disabled) { background: #268a5f !important; }
+.ui-v2 .jr-page .jr-action-submit.is-reject { background: var(--v2-bad) !important; }
+.ui-v2 .jr-page .jr-action-submit.is-reject:hover:not(:disabled) { background: #b93d4e !important; }
+
+/* Footer buttons (edit / delete / popup) */
+.ui-v2 .jr-page .jr-btn-cancel,
+.ui-v2 .jr-page .jr-btn-save,
+.ui-v2 .jr-page .jr-btn-delete {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 9px;
+  font: 600 13px/1 var(--v2-font);
+}
+.ui-v2 .jr-page .jr-btn-cancel { border: 1px solid var(--v2-line-strong); background: var(--v2-panel); color: var(--v2-text); }
+.ui-v2 .jr-page .jr-btn-cancel:hover { background: var(--v2-panel); border-color: #b9c1ce; }
+.ui-v2 .jr-page .jr-btn-save { background: var(--v2-accent); }
+.ui-v2 .jr-page .jr-btn-save:hover:not(:disabled) { background: var(--v2-accent-dark); }
+.ui-v2 .jr-page .jr-btn-delete { background: var(--v2-bad); }
+.ui-v2 .jr-page .jr-btn-delete:hover:not(:disabled) { background: #b93d4e; }
+
+/* Delete confirm: emoji ki jagah shaant icon */
+.ui-v2 .jr-page .jr-delete-icon {
+  width: 48px;
+  height: 48px;
+  margin: 4px auto 14px;
+  border-radius: 50%;
+  background: var(--v2-bad-soft);
+  display: grid;
+  place-items: center;
+  font-size: 0;
+}
+.ui-v2 .jr-page .jr-delete-icon::before {
+  content: 'delete';
+  font-family: 'Material Symbols Outlined';
+  font-size: 24px;
+  line-height: 1;
+  color: var(--v2-bad);
+  font-feature-settings: 'liga';
+}
+.ui-v2 .jr-page .jr-delete-title { font-size: 15px; font-weight: 600; color: var(--v2-ink); }
+.ui-v2 .jr-page .jr-delete-sub { font-size: 13.5px; color: var(--v2-muted); }
+
+/* Edit form */
+.ui-v2 .jr-page .jr-edit-form { gap: 16px; }
+.ui-v2 .jr-page .jr-edit-section-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--v2-muted);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--v2-line);
+  margin-bottom: -2px;
+}
+.ui-v2 .jr-page .jr-edit-grid-2,
+.ui-v2 .jr-page .jr-edit-grid-3,
+.ui-v2 .jr-page .jr-edit-grid-4 { gap: 12px 14px; }
+.ui-v2 .jr-page .jr-edit-grid-2 > *,
+.ui-v2 .jr-page .jr-edit-grid-3 > *,
+.ui-v2 .jr-page .jr-edit-grid-4 > * { min-width: 0; }
+.ui-v2 .jr-page .jr-edit-field { gap: 6px; }
+.ui-v2 .jr-page .jr-edit-field label,
+.ui-v2 .jr-page .jr-amenity-header label {
+  font-size: 12.5px;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--v2-text);
+}
+.ui-v2 .jr-page .jr-edit-field input:not([type='checkbox']),
+.ui-v2 .jr-page .jr-edit-field select,
+.ui-v2 .jr-page .jr-edit-field textarea {
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font-size: 14px;
+  width: 100%;
+  min-width: 0;
+}
+.ui-v2 .jr-page .jr-edit-field input:focus,
+.ui-v2 .jr-page .jr-edit-field select:focus,
+.ui-v2 .jr-page .jr-edit-field textarea:focus { background: var(--v2-panel); }
+.ui-v2 .jr-page .jr-edit-error {
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  background: var(--v2-bad-soft);
+  color: #a83242;
+  border: 1px solid #efc3ca;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.ui-v2 .jr-page .jr-urgent-label {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: var(--v2-text) !important;
+}
+
+/* Amenity picker — category colours ko halka kiya */
+.ui-v2 .jr-page .jr-amenity-count {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--v2-accent-soft);
+  color: var(--v2-accent-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
+.ui-v2 .jr-page .jr-amenity-groups { gap: 8px; }
+.ui-v2 .jr-page .jr-amenity-group { border: 1px solid var(--v2-line); border-radius: 10px; }
+.ui-v2 .jr-page .jr-cat-header { padding: 10px 14px; background: var(--v2-softer); }
+.ui-v2 .jr-page .jr-cat-header:hover { opacity: 1; background: #f1f4f8; }
+.ui-v2 .jr-page .jr-cat-left > span:first-child { display: none; }
+.ui-v2 .jr-page .jr-cat-name { color: var(--v2-ink) !important; font-size: 13px; font-weight: 600; }
+.ui-v2 .jr-page .jr-cat-count {
+  background: var(--v2-accent) !important;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0 7px;
+  border-radius: 999px;
+}
+.ui-v2 .jr-page .jr-cat-header > span:last-child { color: var(--v2-faint) !important; font-size: 11px !important; }
+.ui-v2 .jr-page .jr-cat-chips { gap: 6px; padding: 12px 14px; border-top: 1px solid var(--v2-line); }
+.ui-v2 .jr-page .jr-amenity-chip {
+  padding: 4px 11px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 999px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font-size: 12.5px;
+}
+.ui-v2 .jr-page .jr-amenity-chip:hover { border-color: var(--v2-accent); color: var(--v2-accent); }
+.ui-v2 .jr-page .jr-amenity-chip.selected {
+  background: var(--v2-accent-soft) !important;
+  border-color: var(--v2-accent) !important;
+  color: var(--v2-accent-dark) !important;
+  font-weight: 600;
+}
+
+/* Loading / error early-return screens */
+.ui-v2 .jr-page .loading-state,
+.ui-v2 .jr-page .error-state {
+  margin-top: 40px;
+  padding: 48px 20px;
+  text-align: center;
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  color: var(--v2-muted);
+}
+.ui-v2 .jr-page .loading-spinner {
+  width: 28px;
+  height: 28px;
+  border-width: 2.5px;
+  border-color: var(--v2-line);
+  border-top-color: var(--v2-accent);
+}
+.ui-v2 .jr-page .error-state p { color: var(--v2-bad); }
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (min-width: 1200px) {
+  .ui-v2 .jr-page .dashboard-grid { grid-template-columns: minmax(0, 1fr) 360px; }
+}
+
+@media (max-width: 1080px) {
+  .ui-v2 .jr-page .main {
+    margin-left: 0 !important;
+    width: 100% !important;
+    padding: 18px 18px 40px;
+  }
+  /* Fixed hamburger (42px, top-left) ke liye jagah */
+  .ui-v2 .jr-page .topbar { margin-bottom: 14px; }
+  .ui-v2 .jr-page .breadcrumb { min-height: 42px; margin-left: 58px; }
+}
+
+@media (max-width: 768px) {
+  .ui-v2 .jr-page .topbar { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 0; }
+  .ui-v2 .jr-page .topbar-actions { width: 100%; }
+  .ui-v2 .jr-page .topbar-actions .search-wrapper { flex: 1 1 100%; }
+  .ui-v2 .jr-page .btn { flex: 1 1 auto; height: 36px; padding: 0 12px; font-size: 13px; }
+  .ui-v2 .jr-page .req-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+  .ui-v2 .jr-page .req-section { padding: 0; border: 0; }
+  .ui-v2 .jr-page .card-header,
+  .ui-v2 .jr-page .card-body,
+  .ui-v2 .jr-page .card-footer { padding-left: 16px; padding-right: 16px; }
+  .ui-v2 .jr-page .directions-btn { width: auto; }
+  .ui-v2 .jr-page .detail-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 640px) {
+  .ui-v2 .jr-page .breadcrumb { min-height: 38px; margin-left: 50px; }
+  .ui-v2 .jr-page .title-row h1 { font-size: 22px; }
+  .ui-v2 .jr-page .jr-all-overlay,
+  .ui-v2 .jr-page .modal-overlay,
+  .ui-v2 .jr-page .jr-modal-overlay { padding: 10px !important; }
+  .ui-v2 .jr-page .modal-body,
+  .ui-v2 .jr-page .jr-modal-body { padding: 14px 16px 16px; }
+  .ui-v2 .jr-page .modal-header,
+  .ui-v2 .jr-page .jr-modal-head,
+  .ui-v2 .jr-page .jr-modal-foot { padding-left: 16px; padding-right: 16px; }
+  .ui-v2 .jr-page .applicants-search .search-wrapper { max-width: none; flex-basis: 100%; }
+  .ui-v2 .jr-page .applicants-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 480px) {
+  .ui-v2 .jr-page .topbar-actions { flex-direction: row; flex-wrap: wrap; }
+  .ui-v2 .jr-page .btn { width: auto; flex: 1 1 calc(50% - 4px); }
+  .ui-v2 .jr-page .req-grid { grid-template-columns: 1fr; }
+  .ui-v2 .jr-page .card { border-radius: var(--v2-radius); }
+}
+
+/* ── Review fixes ─────────────────────────────────────────────
+   Card header: icon + title saath me left (pehle title right kone
+   me chala jaata tha). Breadcrumb ka aakhri hissa safed tha. */
+.ui-v2 .jr-page .card-header { justify-content: flex-start !important; }
+.ui-v2 .jr-page .card-header > .card-header-icon + * { margin-right: auto; }
+.ui-v2 .jr-page .card-header-left { margin-right: auto; }
+.ui-v2 .jr-page .breadcrumb .breadcrumb-current { color: var(--v2-text) !important; }

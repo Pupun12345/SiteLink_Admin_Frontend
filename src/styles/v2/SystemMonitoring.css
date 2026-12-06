@@ -1,0 +1,389 @@
+/* v2 styles for src/pages/SystemMonitoring.jsx — scope every rule under .ui-v2 */
+/* System Monitoring — dashboard jaise KPI tiles, segmented timeframe, calm table */
+
+.ui-v2 .monitor-page {
+  background: var(--v2-soft);
+  color: var(--v2-text);
+  font-family: var(--v2-font);
+  font-size: 14px;
+}
+
+.ui-v2 .monitor-page .monitor-content {
+  max-width: 1440px;
+  padding: 28px 32px 48px;
+}
+
+/* ── Top bar ───────────────────────────────────────────────────── */
+.ui-v2 .monitor-page .monitor-header {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 16px;
+  margin-bottom: 22px;
+}
+.ui-v2 .monitor-page .monitor-header > div:first-child { min-width: 0; }
+.ui-v2 .monitor-page .monitor-header > div:first-child::before {
+  content: 'Infrastructure';
+  display: block;
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.ui-v2 .monitor-page .monitor-header h1 {
+  margin: 0;
+  font-family: var(--v2-font-head);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--v2-ink);
+}
+.ui-v2 .monitor-page .monitor-header p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--v2-muted);
+}
+.ui-v2 .monitor-page .monitor-header p.last-updated { margin-top: 2px; font-size: 12px; color: var(--v2-faint); }
+.ui-v2 .monitor-page .auto-refresh-indicator { margin-left: 6px; color: var(--v2-good); }
+
+.ui-v2 .monitor-page .monitor-header-actions {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: auto;
+}
+
+/* Timeframe — segmented control (dashboard tabs jaisa) */
+.ui-v2 .monitor-page .timeframe-selector {
+  flex-direction: row;
+  flex-wrap: nowrap;
+  gap: 2px;
+  margin: 0;
+  padding: 3px;
+  width: auto;
+  background: var(--v2-soft);
+  border: 1px solid var(--v2-line);
+  border-radius: 9px;
+}
+.ui-v2 .monitor-page .timeframe-selector .monitor-light-btn {
+  width: auto;
+  height: 28px;
+  padding: 0 11px;
+  gap: 5px;
+  justify-content: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--v2-muted);
+  font: 500 12.5px/1 var(--v2-font);
+}
+.ui-v2 .monitor-page .timeframe-selector .monitor-light-btn svg { width: 13px; height: 13px; }
+.ui-v2 .monitor-page .timeframe-selector .monitor-light-btn:hover { background: transparent; color: var(--v2-ink); }
+.ui-v2 .monitor-page .timeframe-selector .monitor-light-btn.active {
+  background: var(--v2-panel);
+  color: var(--v2-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(23, 32, 51, .08);
+}
+
+.ui-v2 .monitor-page .monitor-primary-btn {
+  width: auto;
+  height: 36px;
+  padding: 0 14px;
+  gap: 6px;
+  justify-content: center;
+  border: 1px solid var(--v2-accent);
+  border-radius: 9px;
+  background: var(--v2-accent);
+  color: #fff;
+  font: 600 13px/1 var(--v2-font);
+}
+.ui-v2 .monitor-page .monitor-primary-btn:hover { background: var(--v2-accent-dark); border-color: var(--v2-accent-dark); }
+
+.ui-v2 .monitor-page .monitor-icon-btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  justify-content: center;
+  border: 1px solid var(--v2-line);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+}
+.ui-v2 .monitor-page .monitor-icon-btn:hover { background: var(--v2-panel); border-color: #cfd5df; color: var(--v2-ink); }
+.ui-v2 .monitor-page .monitor-icon-btn.active,
+.ui-v2 .monitor-page .monitor-icon-btn.active:hover {
+  background: var(--v2-accent-soft);
+  border-color: #c4d6fb;
+  color: var(--v2-accent-dark);
+}
+
+/* ── KPI tiles ─────────────────────────────────────────────────── */
+.ui-v2 .monitor-page .monitor-cards-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.ui-v2 .monitor-page .monitor-stat-card {
+  padding: 14px 16px 16px;
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  box-shadow: none;
+}
+.ui-v2 .monitor-page .monitor-stat-card:hover { border-color: #cfd5df; box-shadow: none; }
+.ui-v2 .monitor-page .monitor-stat-top { margin-bottom: 8px; align-items: flex-start; }
+.ui-v2 .monitor-page .card-title-with-icon { gap: 6px; min-width: 0; }
+.ui-v2 .monitor-page .monitor-card-title { font-size: 12.5px; color: var(--v2-muted); }
+.ui-v2 .monitor-page .status-icon { width: 14px; height: 14px; }
+.ui-v2 .monitor-page .status-icon.success { color: var(--v2-good); }
+.ui-v2 .monitor-page .status-icon.warning { color: var(--v2-warm); }
+.ui-v2 .monitor-page .status-icon.error   { color: var(--v2-bad); }
+.ui-v2 .monitor-page .monitor-stat-card strong {
+  display: block;
+  font-family: var(--v2-font-head);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.01em;
+  color: var(--v2-ink);
+  text-transform: capitalize;
+}
+
+.ui-v2 .monitor-page .monitor-chip,
+.ui-v2 .monitor-page .level-chip,
+.ui-v2 .monitor-page .status-chip,
+.ui-v2 .monitor-page .alert-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  background: var(--v2-softer);
+  color: var(--v2-muted);
+}
+.ui-v2 .monitor-page .monitor-chip.good,
+.ui-v2 .monitor-page .status-chip.resolved { background: var(--v2-good-soft); color: #23704f; }
+.ui-v2 .monitor-page .monitor-chip.info,
+.ui-v2 .monitor-page .level-chip.info { background: var(--v2-accent-soft); color: var(--v2-accent-dark); }
+.ui-v2 .monitor-page .monitor-chip.warn,
+.ui-v2 .monitor-page .level-chip.warning,
+.ui-v2 .monitor-page .status-chip.pending,
+.ui-v2 .monitor-page .alert-count { background: var(--v2-warm-soft); color: #9a5a1c; }
+.ui-v2 .monitor-page .level-chip.critical { background: var(--v2-bad-soft); color: #a83242; }
+.ui-v2 .monitor-page .monitor-chip.stable,
+.ui-v2 .monitor-page .status-chip.ignored { background: var(--v2-softer); color: var(--v2-muted); }
+
+/* ── Panels ────────────────────────────────────────────────────── */
+.ui-v2 .monitor-page .monitor-mid-grid { gap: 16px; margin-bottom: 16px; }
+.ui-v2 .monitor-page .monitor-panel {
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  padding: 18px 20px 20px;
+  box-shadow: var(--v2-shadow);
+}
+.ui-v2 .monitor-page .monitor-panel h3 {
+  margin: 0 0 14px;
+  font-family: var(--v2-font-head);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--v2-ink);
+}
+.ui-v2 .monitor-page .monitor-table-panel .table-header,
+.ui-v2 .monitor-page .alerts-panel .table-header { margin-bottom: 14px; gap: 12px; }
+.ui-v2 .monitor-page .table-header h3 { margin: 0; }
+.ui-v2 .monitor-page .table-header button {
+  color: var(--v2-accent);
+  font: 600 13px/1 var(--v2-font);
+}
+.ui-v2 .monitor-page .table-header button:hover { color: var(--v2-accent-dark); text-decoration: underline; }
+
+/* Traffic chart */
+.ui-v2 .monitor-page .traffic-chart-panel { min-height: 0; }
+.ui-v2 .monitor-page .traffic-bars {
+  gap: 8px;
+  padding: 14px 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--v2-line);
+  border-radius: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0, transparent 44px, var(--v2-line) 44px, var(--v2-line) 45px);
+  margin-bottom: 0;
+}
+.ui-v2 .monitor-page .traffic-bars span {
+  min-height: 3px;
+  background: var(--v2-accent);
+  opacity: .8;
+  border-radius: 4px 4px 0 0;
+  box-shadow: none;
+}
+.ui-v2 .monitor-page .traffic-bars span:hover {
+  background: var(--v2-accent-dark);
+  opacity: 1;
+  box-shadow: none;
+  transform: none;
+}
+.ui-v2 .monitor-page .traffic-summary {
+  margin-top: 0;
+  padding-top: 14px;
+  border-top: 0;
+  gap: 12px;
+}
+.ui-v2 .monitor-page .traffic-stat { text-align: left; min-width: 0; }
+.ui-v2 .monitor-page .traffic-stat .stat-label {
+  display: block;
+  margin: 0 0 4px;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--v2-muted);
+}
+.ui-v2 .monitor-page .traffic-stat .stat-value {
+  display: block;
+  margin: 0;
+  font-family: var(--v2-font-head);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--v2-ink);
+}
+
+/* Resources */
+.ui-v2 .monitor-page .usage-list { gap: 14px; }
+.ui-v2 .monitor-page .usage-row-head { margin-bottom: 6px; font-size: 13px; color: var(--v2-text); }
+.ui-v2 .monitor-page .usage-row-head span:last-child { font-weight: 600; color: var(--v2-ink); }
+.ui-v2 .monitor-page .usage-track { height: 8px; background: #eef1f5; }
+.ui-v2 .monitor-page .usage-track div { min-width: 3px; }
+
+.ui-v2 .monitor-page .system-info { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--v2-line); }
+.ui-v2 .monitor-page .info-row { padding: 5px 0; font-size: 13px; }
+.ui-v2 .monitor-page .info-row span:first-child { font-weight: 400; color: var(--v2-muted); }
+.ui-v2 .monitor-page .info-row span:last-child { font-weight: 500; color: var(--v2-ink); }
+
+/* ── Logs table ────────────────────────────────────────────────── */
+.ui-v2 .monitor-page .monitor-table-wrap {
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+}
+.ui-v2 .monitor-page .monitor-table-wrap th {
+  padding: 11px 14px;
+  border-top: 0;
+  background: var(--v2-softer);
+  border-bottom: 1px solid var(--v2-line);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.ui-v2 .monitor-page .monitor-table-wrap td {
+  padding: 12px 14px;
+  border-top: 1px solid var(--v2-line);
+  font-size: 13.5px;
+  color: var(--v2-text);
+}
+.ui-v2 .monitor-page .monitor-table-wrap tbody tr:first-child td { border-top: 0; }
+.ui-v2 .monitor-page .monitor-table-wrap tbody tr:hover td { background: var(--v2-softer); }
+
+/* ── Alerts ────────────────────────────────────────────────────── */
+.ui-v2 .monitor-page .alerts-panel { margin-top: 16px; }
+.ui-v2 .monitor-page .alerts-list { gap: 10px; }
+.ui-v2 .monitor-page .alert-item {
+  padding: 14px 16px;
+  border: 1px solid var(--v2-line);
+  border-left: 3px solid var(--v2-line-strong);
+  border-radius: 10px;
+  background: var(--v2-panel);
+}
+.ui-v2 .monitor-page .alert-item.critical { background: var(--v2-panel); border-left-color: var(--v2-bad); }
+.ui-v2 .monitor-page .alert-item.warning  { background: var(--v2-panel); border-left-color: var(--v2-warm); }
+.ui-v2 .monitor-page .alert-item.info     { background: var(--v2-panel); border-left-color: var(--v2-accent); }
+.ui-v2 .monitor-page .alert-title { font-size: 14px; font-weight: 600; color: var(--v2-ink); }
+.ui-v2 .monitor-page .alert-time { font-size: 12px; color: var(--v2-muted); }
+.ui-v2 .monitor-page .alert-message { margin: 0 0 10px; font-size: 13.5px; color: var(--v2-text); }
+.ui-v2 .monitor-page .alert-service {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--v2-softer);
+  border: 1px solid var(--v2-line);
+  font-size: 12px;
+  color: var(--v2-muted);
+}
+.ui-v2 .monitor-page .alert-level {
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+.ui-v2 .monitor-page .alert-level.critical { background: var(--v2-bad-soft); color: #a83242; }
+.ui-v2 .monitor-page .alert-level.warning  { background: var(--v2-warm-soft); color: #9a5a1c; }
+.ui-v2 .monitor-page .alert-level.info     { background: var(--v2-accent-soft); color: var(--v2-accent-dark); }
+
+/* ── Loading / error ───────────────────────────────────────────── */
+.ui-v2 .monitor-page .loading-state,
+.ui-v2 .monitor-page .error-state { color: var(--v2-muted); }
+.ui-v2 .monitor-page .loading-spinner { border-color: var(--v2-line); border-top-color: var(--v2-accent); border-width: 3px; }
+.ui-v2 .monitor-page .retry-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: var(--v2-accent);
+  font: 600 13px/1 var(--v2-font);
+}
+.ui-v2 .monitor-page .retry-btn:hover { background: var(--v2-accent-dark); }
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 1300px) {
+  .ui-v2 .monitor-page .monitor-cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ui-v2 .monitor-page .monitor-mid-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 1080px) {
+  .ui-v2 .monitor-page .monitor-content { margin-left: 0; padding: 18px 18px 40px; }
+
+  /* row 1: menu button ki jagah + actions; row 2: title; row 3: timeframe */
+  .ui-v2 .monitor-page .monitor-header { align-items: center; }
+  .ui-v2 .monitor-page .monitor-header::before {
+    content: '';
+    display: block;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+  }
+  .ui-v2 .monitor-page .monitor-header-actions { display: contents; }
+  .ui-v2 .monitor-page .monitor-header .monitor-primary-btn { order: 1; margin-left: auto; }
+  .ui-v2 .monitor-page .monitor-header .monitor-icon-btn { order: 2; }
+  .ui-v2 .monitor-page .monitor-header > div:first-child { order: 3; flex: 1 1 100%; }
+  .ui-v2 .monitor-page .timeframe-selector { order: 4; }
+}
+
+@media (max-width: 768px) {
+  .ui-v2 .monitor-page .traffic-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .ui-v2 .monitor-page .info-row { flex-direction: row; align-items: center; }
+  .ui-v2 .monitor-page .info-row span:last-child { text-align: right; }
+  .ui-v2 .monitor-page .monitor-panel { padding: 16px; }
+}
+
+@media (max-width: 640px) {
+  .ui-v2 .monitor-page .monitor-content { padding: 16px 14px 32px; }
+  .ui-v2 .monitor-page .monitor-header h1 { font-size: 22px; }
+  .ui-v2 .monitor-page .timeframe-selector { flex: 1 1 100%; }
+  .ui-v2 .monitor-page .timeframe-selector .monitor-light-btn { flex: 1 1 0; }
+  .ui-v2 .monitor-page .monitor-stat-card strong { font-size: 22px; }
+  .ui-v2 .monitor-page .traffic-bars { height: 140px; gap: 4px; padding: 10px 6px 0; }
+}
+
+@media (max-width: 480px) {
+  .ui-v2 .monitor-page .monitor-cards-grid { grid-template-columns: 1fr; }
+  .ui-v2 .monitor-page .traffic-summary { grid-template-columns: 1fr; gap: 10px; }
+  .ui-v2 .monitor-page .info-row { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .ui-v2 .monitor-page .info-row span:last-child { text-align: left; }
+}

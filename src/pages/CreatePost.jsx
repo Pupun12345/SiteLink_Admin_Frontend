@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Briefcase, FileText, Image, Video, Tag, ChevronDown, ChevronUp, ArrowLeft } from 'lucide-react';
+import { Briefcase, FileText, Image, Video, Tag, ChevronDown, ChevronUp, ArrowLeft, IndianRupee, MapPin, Gift } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import LocationPicker from '../components/LocationPicker';
 import ExperienceField from '../components/ExperienceField';
@@ -337,9 +337,9 @@ export default function CreatePost() {
                   <p>Post a new job opening or requirement for workers on behalf of SiteLink.</p>
                 </div>
                 <div className="cp-type-card-features">
-                  <span>💰 Salary</span>
-                  <span>📍 Location</span>
-                  <span>🎁 Benefits</span>
+                  <span><IndianRupee size={13} /> Salary</span>
+                  <span><MapPin size={13} /> Location</span>
+                  <span><Gift size={13} /> Benefits</span>
                 </div>
                 <div className="cp-type-card-cta">Post a Job →</div>
               </button>
@@ -367,7 +367,7 @@ export default function CreatePost() {
                 <div>
                   <span className="cp-brand-name">SiteLink</span>
                   <span className="cp-brand-meta">
-                    {postType === 'job' ? '💼 Job Post' : '📢 General Post'} · Posted by {profile.name}
+                    {postType === 'job' ? 'Job post' : 'General post'} · Posted by {profile.name}
                   </span>
                 </div>
                 <span className={`cp-author-badge ${postType === 'job' ? 'cp-author-badge-job' : ''}`}>
@@ -377,8 +377,8 @@ export default function CreatePost() {
 
               {error && <div className="cp-alert cp-alert-error">{error}</div>}
               {success && <div className="cp-alert cp-alert-success">{success}</div>}
-              {compressing && <div className="cp-alert" style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}>⏳ Compressing images, please wait...</div>}
-              {uploadProgress && <div className="cp-alert" style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}>⏳ {uploadProgress}</div>}
+              {compressing && <div className="cp-alert cp-alert-info" style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}>Compressing images, please wait...</div>}
+              {uploadProgress && <div className="cp-alert cp-alert-info" style={{ background: '#eff6ff', color: '#1d4ed8', border: '1px solid #bfdbfe' }}>{uploadProgress}</div>}
 
               <form onSubmit={handleSubmit} className="cp-form">
 
@@ -387,9 +387,10 @@ export default function CreatePost() {
                   <>
                     <div className="cp-field">
                       <label>Post Duration</label>
-                      <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '8px' }}>
-                        {[{ val: 'permanent', label: '♾️ Permanent' }, { val: '24', label: '24 hrs' }, { val: '48', label: '48 hrs' }, { val: '72', label: '72 hrs' }, { val: 'custom', label: '⏱ Custom' }].map(opt => (
+                      <div className="cp-dur-row" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '8px' }}>
+                        {[{ val: 'permanent', label: 'Permanent' }, { val: '24', label: '24 hrs' }, { val: '48', label: '48 hrs' }, { val: '72', label: '72 hrs' }, { val: 'custom', label: 'Custom' }].map(opt => (
                           <button type="button" key={opt.val}
+                            className={`cp-dur-chip ${postDuration === opt.val ? 'on' : ''}`}
                             onClick={() => setPostDuration(opt.val)}
                             style={{ padding: '6px 14px', borderRadius: '20px', border: '1.5px solid', fontSize: '13px', fontWeight: '600', cursor: 'pointer', background: postDuration === opt.val ? '#2b3f57' : '#f3f4f6', color: postDuration === opt.val ? '#fff' : '#374151', borderColor: postDuration === opt.val ? '#2b3f57' : '#d1d5db' }}>
                             {opt.label}
@@ -397,7 +398,7 @@ export default function CreatePost() {
                         ))}
                       </div>
                       {postDuration === 'custom' && (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <div className="cp-dur-custom" style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                           <input type="number" min="1" max="8760" value={customHours} onChange={e => setCustomHours(Number(e.target.value))} style={{ width: '100px', padding: '6px 10px', borderRadius: '8px', border: '1.5px solid #d1d5db' }} />
                           <span style={{ fontSize: '13px', color: '#6b7280' }}>hours</span>
                         </div>
@@ -580,7 +581,7 @@ export default function CreatePost() {
                           <span className="cp-toggle-track">
                             <span className="cp-toggle-thumb" />
                           </span>
-                          <span className="cp-urgent-text">{job.isUrgent ? '🔥 Urgent' : 'Not Urgent'}</span>
+                          <span className="cp-urgent-text">{job.isUrgent ? 'Urgent' : 'Not urgent'}</span>
                         </label>
                       </div>
                     </div>

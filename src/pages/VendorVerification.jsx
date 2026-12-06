@@ -441,7 +441,7 @@ export default function VendorVerification() {
 
   return (
     <>
-      <div className="verification-page">
+      <div className="verification-page vv-v2">
         <Toaster position="top-right" reverseOrder={false} />
         <Sidebar onLogout={handleLogout} />
 
@@ -464,6 +464,7 @@ export default function VendorVerification() {
               className="verification-header-left"
               style={{ flex: '1 1 220px', minWidth: 0, maxWidth: '100%' }}
             >
+              <p className="vv-eyebrow">Verification</p>
               <h1>Vendor Verification</h1>
               <p>Review and manage vendor certifications for construction projects.</p>
             </div>
@@ -562,10 +563,10 @@ export default function VendorVerification() {
 
           <div className="verification-content">
             {showAddForm && (
-              <div style={{ background: 'white', border: '1px solid #e5e7eb', borderRadius: '12px', padding: '24px', marginBottom: '24px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}>
+              <div className="vv-add-card" style={{ background: 'white', border: '1px solid #e5e7eb', borderRadius: '12px', padding: '24px', marginBottom: '24px', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}>
                 <h3 style={{ margin: '0 0 20px 0', fontSize: '18px', fontWeight: '700' }}>Add New Vendor</h3>
                 <form onSubmit={handleAddVendor}>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
+                  <div className="vv-add-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px' }}>
                     <div>
                       <label style={{ display: 'block', fontSize: '14px', fontWeight: '600', marginBottom: '8px' }}>Name *</label>
                       <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="Enter Name" style={{ width: '100%', padding: '10px 14px', border: '1px solid #e5e7eb', borderRadius: '8px', fontSize: '14px' }} />
@@ -895,13 +896,14 @@ export default function VendorVerification() {
       {/* File picker modal â€” select which file to view */}
       {filePicker && (
         <div
+          className="vv-picker-overlay"
           style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 10000, padding: '16px' }}
           onClick={(e) => { if (e.target === e.currentTarget) setFilePicker(null); }}
         >
           <div style={{ background: '#fff', borderRadius: '12px', padding: '24px', minWidth: '280px', maxWidth: '400px', width: '100%', boxShadow: '0 20px 60px rgba(0,0,0,0.3)' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
               <h3 style={{ margin: 0, fontSize: '16px', fontWeight: '700' }}>Select File to View</h3>
-              <button onClick={() => setFilePicker(null)} style={{ background: '#f3f4f6', border: 'none', borderRadius: '6px', width: '30px', height: '30px', cursor: 'pointer', fontSize: '16px' }}>âœ•</button>
+              <button onClick={() => setFilePicker(null)} style={{ background: '#f3f4f6', border: 'none', borderRadius: '6px', width: '30px', height: '30px', cursor: 'pointer', fontSize: '16px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center' }} aria-label="Close"><X size={16} /></button>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {filePicker.map((file, i) => (

@@ -1,0 +1,520 @@
+/* v2 styles for src/pages/WorkerVerification.jsx — scope every rule under .ui-v2 */
+/* Root has an extra class `wv-page` so these rules never reach VendorVerification /
+   UserManagement, which share the .verification-* / .workers-table class names.
+   Several elements carry inline styles in the JSX; where they block the look we
+   override with !important (the inline styles still apply when v2 is off). */
+
+/* ── Page shell ──────────────────────────────────────────────── */
+.ui-v2 .wv-page {
+  background: var(--v2-soft);
+  color: var(--v2-text);
+  font-family: var(--v2-font);
+  font-size: 14px;
+}
+.ui-v2 .wv-page .verification-main {
+  max-width: 1700px;
+  padding: 28px 32px 48px;
+}
+.ui-v2 .wv-page .verification-content { padding: 0; }
+
+/* ── Top bar: navy band -> light dashboard header ───────────── */
+.ui-v2 .wv-page .verification-topbar {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin: 0 0 22px;
+  overflow: visible;
+  align-items: flex-start !important;
+}
+.ui-v2 .wv-page .verification-topbar::before,
+.ui-v2 .wv-page .verification-topbar::after { display: none; }
+
+.ui-v2 .wv-page .verification-header-left { flex: 1 1 280px !important; }
+.ui-v2 .wv-page .verification-header-left::before {
+  content: 'Verification';
+  display: block;
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.ui-v2 .wv-page .verification-header-left h1 {
+  font-family: var(--v2-font-head);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--v2-ink);
+}
+.ui-v2 .wv-page .verification-header-left p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--v2-muted);
+}
+
+.ui-v2 .wv-page .topbar-actions {
+  flex: 0 1 480px !important;
+  gap: 8px !important;
+}
+.ui-v2 .wv-page .search-bar {
+  max-width: none;
+  height: 36px;
+  padding: 0 12px;
+  gap: 8px;
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: 9px;
+  color: var(--v2-faint);
+  backdrop-filter: none;
+}
+.ui-v2 .wv-page .search-bar:focus-within {
+  background: var(--v2-panel);
+  border-color: var(--v2-accent);
+  box-shadow: 0 0 0 3px rgba(36, 99, 235, .12);
+}
+.ui-v2 .wv-page .search-bar svg { width: 16px; height: 16px; }
+.ui-v2 .wv-page .search-bar input {
+  font-family: var(--v2-font);
+  font-size: 13.5px;
+  color: var(--v2-text);
+}
+.ui-v2 .wv-page .search-bar input::placeholder { color: var(--v2-faint); }
+/* the global polish focus ring would draw a second box inside the search bar */
+.ui-v2 .wv-page .search-bar input:focus { box-shadow: none; }
+
+.ui-v2 .wv-page .icon-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--v2-line);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+}
+.ui-v2 .wv-page .icon-btn:hover { background: var(--v2-panel); border-color: var(--v2-line-strong); }
+.ui-v2 .wv-page .icon-btn svg { width: 17px; height: 17px; }
+.ui-v2 .wv-page .notification-badge {
+  top: 7px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  background: var(--v2-bad);
+  border: 0;
+}
+.ui-v2 .wv-page .user-menu { border-left: 0; padding-left: 0; }
+.ui-v2 .wv-page .user-avatar {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--v2-line);
+}
+
+.ui-v2 .wv-page .verification-page-actions { gap: 8px !important; }
+.ui-v2 .wv-page .verification-page-actions > button { flex: 0 0 auto !important; }
+.ui-v2 .wv-page .export-btn,
+.ui-v2 .wv-page .add-btn {
+  height: 36px;
+  padding: 0 14px;
+  gap: 6px;
+  border-radius: 9px;
+  font: 600 13px/1 var(--v2-font);
+  box-shadow: none;
+}
+.ui-v2 .wv-page .export-btn svg,
+.ui-v2 .wv-page .add-btn svg { width: 16px; height: 16px; }
+.ui-v2 .wv-page .export-btn {
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line-strong);
+  color: var(--v2-text);
+}
+.ui-v2 .wv-page .export-btn:hover:not(:disabled) {
+  background: var(--v2-panel);
+  border-color: #b9c1ce;
+  color: var(--v2-text);
+  box-shadow: none;
+}
+.ui-v2 .wv-page .add-btn {
+  background: var(--v2-accent);
+  border: 1px solid var(--v2-accent);
+  color: #fff;
+}
+.ui-v2 .wv-page .add-btn:hover {
+  background: var(--v2-accent-dark);
+  border-color: var(--v2-accent-dark);
+  box-shadow: none;
+}
+
+/* ── Add worker form ─────────────────────────────────────────── */
+.ui-v2 .wv-page .wv-add-card {
+  border: 1px solid var(--v2-line) !important;
+  border-radius: var(--v2-radius-lg) !important;
+  padding: 20px 22px 22px !important;
+  margin-bottom: 18px !important;
+  box-shadow: var(--v2-shadow) !important;
+}
+.ui-v2 .wv-page .wv-add-title {
+  margin: 0 0 18px !important;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--v2-line);
+  font-family: var(--v2-font-head);
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--v2-ink);
+}
+.ui-v2 .wv-page .wv-form-grid { gap: 16px 18px !important; }
+.ui-v2 .wv-page .wv-form-grid label {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  color: var(--v2-text);
+  margin-bottom: 6px !important;
+}
+.ui-v2 .wv-page .wv-form-grid :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  border: 1px solid var(--v2-line-strong) !important;
+  border-radius: 9px !important;
+  padding: 9px 12px !important;
+  font-family: var(--v2-font);
+  font-size: 13.5px !important;
+  color: var(--v2-text);
+  background-color: var(--v2-panel) !important;
+  box-sizing: border-box;
+}
+.ui-v2 .wv-page .wv-form-grid :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select) { min-height: 38px; }
+.ui-v2 .wv-page .wv-form-grid :is(input, select, textarea):focus {
+  outline: none;
+  border-color: var(--v2-accent) !important;
+  box-shadow: 0 0 0 3px rgba(36, 99, 235, .12);
+}
+.ui-v2 .wv-page .wv-form-grid :is(select, input):disabled {
+  background-color: var(--v2-softer) !important;
+  color: var(--v2-faint);
+}
+.ui-v2 .wv-page .wv-form-grid input[type="file"] {
+  padding: 7px 10px !important;
+  color: var(--v2-muted);
+  border-style: dashed !important;
+  background-color: var(--v2-softer) !important;
+}
+.ui-v2 .wv-page .wv-form-grid input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  height: 28px;
+  padding: 0 12px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 7px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font: 600 12.5px/1 var(--v2-font);
+  cursor: pointer;
+}
+.ui-v2 .wv-page .wv-form-grid input[type="checkbox"] { accent-color: var(--v2-accent); }
+.ui-v2 .wv-page .wv-form-grid p {
+  margin-top: 6px !important;
+  font-size: 12.5px !important;
+  color: var(--v2-good) !important;
+}
+.ui-v2 .wv-page .wv-file-row {
+  padding: 6px 10px;
+  margin-top: 6px !important;
+  border: 1px solid var(--v2-line);
+  border-radius: 8px;
+  background: var(--v2-softer);
+  font-size: 12.5px !important;
+  color: var(--v2-text) !important;
+  gap: 10px;
+}
+.ui-v2 .wv-page .wv-file-row span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-v2 .wv-page .wv-file-row button { color: var(--v2-bad) !important; font-weight: 600; flex-shrink: 0; }
+
+.ui-v2 .wv-page .wv-form-actions {
+  gap: 8px !important;
+  margin-top: 20px !important;
+  padding-top: 16px;
+  border-top: 1px solid var(--v2-line);
+}
+.ui-v2 .wv-page .wv-btn-cancel,
+.ui-v2 .wv-page .wv-btn-submit {
+  height: 36px;
+  padding: 0 16px !important;
+  border-radius: 9px !important;
+  font-family: var(--v2-font);
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+.ui-v2 .wv-page .wv-btn-cancel {
+  background: var(--v2-panel) !important;
+  border: 1px solid var(--v2-line-strong) !important;
+  color: var(--v2-text) !important;
+}
+.ui-v2 .wv-page .wv-btn-cancel:hover { border-color: #b9c1ce !important; }
+.ui-v2 .wv-page .wv-btn-submit {
+  background: var(--v2-accent) !important;
+  border: 1px solid var(--v2-accent) !important;
+}
+.ui-v2 .wv-page .wv-btn-submit:hover:not(:disabled) {
+  background: var(--v2-accent-dark) !important;
+  border-color: var(--v2-accent-dark) !important;
+}
+
+/* ── Stat tiles (like the dashboard KPIs) ───────────────────── */
+.ui-v2 .wv-page .stats-row { gap: 12px; margin-bottom: 18px; }
+.ui-v2 .wv-page .stat-box {
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  padding: 14px 16px 14px;
+  box-shadow: none;
+  min-width: 0;
+}
+.ui-v2 .wv-page .stat-box:hover { transform: none; box-shadow: none; }
+.ui-v2 .wv-page .stat-box.highlight-orange {
+  background: var(--v2-panel);
+  border-left: 3px solid var(--v2-warm);
+  padding-left: 14px;
+}
+.ui-v2 .wv-page .stat-box-label,
+.ui-v2 .wv-page .stat-box.highlight-orange .stat-box-label {
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: lowercase;
+  color: var(--v2-muted);
+}
+.ui-v2 .wv-page .stat-box-label::first-letter { text-transform: uppercase; }
+.ui-v2 .wv-page .stat-box-value {
+  margin: 6px 0 8px;
+  font-family: var(--v2-font-head);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--v2-ink);
+}
+.ui-v2 .wv-page .stat-box-change { font-size: 12px; font-weight: 500; }
+.ui-v2 .wv-page .stat-box-change.success { color: var(--v2-good); }
+.ui-v2 .wv-page .stat-box-change.warning { color: var(--v2-warm); }
+.ui-v2 .wv-page .progress-bar {
+  height: 6px;
+  margin-top: 10px;
+  background: var(--v2-soft);
+  border-radius: 4px;
+}
+.ui-v2 .wv-page .progress-fill { background: var(--v2-good); border-radius: 4px; }
+
+/* ── Filters: one quiet row above the table ─────────────────── */
+.ui-v2 .wv-page .filters-section {
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 !important;
+  margin: 0 0 12px !important;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+.ui-v2 .wv-page .filter-group {
+  width: auto !important;
+  flex: 0 1 460px !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 8px !important;
+}
+.ui-v2 .wv-page .filter-btn {
+  height: 36px !important;
+  border: 1px solid var(--v2-line);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font-family: var(--v2-font);
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: none;
+}
+.ui-v2 .wv-page .filter-btn:hover { background: var(--v2-panel); border-color: var(--v2-line-strong); color: var(--v2-ink); }
+.ui-v2 .wv-page .filter-btn svg { color: var(--v2-muted); }
+.ui-v2 .wv-page .dropdown-menu {
+  top: calc(100% + 4px);
+  min-width: 100%;
+  border: 1px solid var(--v2-line);
+  border-radius: 10px;
+  box-shadow: var(--v2-shadow-hover);
+}
+.ui-v2 .wv-page .dropdown-menu button {
+  padding: 8px 12px;
+  font-family: var(--v2-font);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--v2-text);
+  border-radius: 7px;
+}
+.ui-v2 .wv-page .dropdown-menu button:hover { background: var(--v2-softer); color: var(--v2-ink); }
+.ui-v2 .wv-page .results-count {
+  width: auto !important;
+  text-align: right !important;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--v2-muted);
+}
+
+/* ── Table ───────────────────────────────────────────────────── */
+.ui-v2 .wv-page .table-container {
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  box-shadow: none;
+  margin-bottom: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.ui-v2 .wv-page .workers-table { min-width: 1060px; }
+.ui-v2 .wv-page .workers-table thead { background: var(--v2-softer); border-bottom: 0; }
+.ui-v2 .wv-page .workers-table th {
+  padding: 11px 16px;
+  font-family: var(--v2-font);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--v2-muted);
+  background: var(--v2-softer);
+  border-bottom: 1px solid var(--v2-line);
+}
+.ui-v2 .wv-page .workers-table td {
+  padding: 11px 16px;
+  border-top: 1px solid var(--v2-line);
+  font-size: 13.5px;
+  color: var(--v2-text);
+}
+.ui-v2 .wv-page .workers-table tbody tr:first-child td { border-top: 0; }
+.ui-v2 .wv-page .workers-table tbody tr:hover,
+.ui-v2 .wv-page .workers-table tbody tr:hover > td { background: var(--v2-softer); }
+
+.ui-v2 .wv-page .worker-cell { gap: 11px; }
+.ui-v2 .wv-page .worker-table-avatar {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--v2-line);
+}
+.ui-v2 .wv-page .worker-name {
+  font-size: 13.5px !important;
+  font-weight: 600;
+  color: var(--v2-ink);
+  margin-bottom: 1px;
+}
+.ui-v2 .wv-page .worker-id { font-size: 12px; color: var(--v2-muted); line-height: 1.45; }
+
+.ui-v2 .wv-page .rating-cell span { font-size: 12.5px; color: var(--v2-text); }
+.ui-v2 .wv-page .no-rating { color: var(--v2-faint) !important; font-size: 12px !important; }
+
+/* Status / subscription pills — soft tints, sentence case */
+.ui-v2 .wv-page .status-badge,
+.ui-v2 .wv-page .subscription-badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+.ui-v2 .wv-page .status-badge { text-transform: lowercase; }
+.ui-v2 .wv-page .status-badge::first-letter { text-transform: uppercase; }
+.ui-v2 .wv-page .status-approved { background: var(--v2-good-soft); color: #23704f; }
+.ui-v2 .wv-page .status-pending  { background: var(--v2-warm-soft); color: #9a5a1c; }
+.ui-v2 .wv-page .status-rejected { background: var(--v2-bad-soft);  color: #a83242; }
+.ui-v2 .wv-page .subscription-badge.active   { background: var(--v2-good-soft); color: #23704f; }
+.ui-v2 .wv-page .subscription-badge.inactive { background: var(--v2-softer); color: var(--v2-muted); border: 1px solid var(--v2-line); padding: 2px 8px; }
+
+.ui-v2 .wv-page .view-files-btn {
+  height: 30px;
+  padding: 0 10px;
+  gap: 6px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 8px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font-family: var(--v2-font);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+.ui-v2 .wv-page .view-files-btn svg { width: 14px; height: 14px; color: var(--v2-accent); }
+.ui-v2 .wv-page .view-files-btn:hover {
+  background: var(--v2-accent-soft);
+  border-color: #c5d6fa;
+  color: var(--v2-accent-dark);
+}
+
+/* ── Pagination ──────────────────────────────────────────────── */
+.ui-v2 .wv-page .pagination { padding: 12px 2px 0; }
+.ui-v2 .wv-page .pagination-info { font-size: 13px; font-weight: 400; color: var(--v2-muted); }
+.ui-v2 .wv-page .pagination-info strong { color: var(--v2-ink); font-weight: 600; }
+.ui-v2 .wv-page .pagination-controls { gap: 4px; }
+.ui-v2 .wv-page .page-btn {
+  min-width: 34px;
+  height: 34px;
+  border: 1px solid var(--v2-line);
+  border-radius: 8px;
+  background: var(--v2-panel);
+  font-family: var(--v2-font);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--v2-text);
+}
+.ui-v2 .wv-page .page-btn:hover:not(:disabled) {
+  background: var(--v2-panel);
+  border-color: var(--v2-line-strong);
+  color: var(--v2-ink);
+}
+.ui-v2 .wv-page .page-btn.active,
+.ui-v2 .wv-page .page-btn.active:hover:not(:disabled) {
+  background: var(--v2-accent);
+  border-color: var(--v2-accent);
+  color: #fff;
+}
+.ui-v2 .wv-page .page-ellipsis { color: var(--v2-faint); }
+
+/* ── Responsive ──────────────────────────────────────────────── */
+@media (max-width: 1380px) {
+  .ui-v2 .wv-page .topbar-actions { flex: 1 1 360px !important; }
+}
+@media (max-width: 1080px) {
+  .ui-v2 .wv-page .verification-main { padding: 18px 18px 40px; }
+  /* leave room for the fixed 42px menu button at top-left */
+  .ui-v2 .wv-page .verification-topbar { padding: 0 0 0 54px; }
+  .ui-v2 .wv-page .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 768px) {
+  .ui-v2 .wv-page .verification-topbar { grid-template-columns: none; }
+  .ui-v2 .wv-page .topbar-actions { flex: 1 1 100% !important; }
+  .ui-v2 .wv-page .verification-page-actions > button { flex: 1 1 130px !important; }
+  .ui-v2 .wv-page .filters-section {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+  .ui-v2 .wv-page .filter-group { flex: 0 0 auto !important; width: 100% !important; }
+  .ui-v2 .wv-page .results-count { text-align: left !important; }
+  .ui-v2 .wv-page .wv-form-grid { grid-template-columns: minmax(0, 1fr) !important; }
+  .ui-v2 .wv-page .wv-form-grid > div { grid-column: auto !important; min-width: 0; }
+  .ui-v2 .wv-page .wv-form-grid > div > label[style*="margin-top"] { margin-top: 0 !important; }
+  .ui-v2 .wv-page .wv-add-card { padding: 16px !important; }
+}
+@media (max-width: 640px) {
+  .ui-v2 .wv-page .verification-header-left h1 { font-size: 22px; }
+  .ui-v2 .wv-page .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .ui-v2 .wv-page .stat-box-value { font-size: 20px; }
+  .ui-v2 .wv-page .pagination { justify-content: center; }
+}
+@media (max-width: 420px) {
+  .ui-v2 .wv-page .stats-row { grid-template-columns: minmax(0, 1fr); }
+  .ui-v2 .wv-page .filter-group { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* ── Review fixes ─────────────────────────────────────────────
+   Stat tiles: doosre pages ke global .stat-box rules unhe row bana
+   dete the — label/number/change upar-neeche rakho. Naam wala column
+   itna patla tha ki naam 2 line me toot raha tha. */
+.ui-v2 .wv-page .stat-box {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+.ui-v2 .wv-page .stat-box > * { width: auto; }
+.ui-v2 .wv-page .workers-table th:first-child,
+.ui-v2 .wv-page .workers-table td:first-child { min-width: 230px; }
+.ui-v2 .wv-page .worker-name { white-space: nowrap; }

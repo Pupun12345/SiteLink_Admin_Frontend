@@ -1,0 +1,323 @@
+/* v2 styles for src/pages/RevenuePage.jsx — scope every rule under .ui-v2 */
+/* Revenue & Subscriptions — dashboard jaisa halka look (?v2=off se purana) */
+
+.ui-v2 .revenue-page {
+  background: var(--v2-soft);
+  color: var(--v2-text);
+  font-family: var(--v2-font);
+  font-size: 14px;
+}
+
+.ui-v2 .revenue-page .revenue-content {
+  min-width: 0;
+  max-width: 1440px;
+  padding: 28px 32px 48px;
+}
+
+/* ── Top bar (was navy gradient) ───────────────────────────────── */
+.ui-v2 .revenue-page .revenue-header {
+  margin: 0 0 22px;
+  padding: 0;
+  background: none;
+  border: 0;
+  overflow: visible;
+  align-items: flex-start;
+  gap: 12px 16px;
+}
+.ui-v2 .revenue-page .revenue-header::before,
+.ui-v2 .revenue-page .revenue-header::after { content: none; display: none; }
+
+.ui-v2 .revenue-page .revenue-header-left { min-width: 0; }
+.ui-v2 .revenue-page .revenue-header-left::before {
+  content: 'Finance';
+  display: block;
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.ui-v2 .revenue-page .revenue-header h1 {
+  margin: 0;
+  font-family: var(--v2-font-head);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--v2-ink);
+}
+.ui-v2 .revenue-page .revenue-header p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--v2-muted);
+}
+
+.ui-v2 .revenue-page .revenue-header-right { gap: 8px; align-items: center; }
+
+.ui-v2 .revenue-page .revenue-header-search {
+  width: 260px;
+  height: 36px;
+  border: 1px solid var(--v2-line);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-faint);
+  backdrop-filter: none;
+}
+.ui-v2 .revenue-page .revenue-header-search:focus-within { border-color: var(--v2-accent); box-shadow: 0 0 0 3px var(--v2-accent-soft); }
+.ui-v2 .revenue-page .revenue-header-search input { color: var(--v2-text); font-size: 13.5px; }
+.ui-v2 .revenue-page .revenue-header-search input::placeholder { color: var(--v2-faint); }
+
+.ui-v2 .revenue-page .revenue-icon-btn {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--v2-line);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  backdrop-filter: none;
+}
+.ui-v2 .revenue-page .revenue-icon-btn:hover { background: var(--v2-panel); border-color: #cfd5df; }
+
+.ui-v2 .revenue-page .revenue-export-btn {
+  height: 36px;
+  padding: 0 14px;
+  gap: 6px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font: 600 13px/1 var(--v2-font);
+  backdrop-filter: none;
+}
+.ui-v2 .revenue-page .revenue-export-btn:hover { background: var(--v2-panel); border-color: #b9c1ce; }
+
+/* ── KPI tiles ─────────────────────────────────────────────────── */
+.ui-v2 .revenue-page .stats-cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.ui-v2 .revenue-page .stat-card {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  text-align: left;
+  gap: 12px;
+  padding: 14px 16px 14px;
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  box-shadow: none;
+  min-width: 0;
+}
+.ui-v2 .revenue-page .stat-icon {
+  order: 2;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  flex-shrink: 0;
+  border-radius: 8px;
+  font-size: 16px;
+  display: grid;
+  place-items: center;
+}
+.ui-v2 .revenue-page .stat-icon svg { width: 16px; height: 16px; }
+.ui-v2 .revenue-page .revenue-card .stat-icon { background: var(--v2-good-soft); color: var(--v2-good); }
+.ui-v2 .revenue-page .worker-card .stat-icon  { background: var(--v2-accent-soft); color: var(--v2-accent); }
+.ui-v2 .revenue-page .vendor-card .stat-icon  { background: var(--v2-warm-soft); color: var(--v2-warm); }
+.ui-v2 .revenue-page .total-card .stat-icon   { background: var(--v2-softer); color: var(--v2-muted); border: 1px solid var(--v2-line); }
+
+.ui-v2 .revenue-page .stat-info { flex: 1; min-width: 0; width: auto; }
+.ui-v2 .revenue-page .stat-label {
+  display: block;
+  margin: 0;
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--v2-muted);
+  text-align: left;
+}
+.ui-v2 .revenue-page .stat-value {
+  display: block;
+  margin: 6px 0 8px;
+  font-family: var(--v2-font-head);
+  font-size: 24px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--v2-ink);
+  text-align: left;
+}
+.ui-v2 .revenue-page .stat-change {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--v2-muted);
+  text-align: left;
+}
+
+/* ── Filters ───────────────────────────────────────────────────── */
+.ui-v2 .revenue-page .filters-section { margin-bottom: 12px; gap: 12px; flex-wrap: wrap; }
+.ui-v2 .revenue-page .filter-group { gap: 8px; flex-wrap: wrap; }
+.ui-v2 .revenue-page .filter-btn {
+  height: 36px;
+  padding: 0 12px;
+  gap: 8px;
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 9px;
+  font: 600 13px/1 var(--v2-font);
+  color: var(--v2-text);
+}
+.ui-v2 .revenue-page .filter-btn svg { color: var(--v2-muted); }
+.ui-v2 .revenue-page .filter-btn:hover { background: var(--v2-panel); border-color: #b9c1ce; }
+.ui-v2 .revenue-page .dropdown-menu {
+  padding: 4px;
+  border: 1px solid var(--v2-line);
+  border-radius: 10px;
+  box-shadow: var(--v2-shadow-hover);
+  background: var(--v2-panel);
+}
+.ui-v2 .revenue-page .dropdown-menu button {
+  padding: 8px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  color: var(--v2-text);
+}
+.ui-v2 .revenue-page .dropdown-menu button:hover { background: var(--v2-softer); }
+.ui-v2 .revenue-page .results-count {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--v2-muted);
+}
+
+/* ── Table ─────────────────────────────────────────────────────── */
+.ui-v2 .revenue-page .table-container {
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  box-shadow: var(--v2-shadow);
+  overflow-x: auto;
+  margin-bottom: 8px;
+}
+.ui-v2 .revenue-page .subscriptions-table { min-width: 760px; }
+.ui-v2 .revenue-page .subscriptions-table thead { background: var(--v2-softer); border-bottom: 1px solid var(--v2-line); }
+.ui-v2 .revenue-page .subscriptions-table th {
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+  white-space: nowrap;
+}
+.ui-v2 .revenue-page .subscriptions-table tbody tr { border-bottom: 1px solid var(--v2-line); }
+.ui-v2 .revenue-page .subscriptions-table tbody tr:last-child { border-bottom: 0; }
+.ui-v2 .revenue-page .subscriptions-table tbody tr:hover { background: var(--v2-softer); }
+.ui-v2 .revenue-page .subscriptions-table td {
+  padding: 12px 16px;
+  font-size: 13.5px;
+  color: var(--v2-text);
+  white-space: nowrap;
+}
+.ui-v2 .revenue-page .user-cell { gap: 10px; }
+.ui-v2 .revenue-page .user-avatar {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border: 1px solid var(--v2-line);
+}
+.ui-v2 .revenue-page .user-name { font-size: 13.5px; font-weight: 600; color: var(--v2-ink); }
+.ui-v2 .revenue-page .user-id { color: var(--v2-muted); }
+
+.ui-v2 .revenue-page .type-badge,
+.ui-v2 .revenue-page .status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: capitalize;
+  background: var(--v2-softer);
+  color: var(--v2-muted);
+}
+.ui-v2 .revenue-page .type-badge { text-transform: none; }
+.ui-v2 .revenue-page .type-badge.worker { background: var(--v2-accent-soft); color: var(--v2-accent-dark); }
+.ui-v2 .revenue-page .type-badge.vendor { background: var(--v2-warm-soft); color: #9a5a1c; }
+.ui-v2 .revenue-page .status-badge.active { background: var(--v2-good-soft); color: #23704f; }
+.ui-v2 .revenue-page .status-badge.expired,
+.ui-v2 .revenue-page .status-badge.cancelled { background: var(--v2-bad-soft); color: #a83242; }
+.ui-v2 .revenue-page .amount-cell { font-size: 13.5px; font-weight: 700; color: var(--v2-ink); }
+
+/* ── Pagination ────────────────────────────────────────────────── */
+.ui-v2 .revenue-page .pagination { padding: 12px 2px; gap: 12px; }
+.ui-v2 .revenue-page .pagination-info { font-size: 13px; color: var(--v2-muted); }
+.ui-v2 .revenue-page .pagination-info strong { color: var(--v2-ink); font-weight: 600; }
+.ui-v2 .revenue-page .page-btn {
+  min-width: 32px;
+  height: 32px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 8px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+.ui-v2 .revenue-page .page-btn:hover:not(:disabled) { background: var(--v2-panel); border-color: var(--v2-accent); color: var(--v2-accent); }
+.ui-v2 .revenue-page .page-btn.active,
+.ui-v2 .revenue-page .page-btn.active:hover:not(:disabled) { background: var(--v2-accent); border-color: var(--v2-accent); color: #fff; }
+.ui-v2 .revenue-page .page-ellipsis { color: var(--v2-faint); }
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+  .ui-v2 .revenue-page .stats-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 1080px) {
+  .ui-v2 .revenue-page .revenue-content { margin-left: 0; width: 100%; padding: 18px 18px 40px; }
+
+  /* menu button (fixed, top-left) ke liye jagah — dashboard jaisa */
+  .ui-v2 .revenue-page .revenue-header { flex-direction: row; align-items: center; flex-wrap: wrap; }
+  .ui-v2 .revenue-page .revenue-header::before {
+    content: '';
+    display: block;
+    position: static;
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border: 0;
+    transform: none;
+  }
+  .ui-v2 .revenue-page .revenue-header-right { display: contents; }
+  .ui-v2 .revenue-page .revenue-icon-btn { order: 1; margin-left: auto; }
+  .ui-v2 .revenue-page .revenue-export-btn { order: 2; flex: 0 0 auto; }
+  .ui-v2 .revenue-page .revenue-header-left { order: 3; flex-basis: 100%; }
+  .ui-v2 .revenue-page .revenue-header-search { order: 4; flex: 1 1 100%; width: auto; }
+
+  .ui-v2 .revenue-page .filters-section { flex-direction: row; align-items: center; }
+  .ui-v2 .revenue-page .filter-group { width: auto; }
+  .ui-v2 .revenue-page .filter-dropdown { flex: 0 0 auto; min-width: 0; }
+  .ui-v2 .revenue-page .filter-btn { width: auto; }
+  .ui-v2 .revenue-page .results-count { width: auto; }
+}
+
+@media (max-width: 640px) {
+  .ui-v2 .revenue-page .revenue-content { padding: 16px 14px 32px; }
+  .ui-v2 .revenue-page .revenue-header h1 { font-size: 22px; }
+  .ui-v2 .revenue-page .stats-cards { grid-template-columns: 1fr; }
+  .ui-v2 .revenue-page .stat-value { font-size: 22px; }
+
+  .ui-v2 .revenue-page .filters-section { flex-direction: column; align-items: stretch; }
+  .ui-v2 .revenue-page .filter-group { flex-direction: row; width: 100%; }
+  .ui-v2 .revenue-page .filter-dropdown { flex: 1 1 0; }
+  .ui-v2 .revenue-page .filter-btn { width: 100%; justify-content: space-between; }
+
+  .ui-v2 .revenue-page .pagination { flex-direction: column; align-items: center; }
+  .ui-v2 .revenue-page .pagination-info { text-align: center; }
+}

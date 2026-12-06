@@ -145,7 +145,7 @@ export default function JobRequirements() {
 
   if (loading) {
     return (
-      <div className="app-shell">
+      <div className="app-shell jr-page">
         <Sidebar />
         <main className="main">
           <div className="loading-state">
@@ -159,7 +159,7 @@ export default function JobRequirements() {
 
   if (error) {
     return (
-      <div className="app-shell">
+      <div className="app-shell jr-page">
         <Sidebar />
         <main className="main">
           <div className="error-state">
@@ -172,7 +172,7 @@ export default function JobRequirements() {
 
   if (!job) {
     return (
-      <div className="app-shell">
+      <div className="app-shell jr-page">
         <Sidebar />
         <main className="main">
           <div className="error-state">
@@ -442,7 +442,7 @@ export default function JobRequirements() {
   });
 
   return (
-    <div className="app-shell">
+    <div className="app-shell jr-page">
       <Sidebar />
       <main className="main">
         <header className="topbar">
@@ -473,10 +473,10 @@ export default function JobRequirements() {
               </button>
             )}
             <button className="btn btn-edit" onClick={openEdit} disabled={actionLoading}>
-              ✏️ Edit Job
+              <span className="jr-emoji" aria-hidden="true">✏️ </span>Edit Job
             </button>
             <button className="btn btn-danger" onClick={() => setDeleteOpen(true)} disabled={actionLoading}>
-              🗑️ Delete Job
+              <span className="jr-emoji" aria-hidden="true">🗑️ </span>Delete Job
             </button>
           </div>
         </header>
@@ -713,6 +713,7 @@ export default function JobRequirements() {
         {/* All Applicants Modal */}
         {modalOpen && showAllApplicants ? (
           <div
+            className="jr-all-overlay"
             style={{
               position: 'fixed',
               top: '0',
@@ -733,6 +734,7 @@ export default function JobRequirements() {
             }}
           >
             <div
+              className="jr-all-modal"
               style={{
                 backgroundColor: 'white',
                 borderRadius: '14px',
@@ -925,17 +927,18 @@ export default function JobRequirements() {
           <div className="jr-modal-overlay" onClick={() => setActionPopup({ open: false, type: '', applicantId: null, reason: '' })}>
             <div className="jr-modal jr-modal-sm" onClick={e => e.stopPropagation()}>
               <div className="jr-modal-head">
-                <h2>{actionPopup.type === 'approved' ? '✅ Approve Application' : '❌ Reject Application'}</h2>
+                <h2><span className="jr-emoji" aria-hidden="true">{actionPopup.type === 'approved' ? '✅ ' : '❌ '}</span>{actionPopup.type === 'approved' ? 'Approve Application' : 'Reject Application'}</h2>
                 <button className="modal-close" onClick={() => setActionPopup({ open: false, type: '', applicantId: null, reason: '' })}>
                   <span className="material-symbols-outlined">close</span>
                 </button>
               </div>
               <div className="jr-modal-body">
-                <label style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-secondary)', display: 'block', marginBottom: 8 }}>
+                <label className="jr-action-label" style={{ fontSize: 13, fontWeight: 700, color: 'var(--text-secondary)', display: 'block', marginBottom: 8 }}>
                   {actionPopup.type === 'approved' ? 'Approval Message' : 'Reason for Rejection'}
                 </label>
                 <textarea
                   rows={4}
+                  className="jr-action-textarea"
                   style={{ width: '100%', padding: '10px 12px', border: '1px solid var(--border)', borderRadius: 7, fontSize: 14, fontFamily: 'inherit', resize: 'vertical', background: 'var(--bg)' }}
                   value={actionPopup.reason}
                   onChange={e => setActionPopup(p => ({ ...p, reason: e.target.value }))}
@@ -945,6 +948,7 @@ export default function JobRequirements() {
               <div className="jr-modal-foot">
                 <button className="jr-btn-cancel" onClick={() => setActionPopup({ open: false, type: '', applicantId: null, reason: '' })}>Cancel</button>
                 <button
+                  className={`jr-action-submit ${actionPopup.type === 'approved' ? 'is-approve' : 'is-reject'}`}
                   style={{ padding: '9px 22px', background: actionPopup.type === 'approved' ? 'var(--green)' : 'var(--red-text)', color: '#fff', border: 'none', borderRadius: 7, fontSize: 13, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}
                   onClick={submitActionPopup}
                   disabled={actionLoading || !actionPopup.reason.trim()}
@@ -1055,7 +1059,7 @@ export default function JobRequirements() {
                   <div className="jr-edit-field">
                     <label className="jr-urgent-label">
                       <input type="checkbox" name="isUrgent" checked={editForm.isUrgent} onChange={handleEditChange} />
-                      <span>Mark as Urgent 🔥</span>
+                      <span>Mark as Urgent<span className="jr-emoji" aria-hidden="true"> 🔥</span></span>
                     </label>
                   </div>
                   {Object.keys(amenityGroups).length > 0 && (

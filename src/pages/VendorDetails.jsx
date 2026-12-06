@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
-import { CheckCircle, XCircle, FileText, Download, Building } from 'lucide-react';
+import { CheckCircle, XCircle, FileText, Download, Building, Star, Lock, Unlock, AlertTriangle, Check, X } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import { useToast } from '../components/ToastProvider';
 import api from '../api/axios';
@@ -205,7 +205,7 @@ export default function VendorDetails() {
     : vendor ? `https://ui-avatars.com/api/?name=${encodeURIComponent(vendor?.name || "Vendor")}&background=random&color=fff` : null;
 
   return (
-    <div className="dashboard-page">
+    <div className="dashboard-page vd-v2">
       <Sidebar />
       <div className="dashboard-content">
         <header className="vendor-top-card" style={{ background: 'linear-gradient(135deg, #ffffff 0%, #f9fafb 100%)', padding: '32px', borderRadius: '16px', boxShadow: '0 4px 20px rgba(0,0,0,0.08)', marginBottom: '24px' }}>
@@ -253,15 +253,15 @@ export default function VendorDetails() {
                     Designation: <strong style={{ color: '#1f2937', textTransform: 'uppercase' }}>{vendor?.role ? vendor.role : '—'}</strong>
                   </span>
                 </div>
-                <div style={{ display: 'flex', gap: '8px', marginTop: '12px', flexWrap: 'wrap' }}>
+                <div className="vd-chips" style={{ display: 'flex', gap: '8px', marginTop: '12px', flexWrap: 'wrap' }}>
                   {vendor?.adminRating && getStatus() === 'verified' && (
-                    <div className="vendor-rating" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', background: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)', borderRadius: '8px', border: '1px solid #fbbf24' }}>
-                      <span className="rating-stars" style={{ fontSize: '16px' }}>{'⭐'.repeat(vendor.adminRating)}</span>
+                    <div className="vendor-rating vd-chip warm" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', background: 'linear-gradient(135deg, #fef3c7 0%, #fde68a 100%)', borderRadius: '8px', border: '1px solid #fbbf24' }}>
+                      <span className="rating-stars" style={{ display: 'inline-flex', color: '#d99a0b' }}><Star size={15} fill="currentColor" /></span>
                       <span className="rating-value" style={{ fontSize: '14px', fontWeight: '600', color: '#92400e' }}>{vendor.adminRating}/5</span>
                     </div>
                   )}
-                  <div className="vendor-subscription" style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', background: vendor?.subscription ? 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)' : 'linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)', borderRadius: '8px', border: vendor?.subscription ? '1px solid #10b981' : '1px solid #ef4444' }}>
-                    <span style={{ fontSize: '14px' }}>{vendor?.subscription ? '✓' : '✕'}</span>
+                  <div className={`vendor-subscription vd-chip ${vendor?.subscription ? 'good' : 'muted'}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', background: vendor?.subscription ? 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)' : 'linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)', borderRadius: '8px', border: vendor?.subscription ? '1px solid #10b981' : '1px solid #ef4444' }}>
+                    <span className="vd-chip-icon" style={{ display: 'inline-flex' }}>{vendor?.subscription ? <Check size={14} /> : <X size={14} />}</span>
                     <span className="subscription-value" style={{ fontSize: '14px', fontWeight: '600', color: vendor?.subscription ? '#065f46' : '#991b1b' }}>
                       {vendor?.subscription
                         ? (vendor.subscriptionDetails?.planName || 'SUBSCRIBED')
@@ -273,8 +273,8 @@ export default function VendorDetails() {
                       </span>
                     )}
                   </div>
-                  <div style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', background: vendor?.isBlocked ? 'linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)' : 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)', borderRadius: '8px', border: vendor?.isBlocked ? '1px solid #ef4444' : '1px solid #10b981' }}>
-                    <span style={{ fontSize: '14px' }}>{vendor?.isBlocked ? '🔒' : '🔓'}</span>
+                  <div className={`vd-chip ${vendor?.isBlocked ? 'bad' : 'good'}`} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', padding: '8px 16px', background: vendor?.isBlocked ? 'linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)' : 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)', borderRadius: '8px', border: vendor?.isBlocked ? '1px solid #ef4444' : '1px solid #10b981' }}>
+                    <span className="vd-chip-icon" style={{ display: 'inline-flex' }}>{vendor?.isBlocked ? <Lock size={14} /> : <Unlock size={14} />}</span>
                     <span style={{ fontSize: '14px', fontWeight: '600', color: vendor?.isBlocked ? '#991b1b' : '#065f46' }}>{vendor?.isBlocked ? 'BLOCKED' : 'NOT BLOCKED'}</span>
                   </div>
                 </div>
@@ -330,11 +330,11 @@ export default function VendorDetails() {
                         disabled={isProcessing}
                         style={{ padding: '12px 20px', fontSize: '14px', fontWeight: '600', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}
                       >
-                        ⭐ {vendor?.adminRating ? 'Update Rating' : 'Rate Vendor'}
+                        <Star size={16} /> {vendor?.adminRating ? 'Update Rating' : 'Rate Vendor'}
                       </button>
                     ) : (
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', background: '#FFF8E1', border: '1px solid #FFD54F', borderRadius: '8px', color: '#8A6D3B', fontSize: '13px', fontWeight: '500' }}>
-                        <span style={{ fontSize: '16px' }}>⚠️</span>
+                        <AlertTriangle size={16} style={{ flexShrink: 0 }} />
                         <span>This vendor does not have an active subscription, so a rating cannot be submitted.</span>
                       </div>
                     )}
@@ -599,8 +599,9 @@ export default function VendorDetails() {
                           type="button"
                           className={`rating-star ${isFilled || isHalfFilled ? 'active' : ''}`}
                           onClick={() => setRating(starValue)}
+                          aria-label={`${starValue} star${starValue > 1 ? 's' : ''}`}
                         >
-                          ⭐
+                          <Star size={26} color={isFilled || isHalfFilled ? '#e0a526' : '#cfd5df'} fill={isFilled ? '#e0a526' : isHalfFilled ? '#f3d58a' : 'none'} />
                         </button>
                       );
                     })}

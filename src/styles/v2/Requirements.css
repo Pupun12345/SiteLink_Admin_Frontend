@@ -1,0 +1,280 @@
+/* v2 styles for src/pages/Requirements.jsx — scope every rule under .ui-v2 */
+/* Jobs list (/admin/requirements, /admin/jobs) — dashboard jaisa halka look */
+
+.ui-v2 .requirements-page {
+  background: var(--v2-soft);
+  color: var(--v2-text);
+  font-family: var(--v2-font);
+}
+
+.ui-v2 .requirements-page .requirements-main {
+  margin-left: 260px;
+  min-width: 0;
+  padding: 28px 32px 48px;
+}
+
+/* ── Top bar (pehle navy gradient tha) ─────────────────────────── */
+.ui-v2 .requirements-page .req-page-header {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0 0 22px;
+  overflow: visible;
+  align-items: flex-start;
+  gap: 16px;
+  max-width: 1280px;
+}
+.ui-v2 .requirements-page .req-page-header::before,
+.ui-v2 .requirements-page .req-page-header::after { display: none; }
+
+.ui-v2 .requirements-page .req-page-header .req-eyebrow {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+}
+.ui-v2 .requirements-page .req-page-header h1 {
+  font-family: var(--v2-font-head);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--v2-ink);
+}
+.ui-v2 .requirements-page .req-page-header p:not(.req-eyebrow) {
+  margin: 6px 0 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--v2-muted);
+}
+
+.ui-v2 .requirements-page .req-page-header-actions { display: flex; align-items: center; gap: 8px; }
+.ui-v2 .requirements-page .req-export-btn {
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 9px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font: 600 13px/1 var(--v2-font);
+  backdrop-filter: none;
+}
+.ui-v2 .requirements-page .req-export-btn:hover { border-color: #b9c1ce; background: var(--v2-panel); }
+
+/* ── Content ───────────────────────────────────────────────────── */
+.ui-v2 .requirements-page .req-content {
+  padding: 0;
+  max-width: 1280px;
+  margin: 0;
+}
+
+/* Filters */
+.ui-v2 .requirements-page .filters { gap: 8px; margin-bottom: 14px; }
+.ui-v2 .requirements-page .filters select {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 9px;
+  background-color: var(--v2-panel);
+  color: var(--v2-text);
+  font: 500 13px var(--v2-font);
+  max-width: 100%;
+}
+.ui-v2 .requirements-page .filters select:hover { border-color: #b9c1ce; }
+.ui-v2 .requirements-page .clear {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 9px;
+  color: var(--v2-accent);
+  font: 600 13px var(--v2-font);
+}
+.ui-v2 .requirements-page .clear:hover { opacity: 1; background: var(--v2-accent-soft); }
+
+/* ── Table card ────────────────────────────────────────────────── */
+.ui-v2 .requirements-page .table-card {
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  box-shadow: var(--v2-shadow);
+}
+
+.ui-v2 .requirements-page .table-wrapper table { min-width: 860px; }
+.ui-v2 .requirements-page thead tr {
+  background: var(--v2-softer);
+  border-bottom: 1px solid var(--v2-line);
+}
+.ui-v2 .requirements-page th {
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--v2-muted);
+}
+.ui-v2 .requirements-page td {
+  padding: 12px 16px;
+  border-top: 1px solid var(--v2-line);
+  font-size: 13.5px;
+  color: var(--v2-text);
+}
+.ui-v2 .requirements-page tbody tr:first-child td { border-top: 0; }
+.ui-v2 .requirements-page tbody tr:hover,
+.ui-v2 .requirements-page tbody tr:hover > td { background: #f9fafc; }
+.ui-v2 .requirements-page td strong { color: var(--v2-ink); font-weight: 600; }
+.ui-v2 .requirements-page td strong[style]:hover { text-decoration: underline; text-underline-offset: 2px; }
+
+.ui-v2 .requirements-page .req {
+  color: var(--v2-muted);
+  font-weight: 500;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ui-v2 .requirements-page .role-type { font-size: 12.5px; color: var(--v2-muted); margin-top: 3px; }
+
+/* Urgent — chhota garam pill, emoji nahi */
+.ui-v2 .requirements-page .req-emoji { display: none; }
+.ui-v2 .requirements-page .req-urgent {
+  display: inline-block;
+  margin-left: 8px !important;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--v2-bad-soft);
+  color: #a83242 !important;
+  font-size: 11px;
+  font-weight: 600;
+  vertical-align: 1px;
+}
+
+/* Amenities — shaant neutral chips */
+.ui-v2 .requirements-page .req-amenity {
+  font-size: 11px !important;
+  padding: 2px 7px !important;
+  background: var(--v2-softer) !important;
+  border: 1px solid var(--v2-line);
+  color: var(--v2-muted) !important;
+  border-radius: 999px !important;
+}
+.ui-v2 .requirements-page .req-amenity-more { font-size: 11px !important; color: var(--v2-faint) !important; align-self: center; }
+
+/* Status pills */
+.ui-v2 .requirements-page .status {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+.ui-v2 .requirements-page .status.open      { background: var(--v2-good-soft); color: #23704f; }
+.ui-v2 .requirements-page .status.filled    { background: var(--v2-accent-soft); color: var(--v2-accent-dark); }
+.ui-v2 .requirements-page .status.closed    { background: #eef0f4; color: var(--v2-muted); border: 0; }
+.ui-v2 .requirements-page .status.cancelled { background: var(--v2-bad-soft); color: #a83242; }
+
+/* Loading / error */
+.ui-v2 .requirements-page .loading-state,
+.ui-v2 .requirements-page .error-state { padding: 56px 20px; }
+.ui-v2 .requirements-page .loading-spinner {
+  width: 28px; height: 28px;
+  border-width: 2.5px;
+  border-color: var(--v2-line);
+  border-top-color: var(--v2-accent);
+}
+.ui-v2 .requirements-page .loading-state p,
+.ui-v2 .requirements-page .error-state p { color: var(--v2-muted); font-size: 13.5px; }
+.ui-v2 .requirements-page .error-state p { color: var(--v2-bad); }
+.ui-v2 .requirements-page .retry-btn {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 9px;
+  background: var(--v2-accent);
+  font: 600 13px var(--v2-font);
+}
+.ui-v2 .requirements-page .retry-btn:hover { background: var(--v2-accent-dark); }
+
+/* Pagination */
+.ui-v2 .requirements-page .pagination {
+  padding: 10px 16px !important;
+  background: var(--v2-panel);
+  border-top: 1px solid var(--v2-line);
+  font-size: 12.5px;
+  color: var(--v2-muted);
+}
+.ui-v2 .requirements-page .pagination button {
+  min-width: 34px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--v2-line-strong);
+  border-radius: 8px;
+  background: var(--v2-panel);
+  color: var(--v2-text);
+  font: 600 13px var(--v2-font);
+}
+.ui-v2 .requirements-page .pagination button:hover:not(:disabled) { border-color: var(--v2-accent); color: var(--v2-accent); }
+.ui-v2 .requirements-page .pagination button:disabled:hover { border-color: var(--v2-line-strong); color: var(--v2-text); }
+
+/* Mobile cards (<=768px) */
+.ui-v2 .requirements-page .job-card {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--v2-line);
+}
+.ui-v2 .requirements-page .job-card:hover { background: #f9fafc; }
+.ui-v2 .requirements-page .job-card .card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  margin-bottom: 6px;
+  border: 0;
+  background: none;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.ui-v2 .requirements-page .job-card .card-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--v2-ink);
+  margin-bottom: 8px;
+}
+.ui-v2 .requirements-page .job-card .card-details { font-size: 13px; color: var(--v2-text); gap: 4px; }
+.ui-v2 .requirements-page .job-card .card-details strong { color: var(--v2-muted); font-weight: 500; }
+.ui-v2 .requirements-page .job-card .card-date {
+  margin-top: 6px;
+  font-family: var(--v2-font);
+  font-size: 12px;
+  color: var(--v2-muted);
+}
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .ui-v2 .requirements-page .requirements-main { margin-left: 0; padding: 18px 18px 40px; }
+  /* Pehli line: hamburger (fixed, left) + actions right; title neeche */
+  .ui-v2 .requirements-page .req-page-header { flex-wrap: wrap; }
+  .ui-v2 .requirements-page .req-page-header-actions {
+    order: 1;
+    margin-left: auto;
+    min-height: 42px;
+  }
+  .ui-v2 .requirements-page .req-page-header-left { order: 2; flex-basis: 100%; }
+}
+@media (max-width: 768px) {
+  .ui-v2 .requirements-page .req-content { padding: 0; }
+  .ui-v2 .requirements-page .filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .ui-v2 .requirements-page .filters select { width: 100%; }
+  .ui-v2 .requirements-page .clear { grid-column: 1 / -1; width: 100%; }
+  .ui-v2 .requirements-page .pagination { flex-direction: row; text-align: left; }
+}
+@media (max-width: 640px) {
+  .ui-v2 .requirements-page .req-page-header h1 { font-size: 22px; }
+  .ui-v2 .requirements-page .req-page-header-actions { min-height: 38px; }
+}
+@media (max-width: 420px) {
+  .ui-v2 .requirements-page .filters { grid-template-columns: 1fr; }
+}

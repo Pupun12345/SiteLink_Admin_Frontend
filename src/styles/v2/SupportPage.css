@@ -1,0 +1,257 @@
+/* v2 styles for src/pages/SupportPage.jsx — scope every rule under .ui-v2 */
+
+/* ── Page shell ───────────────────────────────────────────────── */
+.ui-v2 .support-content {
+  background: var(--v2-soft);
+  color: var(--v2-text);
+  font-family: var(--v2-font);
+  font-size: 14px;
+  padding: 28px 32px 48px;
+  min-width: 0;
+  flex: 1;
+}
+.ui-v2 .support-content > * { max-width: 1376px; }
+
+/* ── Top bar (was navy hero) ──────────────────────────────────── */
+.ui-v2 .support-content .support-hero {
+  background: none;
+  border-radius: 0;
+  padding: 0;
+  margin-bottom: 24px;
+  gap: 16px;
+}
+.ui-v2 .support-content .support-hero-text .support-eyebrow {
+  margin: 0 0 4px;
+  font-size: 12px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--v2-muted);
+  max-width: none;
+  line-height: 1.4;
+}
+.ui-v2 .support-content .support-hero-text h1 {
+  margin: 0;
+  font-family: var(--v2-font-head);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  color: var(--v2-ink);
+}
+.ui-v2 .support-content .support-hero-text h1 + p {
+  margin: 6px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  max-width: 620px;
+  color: var(--v2-muted);
+}
+
+.ui-v2 .support-content .support-hero-badges {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding-top: 4px;
+}
+.ui-v2 .support-content .support-badge {
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--v2-line);
+  border-radius: 999px;
+  background: var(--v2-panel);
+  color: var(--v2-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+.ui-v2 .support-content .support-badge svg { color: var(--v2-faint); }
+
+/* ── Section labels ───────────────────────────────────────────── */
+.ui-v2 .support-content .support-section-label {
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  color: var(--v2-muted);
+}
+
+/* ── Contact cards ────────────────────────────────────────────── */
+.ui-v2 .support-content .support-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.ui-v2 .support-content .support-card {
+  padding: 16px 18px;
+  gap: 14px;
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+  background: var(--v2-panel);
+  box-shadow: none;
+  transition: border-color .15s, box-shadow .15s;
+  min-width: 0;
+}
+.ui-v2 .support-content .support-card:hover {
+  transform: none;
+  border-color: var(--v2-line-strong);
+  box-shadow: 0 2px 10px rgba(23, 32, 51, .05);
+}
+.ui-v2 .support-content .support-card-icon-wrap {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  border-radius: 10px;
+  background: var(--v2-accent-soft) !important;
+}
+.ui-v2 .support-content .support-card-icon-wrap svg {
+  width: 18px;
+  height: 18px;
+  stroke: var(--v2-accent);
+}
+.ui-v2 .support-content .support-card-body { gap: 2px; min-width: 0; }
+.ui-v2 .support-content .support-card-label {
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--v2-muted);
+}
+.ui-v2 .support-content .support-card-value {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--v2-ink);
+  overflow-wrap: anywhere;
+}
+.ui-v2 .support-content .support-card-action {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.ui-v2 .support-content .support-card-action.indigo,
+.ui-v2 .support-content .support-card-action.green,
+.ui-v2 .support-content .support-card-action.blue { color: var(--v2-accent); }
+.ui-v2 .support-content .support-card:hover .support-card-action { color: var(--v2-accent-dark); }
+
+/* ── Two panels ───────────────────────────────────────────────── */
+.ui-v2 .support-content .support-two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.ui-v2 .support-content .support-panel {
+  padding: 18px 20px 20px;
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  box-shadow: var(--v2-shadow);
+  min-width: 0;
+}
+.ui-v2 .support-content .support-panel-header { margin-bottom: 14px; }
+.ui-v2 .support-content .support-panel-header svg { stroke: var(--v2-muted); width: 16px; height: 16px; }
+.ui-v2 .support-content .support-panel-header h2 {
+  font-family: var(--v2-font-head);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--v2-ink);
+}
+
+.ui-v2 .support-content .support-response-list { gap: 0; }
+.ui-v2 .support-content .support-response-item {
+  gap: 12px;
+  padding: 10px 0;
+}
+.ui-v2 .support-content .support-response-item + .support-response-item { border-top: 1px solid var(--v2-line); }
+.ui-v2 .support-content .support-response-dot {
+  width: 8px;
+  height: 8px;
+  min-width: 8px;
+  margin-top: 6px;
+}
+.ui-v2 .support-content .support-response-item strong {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--v2-ink);
+}
+.ui-v2 .support-content .support-response-item p { font-size: 13px; color: var(--v2-muted); }
+
+.ui-v2 .support-content .support-tips-list { gap: 8px; padding-left: 18px; }
+.ui-v2 .support-content .support-tips-list li {
+  font-size: 13.5px;
+  color: var(--v2-text);
+  line-height: 1.5;
+}
+.ui-v2 .support-content .support-tips-list li::marker { color: var(--v2-faint); }
+
+/* ── FAQ — one card, rows divided by lines ────────────────────── */
+.ui-v2 .support-content .support-faq {
+  gap: 0;
+  margin-bottom: 24px;
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius-lg);
+  box-shadow: var(--v2-shadow);
+  overflow: hidden;
+}
+.ui-v2 .support-content .faq-item {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.ui-v2 .support-content .faq-item + .faq-item { border-top: 1px solid var(--v2-line); }
+.ui-v2 .support-content .faq-item.open { border-color: var(--v2-line); background: #fbfcfd; }
+.ui-v2 .support-content .faq-question {
+  padding: 14px 18px;
+  font-family: var(--v2-font);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--v2-ink);
+}
+.ui-v2 .support-content .faq-question:hover { background: var(--v2-softer); }
+.ui-v2 .support-content .faq-question svg { color: var(--v2-faint); }
+.ui-v2 .support-content .faq-answer {
+  padding: 0 18px 16px;
+  border-top: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--v2-muted);
+  max-width: 760px;
+}
+
+/* ── Powered-by footer: quiet white strip ─────────────────────── */
+.ui-v2 .support-content .support-smartnex-footer {
+  padding: 14px 18px;
+  gap: 12px;
+  background: var(--v2-panel);
+  border: 1px solid var(--v2-line);
+  border-radius: var(--v2-radius);
+}
+.ui-v2 .support-content .smartnex-footer-logo { height: 30px; opacity: 1; }
+.ui-v2 .support-content .smartnex-powered-label {
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .04em;
+  color: var(--v2-muted);
+}
+.ui-v2 .support-content .smartnex-company-name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--v2-ink);
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .ui-v2 .support-content { padding: 18px 18px 40px; }
+  .ui-v2 .support-content .support-grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  /* room for the fixed menu button at top-left */
+  .ui-v2 .support-content .support-hero { padding-left: 56px; min-height: 42px; }
+  .ui-v2 .support-content .support-two-col { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ui-v2 .support-content .support-two-col > .support-panel { margin-bottom: 16px; }
+}
+
+@media (max-width: 640px) {
+  .ui-v2 .support-content { padding: 16px 14px 32px; }
+  .ui-v2 .support-content .support-hero { padding: 0 0 0 50px; }
+  .ui-v2 .support-content .support-grid { grid-template-columns: minmax(0, 1fr); }
+  .ui-v2 .support-content .support-hero-text h1 { font-size: 22px; }
+  .ui-v2 .support-content .support-panel { padding: 16px; }
+  .ui-v2 .support-content .faq-question { padding: 13px 14px; }
+  .ui-v2 .support-content .faq-answer { padding: 0 14px 14px; }
+}
