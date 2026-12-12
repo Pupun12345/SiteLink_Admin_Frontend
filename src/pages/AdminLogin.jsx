@@ -22,34 +22,26 @@ export default function AdminLogin() {
     setError('');
     setLoading(true);
 
-    // First, try Super Admin login.
     try {
-      const response = await api.post('/auth/admin/login', {
-        email,
-        password,
-      });
-
-      if (response.data.success && response.data.token) {
-        localStorage.setItem('adminToken', response.data.token);
-        navigate('/admin/dashboard', { replace: true });
-        return;
-      }
-    } catch (superAdminErr) {
-      // If Super Admin login fails, try Admin User login.
+      // First, try Super Admin login.
       try {
-        const response = await api.post('/admin-users/login', {
-          email,
-          password,
-        });
-
+        const response = await api.post('/auth/admin/login', { email, password });
+        if (response.data.success && response.data.token) {
+          localStorage.setItem('adminToken', response.data.token);
+          navigate('/admin/dashboard', { replace: true });
+          return;
+        }
+      } catch (superAdminErr) {
+        // Super Admin failed, try Admin User login.
+        const response = await api.post('/admin-users/login', { email, password });
         if (response.data.success && response.data.token) {
           localStorage.setItem('adminUser', response.data.token);
           navigate('/admin/dashboard', { replace: true });
           return;
         }
-      } catch (adminUserErr) {
-        setError(adminUserErr.response?.data?.message || 'Invalid credentials');
       }
+    } catch (err) {
+      setError(err.response?.data?.message || 'Invalid credentials');
     } finally {
       setLoading(false);
     }
